@@ -3,8 +3,8 @@ name: kudash
 description: Read-only Kubernetes dashboard with network, storage and RBAC maps. Zero dependencies, never reads Secrets.
 type: application
 # Set from the git tag when CI packages the chart (helm package --version / --app-version).
-version: 0.1.8
-appVersion: "0.1.8"
+version: 0.1.9
+appVersion: "0.1.9"
 keywords: [kubernetes, dashboard, rbac, read-only, observability]
 home: https://github.com/dimuskin/kudash
 sources: [https://github.com/dimuskin/kudash]
