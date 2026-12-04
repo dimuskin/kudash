@@ -1,0 +1,100 @@
+# The dashboard runs as one replica: its short metrics history and its event
+# store live in the process, so a second replica would show different numbers.
+
+image:
+  repository: ghcr.io/dimuskin/kudash
+  # Default: the chart's appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+# true: run the demo image (a bundled snapshot of a small cluster) instead of
+# reading this cluster. No ServiceAccount token, no RBAC: it touches nothing.
+demo: false
+
+# Shown in the header and the browser tab.
+clusterName: ""
+
+prometheus:
+  # The cluster's own Prometheus, for history charts, restarts over time, CPU
+  # throttling, memory against the limit, node disks and firing alerts.
+  # Without it everything from the API still works. Example (kube-prometheus-stack):
+  #   http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+  url: ""
+
+# Any setting from the README's env var table, as NAME: value.
+# For example:
+#   POLL_SECONDS: "20"
+#   SIMPLE_MODE: "true"
+#   DNS_LOOKUP: "false"
+config: {}
+
+# Extra env entries, as in a container spec (valueFrom and so on).
+extraEnv: []
+
+serviceAccount:
+  create: true
+  # Default: the release's full name.
+  name: ""
+  annotations: {}
+
+rbac:
+  # A read-only ClusterRole (get / list / watch; no Secrets, ConfigMaps, logs,
+  # exec or proxy) and its binding to the ServiceAccount.
+  create: true
+  # More read-only rules, e.g. for custom resources to list under a namespace's
+  # "All objects". Never add a wildcard: it would include Secrets.
+  #   - apiGroups: [argoproj.io]
+  #     resources: [applications]
+  #     verbs: [get, list, watch]
+  extraRules: []
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+service:
+  type: ClusterIP
+  port: 80
+  annotations: {}
+
+# The dashboard has no login of its own. Expose it only behind an IP
+# allow-list or an auth proxy (put those in the annotations).
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: kudash.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: kudash-tls
+  #    hosts: [kudash.example.com]
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 384Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+priorityClassName: ""

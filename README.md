@@ -384,6 +384,30 @@ Tests: `npm test`.
 
 ## Install
 
+**With Helm** ([charts/kudash](charts/kudash/), published to GHCR with every release):
+
+```sh
+helm install kudash oci://ghcr.io/dimuskin/charts/kudash -n kudash --create-namespace \
+  --set clusterName=my-cluster \
+  --set prometheus.url=http://kube-prometheus-stack-prometheus.monitoring.svc:9090   # optional
+kubectl -n kudash port-forward svc/kudash 8080:80     # http://localhost:8080
+```
+
+Main values ([values.yaml](charts/kudash/values.yaml) has them all):
+
+| value | default | |
+|---|---|---|
+| `clusterName` | — | shown in the header |
+| `prometheus.url` | — | optional, see above |
+| `config` | `{}` | any env var from the table below, e.g. `--set config.SIMPLE_MODE=true` |
+| `ingress.enabled`, `.className`, `.hosts`, `.tls`, `.annotations` | off | put the IP allow-list or auth proxy annotations here: the dashboard has no login |
+| `rbac.create` / `rbac.extraRules` | `true` / `[]` | the read-only ClusterRole; extra read-only rules for custom resources (never a wildcard) |
+| `demo` | `false` | run the demo image on its bundled snapshot: no ServiceAccount token, no RBAC |
+| `image.repository` / `image.tag` | `ghcr.io/dimuskin/kudash` / the chart's appVersion | |
+| `resources`, `nodeSelector`, `tolerations`, `affinity`, `podSecurityContext`, `securityContext` | non-root, read-only root filesystem, all capabilities dropped | |
+
+**With plain manifests:**
+
 ```sh
 kubectl apply -f deploy/rbac.yaml -f deploy/deployment.yaml
 kubectl -n kudash port-forward svc/kudash 8080:80     # http://localhost:8080

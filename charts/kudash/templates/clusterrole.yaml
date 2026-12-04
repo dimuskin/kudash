@@ -1,0 +1,128 @@
+{{- if and .Values.rbac.create (not .Values.demo) }}
+# Read-only: get / list / watch. Not granted, anywhere: secrets (list == read),
+# configmaps, pods/log, pods/exec, pods/attach, pods/portforward, nodes/proxy,
+# services/proxy, and any write verb. The rules are the same as in
+# deploy/rbac.yaml (test/chart.test.js checks that they stay the same).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "kudash.fullname" . }}-readonly
+  labels:
+    {{- include "kudash.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: [nodes, pods, events, namespaces, services, persistentvolumeclaims, persistentvolumes, serviceaccounts, resourcequotas, limitranges]
+    verbs: [get, list, watch]
+  - apiGroups: [events.k8s.io]
+    resources: [events]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets, daemonsets]
+    verbs: [get, list, watch]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [get, list, watch]
+  - apiGroups: [policy]
+    resources: [poddisruptionbudgets]
+    verbs: [get, list, watch]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, list, watch]
+  - apiGroups: [storage.k8s.io]
+    resources: [storageclasses, csinodes]
+    verbs: [get, list, watch]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses, ingressclasses, networkpolicies]
+    verbs: [get, list, watch]
+  # prometheus-operator: which ServiceMonitor / PodMonitor scrapes a workload.
+  - apiGroups: [monitoring.coreos.com]
+    resources: [servicemonitors, podmonitors]
+    verbs: [get, list, watch]
+  - apiGroups: [cert-manager.io]
+    resources: [certificates]
+    verbs: [get, list, watch]
+  # akv2k8s: Key Vault → Secret mappings (names only, no values).
+  - apiGroups: [spv.no]
+    resources: [azurekeyvaultsecrets]
+    verbs: [get, list, watch]
+  # external-secrets: which store / remote key a Secret comes from. The
+  # dashboard strips target templates and provider settings on read.
+  - apiGroups: [external-secrets.io]
+    resources: [externalsecrets, secretstores, clustersecretstores]
+    verbs: [get, list, watch]
+  # kubelet heartbeats (kube-node-lease): when each node last checked in.
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    verbs: [get, list, watch]
+  # RBAC: which roles a workload's ServiceAccount is bound to, and their rules.
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [roles, clusterroles, rolebindings, clusterrolebindings]
+    verbs: [get, list, watch]
+  # ---- custom resources for a namespace's "All objects" (kubectl-get columns: READY, HEALTH, …) ----
+  # Only kinds whose spec holds names, status and references to Secrets by
+  # name, never secret values. Deliberately NOT granted, because list on a
+  # custom resource returns the whole object and these may carry credentials:
+  #   helmcharts, helmchartconfigs, addons (RKE2/k3s)  — valuesContent / manifests
+  #   beats, agents, logstashes, stackconfigpolicies, autoopsagentpolicies,
+  #   packageregistries (ECK)                           — inline config
+  #   middlewares, middlewaretcps (Traefik)             — plugin settings, tokens
+  #   podtemplates, replicationcontrollers              — full pod specs with env values
+  #   *.hub.traefik.io                                  — API keys, portals (Hub, unused)
+  # Never add a wildcard: it would include Secrets.
+  - apiGroups: [elasticsearch.k8s.elastic.co, kibana.k8s.elastic.co, apm.k8s.elastic.co, enterprisesearch.k8s.elastic.co, maps.k8s.elastic.co, autoscaling.k8s.elastic.co]
+    resources: [elasticsearches, kibanas, apmservers, enterprisesearches, elasticmapsservers, elasticsearchautoscalers]
+    verbs: [get, list, watch]
+  - apiGroups: [cert-manager.io]
+    resources: [certificaterequests, issuers]
+    verbs: [get, list, watch]
+  - apiGroups: [acme.cert-manager.io]
+    resources: [orders, challenges]
+    verbs: [get, list, watch]
+  - apiGroups: [monitoring.coreos.com]
+    resources: [prometheuses, alertmanagers, prometheusrules, thanosrulers, probes]
+    verbs: [get, list, watch]
+  - apiGroups: [traefik.io]
+    resources: [ingressroutes, ingressroutetcps, ingressrouteudps, tlsoptions, tlsstores, serverstransports, serverstransporttcps, traefikservices]
+    verbs: [get, list, watch]
+  - apiGroups: [cilium.io]
+    resources: [ciliumendpoints, ciliumnetworkpolicies, ciliumnodeconfigs]
+    verbs: [get, list, watch]
+  - apiGroups: [snapshot.storage.k8s.io]
+    resources: [volumesnapshots]
+    verbs: [get, list, watch]
+  - apiGroups: [groupsnapshot.storage.k8s.io]
+    resources: [volumegroupsnapshots]
+    verbs: [get, list, watch]
+  - apiGroups: [storage.k8s.io]
+    resources: [csistoragecapacities]
+    verbs: [get, list, watch]
+  - apiGroups: [resource.k8s.io]
+    resources: [resourceclaims, resourceclaimtemplates]
+    verbs: [get, list, watch]
+  - apiGroups: [metrics.k8s.io]
+    resources: [pods, nodes]
+    verbs: [get, list]
+  - nonResourceURLs: [/readyz, /readyz/*, /livez, /livez/*, /version]
+    verbs: [get]
+{{- with .Values.rbac.extraRules }}
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "kudash.fullname" . }}-readonly
+  labels:
+    {{- include "kudash.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "kudash.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: ClusterRole
+  name: {{ include "kudash.fullname" . }}-readonly
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}

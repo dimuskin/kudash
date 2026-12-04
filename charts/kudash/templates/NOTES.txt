@@ -1,0 +1,15 @@
+{{ include "kudash.fullname" . }} is installed{{ if .Values.demo }} in demo mode (bundled snapshot, no cluster access){{ end }}.
+
+Open it:
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "kudash.fullname" . }} 8080:{{ .Values.service.port }}
+  # then http://localhost:8080
+{{- if .Values.ingress.enabled }}
+
+Ingress: {{ range .Values.ingress.hosts }}{{ .host }} {{ end }}
+The dashboard has no login of its own: make sure the ingress has an IP allow-list or an auth proxy.
+{{- end }}
+{{- if and (not .Values.demo) (not .Values.prometheus.url) }}
+
+No prometheus.url set: history charts, restarts over time, throttling, disks and alerts stay empty.
+{{- end }}

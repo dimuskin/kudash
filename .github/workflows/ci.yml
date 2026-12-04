@@ -1,7 +1,8 @@
 # Tests on every push and pull request. A version tag (v1.2.3) also builds and
-# pushes both images to GHCR, for linux/amd64 and linux/arm64:
+# pushes both images to GHCR, for linux/amd64 and linux/arm64, and the Helm chart:
 #   ghcr.io/<owner>/<repo>:1.2.3       and :latest  — the dashboard
 #   ghcr.io/<owner>/<repo>:1.2.3-demo  and :demo    — the same on the bundled mock data
+#   oci://ghcr.io/<owner>/charts/<repo> 1.2.3       — the chart
 name: ci
 
 on:
@@ -29,6 +30,14 @@ jobs:
           for i in $(seq 1 30); do curl -sf localhost:8080/api/state >/dev/null && break; sleep 1; done
           curl -sf localhost:8080/readyz
           curl -sf localhost:8080/api/state | node -e 'const d=JSON.parse(require("fs").readFileSync(0)); if (!d.pods.length) process.exit(1); console.log(d.cluster.pods.total, "pods,", d.issues.length, "issues")'
+      - uses: azure/setup-helm@v4
+      - name: Helm chart renders in every mode
+        run: |
+          C=charts/kudash
+          helm lint $C
+          helm template t $C >/dev/null
+          helm template t $C --set demo=true >/dev/null
+          helm template t $C --set ingress.enabled=true --set prometheus.url=http://prom:9090 --set config.SIMPLE_MODE=true >/dev/null
 
   image:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -70,3 +79,10 @@ jobs:
           tags: |
             ${{ steps.v.outputs.image }}:${{ steps.v.outputs.version }}-demo
             ${{ steps.v.outputs.image }}:demo
+      # helm install <name> oci://ghcr.io/<owner>/charts/<repo> --version <version>
+      - uses: azure/setup-helm@v4
+      - name: Helm chart
+        run: |
+          helm package charts/kudash --version "${{ steps.v.outputs.version }}" --app-version "${{ steps.v.outputs.version }}" -d dist
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u "${{ github.actor }}" --password-stdin
+          helm push dist/*.tgz "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/charts"
