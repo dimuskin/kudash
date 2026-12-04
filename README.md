@@ -1,6 +1,12 @@
-<img src="docs/icon.svg" alt="" width="96" align="right">
+<p align="center"><img src="docs/icon.svg" alt="" width="112"></p>
 
-# kudash
+<h1 align="center">kudash</h1>
+
+<p align="center">
+  <a href="https://github.com/dimuskin/kudash/actions/workflows/ci.yml"><img src="https://github.com/dimuskin/kudash/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/dimuskin/kudash" alt="license"></a>
+  <a href="https://kudash.terra.ee/"><img src="https://img.shields.io/badge/demo-live-brightgreen" alt="demo"></a>
+</p>
 
 A read-only dashboard for one Kubernetes cluster: health, workloads, pods, network, storage, RBAC and events, with maps that trace traffic, data and rights from an ingress host down to a pod. It runs on Node ≥ 20 with no npm dependencies, as one small container, and has been used on RKE2, k3s, AKS, EKS and GKE (Autopilot included).
 
