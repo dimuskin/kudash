@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>kudash</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14122E"/>
+      <stop offset="1" stop-color="#1B1F4B"/>
+    </linearGradient>
+    <linearGradient id="gauge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="0.6" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- cluster: six nodes on a hexagon, joined like a network map -->
+  <g stroke="url(#edge)" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.9">
+    <polygon points="256,72 415,164 415,348 256,440 97,348 97,164" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#818CF8" stroke-width="6" stroke-linecap="round" opacity="0.35">
+    <line x1="256" y1="72" x2="256" y2="176"/>
+    <line x1="97" y1="164" x2="178" y2="212"/>
+    <line x1="415" y1="164" x2="334" y2="212"/>
+  </g>
+  <g fill="#1B1F4B" stroke="url(#edge)" stroke-width="10">
+    <circle cx="256" cy="72" r="26"/>
+    <circle cx="415" cy="164" r="26"/>
+    <circle cx="415" cy="348" r="26"/>
+    <circle cx="256" cy="440" r="26"/>
+    <circle cx="97" cy="348" r="26"/>
+    <circle cx="97" cy="164" r="26"/>
+  </g>
+  <circle cx="415" cy="348" r="11" fill="#F59E0B"/>
+  <circle cx="256" cy="72" r="11" fill="#34D399"/>
+  <circle cx="97" cy="164" r="11" fill="#34D399"/>
+
+  <!-- dashboard gauge in the middle -->
+  <path d="M168 300 A 88 88 0 0 1 344 300" fill="none" stroke="#2A2F63" stroke-width="30" stroke-linecap="round"/>
+  <path d="M168 300 A 88 88 0 0 1 320 238" fill="none" stroke="url(#gauge)" stroke-width="30" stroke-linecap="round"/>
+  <line x1="256" y1="300" x2="306" y2="246" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="256" cy="300" r="18" fill="#FFFFFF"/>
+</svg>
