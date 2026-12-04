@@ -2,13 +2,29 @@
 
 A read-only dashboard for one Kubernetes cluster: health, workloads, pods, network, storage, RBAC and events, with maps that trace traffic, data and rights from an ingress host down to a pod. It runs on Node ≥ 20 with no npm dependencies, as one small container, and has been used on RKE2, k3s, AKS, EKS and GKE (Autopilot included).
 
+**Live demo: https://kudash.terra.ee/** (the demo image below, on a snapshot of a small cluster).
+
 ![Overview](docs/screenshots/01-overview.png)
 
 ![Network traffic over time](docs/screenshots/12-network.png)
 
 More screenshots in [docs/screenshots](docs/screenshots/): [network map](docs/screenshots/13-network-map.png), [storage](docs/screenshots/15-storage.png), [node panel](docs/screenshots/06-node-detail.png), [workloads](docs/screenshots/09-workloads.png), [security](docs/screenshots/17-security.png), [what roles allow](docs/screenshots/18-security-full.png).
 
-**Try it without a cluster:** `docker run --rm -p 8080:8080 ghcr.io/dimuskin/kudash:demo`, or `docker compose up -d` in a checkout ([compose.yaml](compose.yaml)), then open http://localhost:8080. The demo image carries a snapshot of a small k3d cluster with some things broken on purpose.
+**Try it without a cluster:** `docker run --rm -p 8080:8080 ghcr.io/dimuskin/kudash:demo`, then open http://localhost:8080. The demo image carries a snapshot of a small k3d cluster with some things broken on purpose.
+
+Or with Docker Compose, a `docker-compose.yml` like this (or the [compose.yaml](compose.yaml) in this repo) and `docker compose up -d`:
+
+```yaml
+services:
+  kudash:
+    image: ghcr.io/dimuskin/kudash:demo
+    ports:
+      - "8080:8080"
+    environment:
+      CLUSTER_NAME: demo
+    read_only: true
+    restart: unless-stopped
+```
 
 It reads from three sources:
 
