@@ -30,6 +30,8 @@ import { buildMapTraffic } from './maptraffic.js';
 import { createPromClient, PROM_QUERIES, q, RANGES, reEscape } from './prom.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
+// Shown in the page footer.
+const VERSION = JSON.parse(await readFile(path.join(PUBLIC_DIR, '..', 'package.json'), 'utf8')).version;
 const STATIC = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
@@ -535,6 +537,7 @@ const server = http.createServer(async (req, res) => {
         certWarnDays: config.certWarnDays,
         storageFullDays: config.pvcFullDays,
         simpleDefault: config.simpleMode,
+        version: VERSION,
       });
     }
     if (url.pathname === '/api/history') {

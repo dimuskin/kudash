@@ -323,6 +323,12 @@ function footer(d) {
     `Source: ${d.source}; Prometheus: ${d.promSource}. The dashboard server lists nodes, pods, events and metrics-server every ${d.pollSeconds}s, workloads and Prometheus every ${d.slowPollSeconds}s. `,
     `Events are kept for ${d.eventsHistoryHours}h (${d.eventsStored} stored); history lives in the server's memory and resets on restart. Read-only: no Secrets, ConfigMaps or logs, env values are never shown.`,
     errs.length ? h('span', {}, ' Failed calls: ', errs.map(([k, v]) => h('code', {}, `${k}: ${v} `))) : '',
+    h(
+      'span',
+      { class: 'foot-ver' },
+      `kudash${d.version ? ` v${d.version}` : ''} · `,
+      h('a', { href: 'https://github.com/dimuskin/kudash', target: '_blank', rel: 'noopener' }, 'github.com/dimuskin/kudash'),
+    ),
   );
 }
 
