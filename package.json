@@ -1,6 +1,6 @@
 {
   "name": "kudash",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Read-only Kubernetes dashboard with network, storage and RBAC maps. Zero dependencies, never reads Secrets.",
   "type": "module",
   "engines": {

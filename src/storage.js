@@ -1,4 +1,4 @@
-import { memBytes, ts } from './units.js';
+import { fmtAgo, memBytes, ts } from './units.js';
 
 // Persistent storage: PVCs, the PVs behind them, StorageClasses, and — from
 // Prometheus (kubelet_volume_stats_*) — how full each volume's filesystem is
@@ -220,7 +220,7 @@ export function buildStorage(raw, { nodes = [], pods = [], events = [], now = Da
     else if (v.phase === 'Pending' && v.pendingSince != null && now - v.pendingSince >= pendingMin * 60_000) {
       // WaitForFirstConsumer: Pending until a pod uses it — normal while nothing does.
       const waiting = v.usedBy.length === 0 && /WaitForFirstConsumer/.test(v.lastEvent ?? '');
-      if (!waiting) issue('warning', `PVC ${v.key} Pending for ${Math.round((now - v.pendingSince) / 60_000)}m`, v.lastEvent ?? `no PersistentVolume bound (class ${v.class ?? 'default'})`, { ref });
+      if (!waiting) issue('warning', `PVC ${v.key} Pending for ${fmtAgo(now - v.pendingSince)}`, v.lastEvent ?? `no PersistentVolume bound (class ${v.class ?? 'default'})`, { ref });
     }
     if (v.phase === 'Bound' && v.usedBy.length === 0) issue('info', `PVC ${v.key} is not mounted by any pod`, `${v.pv?.node ? `${v.pv.node}:${v.pv.source.detail}` : (v.class ?? '')} — keeps its disk${v.pv?.reclaim === 'Retain' ? ' (Retain)' : ''}`, { ref });
   }

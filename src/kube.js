@@ -6,6 +6,7 @@ import path from 'node:path';
 
 import { evolveFixture } from './mock.js';
 import { sanitizeResponse } from './sanitize.js';
+import { toV1 } from './legacy.js';
 
 // Every API call the dashboard makes, by name. The name doubles as the
 // fixture file name in mock mode (mock/<name>.json) and in scripts/capture.js.
@@ -30,16 +31,19 @@ export const ENDPOINTS = {
   // Pod → ReplicaSet → Deployment ownership; only metadata and replica counts are used.
   replicasets: `/apis/apps/v1/replicasets${LIST}`,
   jobs: `/apis/batch/v1/jobs${LIST}`,
-  cronjobs: `/apis/batch/v1/cronjobs${LIST}`,
+  // Older clusters serve some APIs only in beta: the first version found wins
+  // (CronJob v1 since 1.21, EndpointSlice v1 since 1.21, Ingress v1 since 1.19,
+  // PDB v1 since 1.21, HPA v2 since 1.23); legacy.js converts beta objects to v1.
+  cronjobs: { paths: [`/apis/batch/v1/cronjobs${LIST}`, `/apis/batch/v1beta1/cronjobs${LIST}`] },
   namespaces: `/api/v1/namespaces${LIST}`,
   version: '/version',
   readyz: { path: '/readyz?verbose', text: true },
 
   // ---- slow loop: network ----
   services: `/api/v1/services${LIST}`,
-  endpointslices: `/apis/discovery.k8s.io/v1/endpointslices${LIST}`,
-  ingresses: `/apis/networking.k8s.io/v1/ingresses${LIST}`,
-  ingressclasses: `/apis/networking.k8s.io/v1/ingressclasses${LIST}`,
+  endpointslices: { paths: [`/apis/discovery.k8s.io/v1/endpointslices${LIST}`, `/apis/discovery.k8s.io/v1beta1/endpointslices${LIST}`] },
+  ingresses: { paths: [`/apis/networking.k8s.io/v1/ingresses${LIST}`, `/apis/networking.k8s.io/v1beta1/ingresses${LIST}`] },
+  ingressclasses: { paths: [`/apis/networking.k8s.io/v1/ingressclasses${LIST}`, `/apis/networking.k8s.io/v1beta1/ingressclasses${LIST}`] },
   // cert-manager is optional: a 404 means "not installed", not an error.
   certificates: { path: `/apis/cert-manager.io/v1/certificates${LIST}`, optional: true },
   // akv2k8s (Azure Key Vault → Secret), optional: which vault object a TLS
@@ -60,8 +64,8 @@ export const ENDPOINTS = {
 
   // ---- slow loop: what else refers to a workload (Related objects) ----
   // Built-in APIs, marked optional so a fixture set without them still loads.
-  horizontalpodautoscalers: { path: `/apis/autoscaling/v2/horizontalpodautoscalers${LIST}`, optional: true },
-  poddisruptionbudgets: { path: `/apis/policy/v1/poddisruptionbudgets${LIST}`, optional: true },
+  horizontalpodautoscalers: { paths: [`/apis/autoscaling/v2/horizontalpodautoscalers${LIST}`, `/apis/autoscaling/v2beta2/horizontalpodautoscalers${LIST}`], optional: true },
+  poddisruptionbudgets: { paths: [`/apis/policy/v1/poddisruptionbudgets${LIST}`, `/apis/policy/v1beta1/poddisruptionbudgets${LIST}`], optional: true },
   networkpolicies: { path: `/apis/networking.k8s.io/v1/networkpolicies${LIST}`, optional: true },
   // prometheus-operator, optional: is the workload scraped?
   servicemonitors: { path: `/apis/monitoring.coreos.com/v1/servicemonitors${LIST}`, optional: true },
@@ -81,7 +85,7 @@ export const ENDPOINTS = {
   clusterrolebindings: { path: `/apis/rbac.authorization.k8s.io/v1/clusterrolebindings${LIST}`, optional: true },
 };
 
-// Single objects for the detail panels: kind → [api prefix, plural, namespaced, list fixture].
+// Single objects for the detail panels: kind → [api prefix(es), plural, namespaced, list fixture].
 const OBJECTS = {
   Pod: ['/api/v1', 'pods', true, 'pods'],
   Node: ['/api/v1', 'nodes', false, 'nodes'],
@@ -89,17 +93,19 @@ const OBJECTS = {
   StatefulSet: ['/apis/apps/v1', 'statefulsets', true, 'statefulsets'],
   DaemonSet: ['/apis/apps/v1', 'daemonsets', true, 'daemonsets'],
   Job: ['/apis/batch/v1', 'jobs', true, 'jobs'],
-  CronJob: ['/apis/batch/v1', 'cronjobs', true, 'cronjobs'],
+  CronJob: [['/apis/batch/v1', '/apis/batch/v1beta1'], 'cronjobs', true, 'cronjobs'],
   PersistentVolumeClaim: ['/api/v1', 'persistentvolumeclaims', true, 'persistentvolumeclaims'],
 };
 export const OBJECT_KINDS = Object.keys(OBJECTS);
 
-export function objectPath(kind, namespace, name) {
+/** The object's API paths, preferred version first. */
+export function objectPaths(kind, namespace, name) {
   const o = OBJECTS[kind];
   if (!o) throw new Error(`unknown kind ${kind}`);
   const e = encodeURIComponent;
-  return o[2] ? `${o[0]}/namespaces/${e(namespace)}/${o[1]}/${e(name)}` : `${o[0]}/${o[1]}/${e(name)}`;
+  return [o[0]].flat().map((base) => (o[2] ? `${base}/namespaces/${e(namespace)}/${o[1]}/${e(name)}` : `${base}/${o[1]}/${e(name)}`));
 }
+export const objectPath = (kind, namespace, name) => objectPaths(kind, namespace, name)[0];
 
 export const FAST = ['nodes', 'pods', 'events', 'nodeMetrics', 'podMetrics'];
 export const SLOW = ['deployments', 'statefulsets', 'daemonsets', 'replicasets', 'jobs', 'cronjobs', 'namespaces', 'version', 'readyz', 'services', 'endpointslices', 'ingresses', 'ingressclasses', 'certificates', 'akvsecrets', 'serviceaccounts', 'externalsecrets', 'clustersecretstores', 'secretstores', 'persistentvolumeclaims', 'persistentvolumes', 'storageclasses', 'horizontalpodautoscalers', 'poddisruptionbudgets', 'networkpolicies', 'servicemonitors', 'podmonitors', 'csinodes', 'leases', 'resourcequotas', 'limitranges', 'roles', 'clusterroles', 'rolebindings', 'clusterrolebindings'];
@@ -185,12 +191,12 @@ export function createKubeClient(config) {
     get(name) {
       const ep = ENDPOINTS[name];
       if (typeof ep === 'string') return request(ep);
-      if (ep.paths) return firstFound(ep.paths);
+      if (ep.paths) return firstFound(ep.paths).then((list) => toV1(name, list));
       return request(ep.path, { text: ep.text });
     },
     // One object, fresh, for a detail panel. Callers only pass names that
     // exist in the current model.
-    getObject: (kind, namespace, name) => request(objectPath(kind, namespace, name)),
+    getObject: (kind, namespace, name) => firstFound(objectPaths(kind, namespace, name)),
     // API discovery: every namespaced resource that can be listed, in each
     // group's preferred version. Used for the namespace inventory.
     async discover() {
@@ -252,7 +258,7 @@ function createMockClient(config) {
   return {
     get: async (name, at = Date.now()) => {
       const v = await load(name);
-      return typeof v === 'string' ? v : evolveFixture(name, structuredClone(v), at, config);
+      return typeof v === 'string' ? v : toV1(name, evolveFixture(name, structuredClone(v), at, config));
     },
     discover: async () => [],
     listMeta: async () => ({ items: [] }),

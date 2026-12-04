@@ -1,0 +1,6 @@
+# Artifact Hub repository metadata (verified publisher). CI pushes it next to
+# the chart as oci://ghcr.io/dimuskin/charts/kudash:artifacthub.io
+repositoryID: 867c9c9c-d227-4425-934d-8e49351c984a
+owners:
+  - name: dimuskin
+    email: 28134877+dimuskin@users.noreply.github.com

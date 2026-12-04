@@ -3,6 +3,7 @@
 #   ghcr.io/<owner>/<repo>:1.2.3       and :latest  — the dashboard
 #   ghcr.io/<owner>/<repo>:1.2.3-demo  and :demo    — the same on the bundled mock data
 #   oci://ghcr.io/<owner>/charts/<repo> 1.2.3       — the chart
+#   oci://ghcr.io/<owner>/charts/<repo>:artifacthub.io — Artifact Hub repository metadata
 name: ci
 
 on:
@@ -81,8 +82,23 @@ jobs:
             ${{ steps.v.outputs.image }}:demo
       # helm install <name> oci://ghcr.io/<owner>/charts/<repo> --version <version>
       - uses: azure/setup-helm@v4
+      - name: Chart, app and tag versions agree
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          test "$(node -p "require('./package.json').version")" = "$v"
+          grep -qx "version: $v" charts/kudash/Chart.yaml
+          grep -qx "appVersion: \"$v\"" charts/kudash/Chart.yaml
+          grep -q "image: ${{ steps.v.outputs.image }}:$v$" charts/kudash/Chart.yaml
       - name: Helm chart
         run: |
           helm package charts/kudash --version "${{ steps.v.outputs.version }}" --app-version "${{ steps.v.outputs.version }}" -d dist
           echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u "${{ github.actor }}" --password-stdin
           helm push dist/*.tgz "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/charts"
+      - uses: oras-project/setup-oras@v1
+      - name: Push Artifact Hub metadata
+        working-directory: charts
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+          oras push "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/charts/${GITHUB_REPOSITORY#*/}:artifacthub.io" \
+            --config /dev/null:application/vnd.cncf.artifacthub.config.v1+yaml \
+            artifacthub-repo.yml:application/vnd.cncf.artifacthub.repository-metadata.layer.v1.yaml

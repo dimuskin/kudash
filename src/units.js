@@ -26,3 +26,12 @@ export const ts = (s) => {
   const v = T(s);
   return Number.isNaN(v) ? null : v;
 };
+
+// Human duration: 45m, 3.5h, 12h, 934d.
+export const fmtAgo = (ms) => {
+  if (ms == null) return '?';
+  const m = Math.round(ms / 60_000);
+  if (m < 90) return `${m}m`;
+  const hrs = ms / 3600_000;
+  return hrs < 48 ? `${hrs.toFixed(hrs < 10 ? 1 : 0)}h` : `${Math.round(hrs / 24)}d`;
+};

@@ -6,7 +6,7 @@ import { buildSecurity } from './security.js';
 import { policyIssues, workloadBadges } from './related.js';
 import { namespaceCounts } from './namespace.js';
 import { buildChanges } from './changes.js';
-import { cpuCores, memBytes, ts } from './units.js';
+import { cpuCores, fmtAgo, memBytes, ts } from './units.js';
 import { autopilotAdjustment, detectAutopilot, isBalloonPod } from './autopilot.js';
 
 // raw API/Prometheus responses → what the page renders. Pure apart from the
@@ -41,13 +41,6 @@ const list = (x) => x?.items ?? [];
 const nsName = (o) => `${o.metadata?.namespace ?? ''}/${o.metadata?.name}`;
 const cond = (obj, type) => obj?.status?.conditions?.find((c) => c.type === type);
 const plural = (n, w, pl = `${w}s`) => `${n} ${n === 1 ? w : pl}`;
-const fmtAgo = (ms) => {
-  if (ms == null) return '?';
-  const m = Math.round(ms / 60_000);
-  if (m < 90) return `${m}m`;
-  const hrs = ms / 3600_000;
-  return hrs < 48 ? `${hrs.toFixed(hrs < 10 ? 1 : 0)}h` : `${Math.round(hrs / 24)}d`;
-};
 
 // Managed clusters (AKS, EKS, GKE, Karpenter) have no node roles but node
 // pools: pods are pinned to pools by selectors, so a pool is the unit that

@@ -2,9 +2,35 @@ apiVersion: v2
 name: kudash
 description: Read-only Kubernetes dashboard with network, storage and RBAC maps. Zero dependencies, never reads Secrets.
 type: application
-# Set from the git tag when CI packages the chart (helm package --version / --app-version).
-version: 0.1.10
-appVersion: "0.1.10"
+# Released together with the app: version == appVersion == package.json version
+# (CI checks it against the tag, and packages with --version from the tag).
+version: 0.1.11
+appVersion: "0.1.11"
 keywords: [kubernetes, dashboard, rbac, read-only, observability]
 home: https://github.com/dimuskin/kudash
 sources: [https://github.com/dimuskin/kudash]
+maintainers:
+  - name: dimuskin
+    url: https://github.com/dimuskin
+annotations:
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/category: monitoring-logging
+  artifacthub.io/operator: "false"
+  # Kept in sync with appVersion by CI (the versions check).
+  artifacthub.io/images: |
+    - name: kudash
+      image: ghcr.io/dimuskin/kudash:0.1.11
+    - name: kudash-demo
+      image: ghcr.io/dimuskin/kudash:0.1.11-demo
+  artifacthub.io/links: |
+    - name: Live demo
+      url: https://kudash.terra.ee/
+    - name: Documentation
+      url: https://github.com/dimuskin/kudash#readme
+    - name: Install
+      url: https://github.com/dimuskin/kudash#install
+  artifacthub.io/changes: |
+    - kind: added
+      description: Older clusters (Kubernetes before 1.19–1.21) — Ingress, CronJob, PDB and HPA are read from their beta APIs
+    - kind: added
+      description: Listed on Artifact Hub (verified publisher, images, links)
