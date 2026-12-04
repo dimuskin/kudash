@@ -4,8 +4,8 @@ description: Read-only Kubernetes dashboard with network, storage and RBAC maps.
 type: application
 # Released together with the app: version == appVersion == package.json version
 # (CI checks it against the tag, and packages with --version from the tag).
-version: 0.1.12
-appVersion: "0.1.12"
+version: 0.1.13
+appVersion: "0.1.13"
 keywords: [kubernetes, dashboard, rbac, read-only, observability]
 home: https://github.com/dimuskin/kudash
 icon: https://raw.githubusercontent.com/dimuskin/kudash/main/docs/icon.svg
@@ -20,9 +20,9 @@ annotations:
   # Kept in sync with appVersion by CI (the versions check).
   artifacthub.io/images: |
     - name: kudash
-      image: ghcr.io/dimuskin/kudash:0.1.12
+      image: ghcr.io/dimuskin/kudash:0.1.13
     - name: kudash-demo
-      image: ghcr.io/dimuskin/kudash:0.1.12-demo
+      image: ghcr.io/dimuskin/kudash:0.1.13-demo
   artifacthub.io/links: |
     - name: Live demo
       url: https://kudash.terra.ee/
@@ -32,4 +32,4 @@ annotations:
       url: https://github.com/dimuskin/kudash#install
   artifacthub.io/changes: |
     - kind: added
-      description: Chart icon
+      description: Chart README (install, values, what it can read)
