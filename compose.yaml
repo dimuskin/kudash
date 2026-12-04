@@ -1,0 +1,31 @@
+# The demo: the dashboard on a bundled snapshot of a small k3d cluster, with
+# some things broken on purpose. No cluster, no credentials, nothing to set up.
+#
+#   docker compose up -d        then open http://localhost:8080
+#   docker compose down
+#
+# Timestamps move to "now" and usage moves on a wave, so it looks alive.
+# To build the demo image from this checkout instead of pulling it, swap
+# `image:` for the `build:` block below.
+services:
+  kudash:
+    image: ghcr.io/dimuskin/kudash:demo
+    # build:
+    #   context: .
+    #   target: demo
+    ports:
+      - "${KUDASH_PORT:-8080}:8080"
+    environment:
+      CLUSTER_NAME: demo (k3d snapshot)
+      # Any other setting from the README's env var table, e.g.:
+      # SIMPLE_MODE: "true"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/readyz"]
+      interval: 15s
+      timeout: 3s
+      start_period: 10s
+    restart: unless-stopped
