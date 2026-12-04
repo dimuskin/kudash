@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icon.svg" alt="" width="112"></p>
 
-<h1 align="center">kudash</h1>
+<h1 align="center">KuDash</h1>
 
 <p align="center">
   <a href="https://github.com/dimuskin/kudash/actions/workflows/ci.yml"><img src="https://github.com/dimuskin/kudash/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
