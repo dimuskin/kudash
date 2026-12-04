@@ -4,7 +4,7 @@ A read-only dashboard for one Kubernetes cluster: health, workloads, pods, netwo
 
 ![Overview](docs/screenshots/01-overview.png)
 
-More screenshots in [docs/screenshots](docs/screenshots/): [network map](docs/screenshots/13-network-map.png), [storage](docs/screenshots/15-storage.png), [node panel](docs/screenshots/06-node-detail.png), [workloads](docs/screenshots/09-workloads.png), [security](docs/screenshots/17-security.png), [what roles allow](docs/screenshots/18-security-full.png).
+More screenshots in [docs/screenshots](docs/screenshots/): [network traffic charts](docs/screenshots/12-network.png), [network map](docs/screenshots/13-network-map.png), [storage](docs/screenshots/15-storage.png), [node panel](docs/screenshots/06-node-detail.png), [workloads](docs/screenshots/09-workloads.png), [security](docs/screenshots/17-security.png), [what roles allow](docs/screenshots/18-security-full.png).
 
 **Try it without a cluster:** `docker run --rm -p 8080:8080 ghcr.io/dimuskin/kudash:demo`, then open http://localhost:8080. The demo image carries a snapshot of a small k3d cluster with some things broken on purpose.
 
