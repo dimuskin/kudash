@@ -1,0 +1,231 @@
+[
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubeMemoryOvercommit",
+   "alertstate": "firing",
+   "severity": "warning"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubePodNotReady",
+   "alertstate": "firing",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "too-big-6c4768dc7c-rvw2l",
+   "severity": "warning"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubePodNotReady",
+   "alertstate": "firing",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "memory-hog-6557c59559-bkt4k",
+   "severity": "warning"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubePodNotReady",
+   "alertstate": "firing",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "bad-image-8495f7bd9f-jj6pm",
+   "severity": "warning"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubeDeploymentReplicasMismatch",
+   "alertstate": "firing",
+   "container": "kube-state-metrics",
+   "deployment": "bad-image",
+   "endpoint": "http",
+   "instance": "10.99.0.41:8080",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f-9wgd4",
+   "service": "kube-prometheus-stack-kube-state-metrics",
+   "severity": "warning"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubeDeploymentReplicasMismatch",
+   "alertstate": "firing",
+   "container": "kube-state-metrics",
+   "deployment": "too-big",
+   "endpoint": "http",
+   "instance": "10.99.0.41:8080",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f-9wgd4",
+   "service": "kube-prometheus-stack-kube-state-metrics",
+   "severity": "warning"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubeDeploymentReplicasMismatch",
+   "alertstate": "firing",
+   "container": "kube-state-metrics",
+   "deployment": "memory-hog",
+   "endpoint": "http",
+   "instance": "10.99.0.41:8080",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f-9wgd4",
+   "service": "kube-prometheus-stack-kube-state-metrics",
+   "severity": "warning"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubeDeploymentRolloutStuck",
+   "alertstate": "firing",
+   "condition": "Progressing",
+   "container": "kube-state-metrics",
+   "deployment": "bad-image",
+   "endpoint": "http",
+   "instance": "10.99.0.41:8080",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f-9wgd4",
+   "reason": "ProgressDeadlineExceeded",
+   "service": "kube-prometheus-stack-kube-state-metrics",
+   "severity": "warning",
+   "status": "false"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubeDeploymentRolloutStuck",
+   "alertstate": "firing",
+   "condition": "Progressing",
+   "container": "kube-state-metrics",
+   "deployment": "too-big",
+   "endpoint": "http",
+   "instance": "10.99.0.41:8080",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f-9wgd4",
+   "reason": "ProgressDeadlineExceeded",
+   "service": "kube-prometheus-stack-kube-state-metrics",
+   "severity": "warning",
+   "status": "false"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "CPUThrottlingHigh",
+   "alertstate": "firing",
+   "container": "curl",
+   "instance": "10.99.0.6:10250",
+   "namespace": "demo-load",
+   "pod": "traffic-74b865bbcb-gt58g",
+   "service": "kube-prometheus-stack-kubelet",
+   "severity": "info"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "CPUThrottlingHigh",
+   "alertstate": "firing",
+   "container": "curl",
+   "instance": "10.99.0.4:10250",
+   "namespace": "demo-load",
+   "pod": "traffic-74b865bbcb-6z958",
+   "service": "kube-prometheus-stack-kubelet",
+   "severity": "info"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubePodCrashLooping",
+   "alertstate": "firing",
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.99.0.41:8080",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "memory-hog-6557c59559-bkt4k",
+   "reason": "CrashLoopBackOff",
+   "service": "kube-prometheus-stack-kube-state-metrics",
+   "severity": "warning",
+   "uid": "ad1af5f4-ca09-44ff-ac67-ddb7fec8d121"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubePodCrashLooping",
+   "alertstate": "firing",
+   "container": "app",
+   "endpoint": "http",
+   "instance": "10.99.0.41:8080",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "crasher-bc6fd489f-z69tm",
+   "reason": "CrashLoopBackOff",
+   "service": "kube-prometheus-stack-kube-state-metrics",
+   "severity": "warning",
+   "uid": "6c771ac3-75f4-4448-9cf9-ca8e8b57bf97"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubePodNotReady",
+   "alertstate": "firing",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "crasher-bc6fd489f-z69tm",
+   "severity": "warning"
+  },
+  "value": 1
+ },
+ {
+  "labels": {
+   "__name__": "ALERTS",
+   "alertname": "KubeDeploymentReplicasMismatch",
+   "alertstate": "firing",
+   "container": "kube-state-metrics",
+   "deployment": "crasher",
+   "endpoint": "http",
+   "instance": "10.99.0.41:8080",
+   "job": "kube-state-metrics",
+   "namespace": "demo-broken",
+   "pod": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f-9wgd4",
+   "service": "kube-prometheus-stack-kube-state-metrics",
+   "severity": "warning"
+  },
+  "value": 1
+ }
+]

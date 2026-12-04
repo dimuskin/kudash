@@ -1,0 +1,2902 @@
+{
+ "kind": "EventList",
+ "apiVersion": "v1",
+ "metadata": {
+  "resourceVersion": "55353"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "bad-image-8495f7bd9f-jj6pm.18edbe33f81dc093",
+    "namespace": "demo-broken",
+    "uid": "180fae8f-0ba8-43cf-b1f2-fe7f3534413b",
+    "resourceVersion": "55216",
+    "creationTimestamp": "2026-12-03T12:29:16Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-broken",
+    "name": "bad-image-8495f7bd9f-jj6pm",
+    "uid": "3c53c48e-b006-40ac-a941-b98f852d85a5",
+    "apiVersion": "v1",
+    "resourceVersion": "2814",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off pulling image \"nginx:0.0.0-does-not-exist\"",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-03T12:29:16Z",
+   "lastTimestamp": "2026-12-04T09:09:18Z",
+   "count": 5473,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "bad-image-8495f7bd9f-jj6pm.18edbe33f81f54e3",
+    "namespace": "demo-broken",
+    "uid": "638b7598-fe35-4b71-85a6-09826ccb4f57",
+    "resourceVersion": "55217",
+    "creationTimestamp": "2026-12-03T12:29:16Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-broken",
+    "name": "bad-image-8495f7bd9f-jj6pm",
+    "uid": "3c53c48e-b006-40ac-a941-b98f852d85a5",
+    "apiVersion": "v1",
+    "resourceVersion": "2814",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Failed",
+   "message": "Error: ImagePullBackOff",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-03T12:29:16Z",
+   "lastTimestamp": "2026-12-04T09:09:18Z",
+   "count": 5473,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "crasher-bc6fd489f-z69tm.18edbe339f66727c",
+    "namespace": "demo-broken",
+    "uid": "74a94084-c28f-4752-bf37-a6b6ec099260",
+    "resourceVersion": "55278",
+    "creationTimestamp": "2026-12-03T12:29:15Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-broken",
+    "name": "crasher-bc6fd489f-z69tm",
+    "uid": "6c771ac3-75f4-4448-9cf9-ca8e8b57bf97",
+    "apiVersion": "v1",
+    "resourceVersion": "2770",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-03T12:29:15Z",
+   "lastTimestamp": "2026-12-04T09:10:23Z",
+   "count": 243,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "crasher-bc6fd489f-z69tm.18edbe33a540bcc2",
+    "namespace": "demo-broken",
+    "uid": "8be9bd83-a155-436f-97dc-8c33171e3e81",
+    "resourceVersion": "53712",
+    "creationTimestamp": "2026-12-04T08:34:20Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-broken",
+    "name": "crasher-bc6fd489f-z69tm",
+    "uid": "6c771ac3-75f4-4448-9cf9-ca8e8b57bf97",
+    "apiVersion": "v1",
+    "resourceVersion": "2770",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-03T12:29:15Z",
+   "lastTimestamp": "2026-12-04T08:34:20Z",
+   "count": 236,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "crasher-bc6fd489f-z69tm.18edbe364ebf45a8",
+    "namespace": "demo-broken",
+    "uid": "28076be8-10e7-43a8-af01-3c3cf1aee620",
+    "resourceVersion": "55276",
+    "creationTimestamp": "2026-12-03T12:29:26Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-broken",
+    "name": "crasher-bc6fd489f-z69tm",
+    "uid": "6c771ac3-75f4-4448-9cf9-ca8e8b57bf97",
+    "apiVersion": "v1",
+    "resourceVersion": "2770",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container app in pod crasher-bc6fd489f-z69tm_demo-broken(6c771ac3-75f4-4448-9cf9-ca8e8b57bf97)",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-03T12:29:26Z",
+   "lastTimestamp": "2026-12-04T09:10:21Z",
+   "count": 1059,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "memory-hog-6557c59559-bkt4k.18edbe339fbd2320",
+    "namespace": "demo-broken",
+    "uid": "6f56b5f6-93cf-4885-b408-2d6ce334a71c",
+    "resourceVersion": "55150",
+    "creationTimestamp": "2026-12-03T12:29:15Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-broken",
+    "name": "memory-hog-6557c59559-bkt4k",
+    "uid": "ad1af5f4-ca09-44ff-ac67-ddb7fec8d121",
+    "apiVersion": "v1",
+    "resourceVersion": "2781",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"python:3.13-alpine\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-0"
+   },
+   "firstTimestamp": "2026-12-03T12:29:15Z",
+   "lastTimestamp": "2026-12-04T09:07:34Z",
+   "count": 246,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "memory-hog-6557c59559-bkt4k.18edbe33f1839574",
+    "namespace": "demo-broken",
+    "uid": "bea403bb-1282-48d3-af43-f9f355f14b33",
+    "resourceVersion": "55254",
+    "creationTimestamp": "2026-12-03T12:29:16Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-broken",
+    "name": "memory-hog-6557c59559-bkt4k",
+    "uid": "ad1af5f4-ca09-44ff-ac67-ddb7fec8d121",
+    "apiVersion": "v1",
+    "resourceVersion": "2781",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container app in pod memory-hog-6557c59559-bkt4k_demo-broken(ad1af5f4-ca09-44ff-ac67-ddb7fec8d121)",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-0"
+   },
+   "firstTimestamp": "2026-12-03T12:29:16Z",
+   "lastTimestamp": "2026-12-04T09:10:03Z",
+   "count": 1080,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "too-big-6c4768dc7c-rvw2l.18edbe2ed7d617f7",
+    "namespace": "demo-broken",
+    "uid": "f1b4a859-46da-4197-adf3-fdbe82243cb4",
+    "resourceVersion": "54783",
+    "creationTimestamp": "2026-12-03T12:28:54Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-broken",
+    "name": "too-big-6c4768dc7c-rvw2l",
+    "uid": "84e7f421-a11b-4188-9115-31543525b13c",
+    "apiVersion": "v1",
+    "resourceVersion": "2610"
+   },
+   "reason": "FailedScheduling",
+   "message": "0/3 nodes are available: 3 Insufficient memory. no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Warning",
+   "eventTime": "2026-12-03T12:28:54.789598Z",
+   "series": {
+    "count": 255,
+    "lastObservedTime": "2026-12-04T08:55:05.412924Z"
+   },
+   "action": "Scheduling",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939535-62rs2.18edfee86baec98c",
+    "namespace": "demo-data",
+    "uid": "d6c53a98-13bb-4e53-bb6a-1ced8e88bbe3",
+    "resourceVersion": "52917",
+    "creationTimestamp": "2026-12-04T08:15:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939535-62rs2",
+    "uid": "20330dfe-36cc-4261-b5e0-3918c5991565",
+    "apiVersion": "v1",
+    "resourceVersion": "52913"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939535-62rs2 to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:15:00.583171Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939535-62rs2.18edfee8876ccc5c",
+    "namespace": "demo-data",
+    "uid": "bbc7cf94-5f6d-4b5b-a1c5-46ac0fd03724",
+    "resourceVersion": "52919",
+    "creationTimestamp": "2026-12-04T08:15:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939535-62rs2",
+    "uid": "20330dfe-36cc-4261-b5e0-3918c5991565",
+    "apiVersion": "v1",
+    "resourceVersion": "52915",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:15:01Z",
+   "lastTimestamp": "2026-12-04T08:15:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939535-62rs2.18edfee88899382f",
+    "namespace": "demo-data",
+    "uid": "64affca7-e1f7-4197-9142-0c1861fba6b3",
+    "resourceVersion": "52920",
+    "creationTimestamp": "2026-12-04T08:15:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939535-62rs2",
+    "uid": "20330dfe-36cc-4261-b5e0-3918c5991565",
+    "apiVersion": "v1",
+    "resourceVersion": "52915",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:15:01Z",
+   "lastTimestamp": "2026-12-04T08:15:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939535-62rs2.18edfee88c4ab71a",
+    "namespace": "demo-data",
+    "uid": "8d107191-ac6e-47f9-a1f7-b67c4459b48a",
+    "resourceVersion": "52921",
+    "creationTimestamp": "2026-12-04T08:15:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939535-62rs2",
+    "uid": "20330dfe-36cc-4261-b5e0-3918c5991565",
+    "apiVersion": "v1",
+    "resourceVersion": "52915",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:15:01Z",
+   "lastTimestamp": "2026-12-04T08:15:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939535.18edfee86b6bed27",
+    "namespace": "demo-data",
+    "uid": "09a973e6-225e-402d-9912-e24d7a0c98ae",
+    "resourceVersion": "52914",
+    "creationTimestamp": "2026-12-04T08:15:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939535",
+    "uid": "f3938b39-b860-4529-a6d2-d54547c6b3da",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "52910"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939535-62rs2",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:15:00Z",
+   "lastTimestamp": "2026-12-04T08:15:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939535.18edfee9bff8534b",
+    "namespace": "demo-data",
+    "uid": "0485bdb0-cd6c-4b5a-b15c-881a7a30665c",
+    "resourceVersion": "52934",
+    "creationTimestamp": "2026-12-04T08:15:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939535",
+    "uid": "f3938b39-b860-4529-a6d2-d54547c6b3da",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "52931"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:15:06Z",
+   "lastTimestamp": "2026-12-04T08:15:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939540-nlpnv.18edff2e3925ea47",
+    "namespace": "demo-data",
+    "uid": "2d724235-74d3-4b40-a7f5-19b35958e22c",
+    "resourceVersion": "53125",
+    "creationTimestamp": "2026-12-04T08:20:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939540-nlpnv",
+    "uid": "f8455617-f4ea-4dea-8c14-db9aa03fc3c7",
+    "apiVersion": "v1",
+    "resourceVersion": "53121"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939540-nlpnv to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:20:00.383055Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939540-nlpnv.18edff2e53ae6c75",
+    "namespace": "demo-data",
+    "uid": "2668173b-f434-4543-b061-f44c6ed21d2b",
+    "resourceVersion": "53127",
+    "creationTimestamp": "2026-12-04T08:20:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939540-nlpnv",
+    "uid": "f8455617-f4ea-4dea-8c14-db9aa03fc3c7",
+    "apiVersion": "v1",
+    "resourceVersion": "53124",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:20:00Z",
+   "lastTimestamp": "2026-12-04T08:20:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939540-nlpnv.18edff2e550f0005",
+    "namespace": "demo-data",
+    "uid": "3d7d0100-918d-48c5-821a-4ef7a9590739",
+    "resourceVersion": "53128",
+    "creationTimestamp": "2026-12-04T08:20:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939540-nlpnv",
+    "uid": "f8455617-f4ea-4dea-8c14-db9aa03fc3c7",
+    "apiVersion": "v1",
+    "resourceVersion": "53124",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:20:00Z",
+   "lastTimestamp": "2026-12-04T08:20:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939540-nlpnv.18edff2e58bd7627",
+    "namespace": "demo-data",
+    "uid": "6f1e073c-40c3-4346-a40a-5d52fd201741",
+    "resourceVersion": "53129",
+    "creationTimestamp": "2026-12-04T08:20:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939540-nlpnv",
+    "uid": "f8455617-f4ea-4dea-8c14-db9aa03fc3c7",
+    "apiVersion": "v1",
+    "resourceVersion": "53124",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:20:00Z",
+   "lastTimestamp": "2026-12-04T08:20:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939540.18edff2e38cff441",
+    "namespace": "demo-data",
+    "uid": "2eb277f4-303c-4c43-834d-d897e54e7377",
+    "resourceVersion": "53122",
+    "creationTimestamp": "2026-12-04T08:20:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939540",
+    "uid": "3ee30fa9-0c39-4c60-9a43-90562664420e",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53117"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939540-nlpnv",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:20:00Z",
+   "lastTimestamp": "2026-12-04T08:20:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939540.18edff2fc065331f",
+    "namespace": "demo-data",
+    "uid": "4a590fe7-d072-4c36-bee7-cadac9a3ccfa",
+    "resourceVersion": "53141",
+    "creationTimestamp": "2026-12-04T08:20:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939540",
+    "uid": "3ee30fa9-0c39-4c60-9a43-90562664420e",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53138"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:20:06Z",
+   "lastTimestamp": "2026-12-04T08:20:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939545-k8vd2.18edff741e613d3f",
+    "namespace": "demo-data",
+    "uid": "717470f9-c740-44cb-9ff8-fca2169eb2b3",
+    "resourceVersion": "53327",
+    "creationTimestamp": "2026-12-04T08:25:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939545-k8vd2",
+    "uid": "d0c7f984-ad82-4abb-bc6b-34b9fd2f7c27",
+    "apiVersion": "v1",
+    "resourceVersion": "53323"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939545-k8vd2 to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:25:00.581672Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939545-k8vd2.18edff7437797308",
+    "namespace": "demo-data",
+    "uid": "51ebf9a1-c223-483d-ab76-bc92d77173b9",
+    "resourceVersion": "53329",
+    "creationTimestamp": "2026-12-04T08:25:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939545-k8vd2",
+    "uid": "d0c7f984-ad82-4abb-bc6b-34b9fd2f7c27",
+    "apiVersion": "v1",
+    "resourceVersion": "53326",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:25:01Z",
+   "lastTimestamp": "2026-12-04T08:25:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939545-k8vd2.18edff7438bc1ef9",
+    "namespace": "demo-data",
+    "uid": "9b24f198-be92-4f75-9788-0710590b6b4b",
+    "resourceVersion": "53330",
+    "creationTimestamp": "2026-12-04T08:25:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939545-k8vd2",
+    "uid": "d0c7f984-ad82-4abb-bc6b-34b9fd2f7c27",
+    "apiVersion": "v1",
+    "resourceVersion": "53326",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:25:01Z",
+   "lastTimestamp": "2026-12-04T08:25:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939545-k8vd2.18edff743c2f358c",
+    "namespace": "demo-data",
+    "uid": "ba4c3394-52f7-4402-9bdf-234424820a5b",
+    "resourceVersion": "53331",
+    "creationTimestamp": "2026-12-04T08:25:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939545-k8vd2",
+    "uid": "d0c7f984-ad82-4abb-bc6b-34b9fd2f7c27",
+    "apiVersion": "v1",
+    "resourceVersion": "53326",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:25:01Z",
+   "lastTimestamp": "2026-12-04T08:25:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939545.18edff741e344da6",
+    "namespace": "demo-data",
+    "uid": "4d8f8667-13eb-41ef-b434-7e608499d180",
+    "resourceVersion": "53324",
+    "creationTimestamp": "2026-12-04T08:25:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939545",
+    "uid": "08c60bfc-8c1c-465a-bbf2-3b1d0f3c214b",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53320"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939545-k8vd2",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:25:00Z",
+   "lastTimestamp": "2026-12-04T08:25:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939545.18edff7582a9525b",
+    "namespace": "demo-data",
+    "uid": "5cd32cf6-146d-4456-9514-d3f92afc3591",
+    "resourceVersion": "53343",
+    "creationTimestamp": "2026-12-04T08:25:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939545",
+    "uid": "08c60bfc-8c1c-465a-bbf2-3b1d0f3c214b",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53340"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:25:06Z",
+   "lastTimestamp": "2026-12-04T08:25:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939550-7pmwg.18edffb9f7cf7d25",
+    "namespace": "demo-data",
+    "uid": "066ada8a-59ef-4f4b-9ac8-8c279a1b6bb1",
+    "resourceVersion": "53537",
+    "creationTimestamp": "2026-12-04T08:30:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939550-7pmwg",
+    "uid": "fe47ce5b-211f-4c2b-ad74-55042d627a29",
+    "apiVersion": "v1",
+    "resourceVersion": "53533"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939550-7pmwg to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:30:00.582294Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939550-7pmwg.18edffba11f9df65",
+    "namespace": "demo-data",
+    "uid": "19e11450-a90c-405a-abc4-0dffe7bd87d4",
+    "resourceVersion": "53539",
+    "creationTimestamp": "2026-12-04T08:30:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939550-7pmwg",
+    "uid": "fe47ce5b-211f-4c2b-ad74-55042d627a29",
+    "apiVersion": "v1",
+    "resourceVersion": "53536",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:30:01Z",
+   "lastTimestamp": "2026-12-04T08:30:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939550-7pmwg.18edffba135babff",
+    "namespace": "demo-data",
+    "uid": "35110e4c-a71a-44db-b16b-6bac8ba01e57",
+    "resourceVersion": "53540",
+    "creationTimestamp": "2026-12-04T08:30:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939550-7pmwg",
+    "uid": "fe47ce5b-211f-4c2b-ad74-55042d627a29",
+    "apiVersion": "v1",
+    "resourceVersion": "53536",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:30:01Z",
+   "lastTimestamp": "2026-12-04T08:30:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939550-7pmwg.18edffba16dce2be",
+    "namespace": "demo-data",
+    "uid": "87332c1e-f03f-475b-954c-a6f7e61d4134",
+    "resourceVersion": "53541",
+    "creationTimestamp": "2026-12-04T08:30:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939550-7pmwg",
+    "uid": "fe47ce5b-211f-4c2b-ad74-55042d627a29",
+    "apiVersion": "v1",
+    "resourceVersion": "53536",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:30:01Z",
+   "lastTimestamp": "2026-12-04T08:30:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939550.18edffb9f79c6bc2",
+    "namespace": "demo-data",
+    "uid": "24f87aac-6c80-4a82-89f3-602fe5b400b6",
+    "resourceVersion": "53534",
+    "creationTimestamp": "2026-12-04T08:30:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939550",
+    "uid": "e0f81fb5-6c30-46fd-90c9-178a8e343eb3",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53530"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939550-7pmwg",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:30:00Z",
+   "lastTimestamp": "2026-12-04T08:30:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939550.18edffbb450d224f",
+    "namespace": "demo-data",
+    "uid": "32ebecc6-7aa0-43ab-b35e-fc757cb48ed5",
+    "resourceVersion": "53554",
+    "creationTimestamp": "2026-12-04T08:30:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939550",
+    "uid": "e0f81fb5-6c30-46fd-90c9-178a8e343eb3",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53551"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:30:06Z",
+   "lastTimestamp": "2026-12-04T08:30:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939555-56f7r.18edffffd138ecba",
+    "namespace": "demo-data",
+    "uid": "1f785d34-d6d2-48aa-87f8-4b8defe62bdc",
+    "resourceVersion": "53749",
+    "creationTimestamp": "2026-12-04T08:35:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939555-56f7r",
+    "uid": "5dc490b8-759a-49f1-b939-28fe23352804",
+    "apiVersion": "v1",
+    "resourceVersion": "53745"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939555-56f7r to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:35:00.582604Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939555-56f7r.18edffffea2a54ba",
+    "namespace": "demo-data",
+    "uid": "ea7dcd3d-d0a9-4988-b96f-6aae13e25be1",
+    "resourceVersion": "53751",
+    "creationTimestamp": "2026-12-04T08:35:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939555-56f7r",
+    "uid": "5dc490b8-759a-49f1-b939-28fe23352804",
+    "apiVersion": "v1",
+    "resourceVersion": "53748",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:35:01Z",
+   "lastTimestamp": "2026-12-04T08:35:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939555-56f7r.18edffffeb64f767",
+    "namespace": "demo-data",
+    "uid": "ec11e347-d752-4525-93a5-6acd07cf299a",
+    "resourceVersion": "53752",
+    "creationTimestamp": "2026-12-04T08:35:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939555-56f7r",
+    "uid": "5dc490b8-759a-49f1-b939-28fe23352804",
+    "apiVersion": "v1",
+    "resourceVersion": "53748",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:35:01Z",
+   "lastTimestamp": "2026-12-04T08:35:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939555-56f7r.18edffffeed0fb9b",
+    "namespace": "demo-data",
+    "uid": "de376970-1876-4af6-ba58-2a308b6b53a3",
+    "resourceVersion": "53754",
+    "creationTimestamp": "2026-12-04T08:35:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939555-56f7r",
+    "uid": "5dc490b8-759a-49f1-b939-28fe23352804",
+    "apiVersion": "v1",
+    "resourceVersion": "53748",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:35:01Z",
+   "lastTimestamp": "2026-12-04T08:35:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939555.18edffffd0f75a11",
+    "namespace": "demo-data",
+    "uid": "914406a3-8454-4bd3-bf8a-5fef56093328",
+    "resourceVersion": "53747",
+    "creationTimestamp": "2026-12-04T08:35:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939555",
+    "uid": "38870cb8-de06-4582-a45d-77b5d0d0ee28",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53742"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939555-56f7r",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:35:00Z",
+   "lastTimestamp": "2026-12-04T08:35:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939555.18ee000144bd8426",
+    "namespace": "demo-data",
+    "uid": "aa427b34-c940-4922-a637-d87be84b3e2f",
+    "resourceVersion": "53766",
+    "creationTimestamp": "2026-12-04T08:35:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939555",
+    "uid": "38870cb8-de06-4582-a45d-77b5d0d0ee28",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53763"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:35:06Z",
+   "lastTimestamp": "2026-12-04T08:35:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939560-kwhc5.18ee0045aa938dce",
+    "namespace": "demo-data",
+    "uid": "cdbcf2a6-c27a-439d-82ba-41483b9b195b",
+    "resourceVersion": "53983",
+    "creationTimestamp": "2026-12-04T08:40:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939560-kwhc5",
+    "uid": "23723218-ecdf-48e7-8fe1-a573ea6bb07c",
+    "apiVersion": "v1",
+    "resourceVersion": "53979"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939560-kwhc5 to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:40:00.581943Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939560-kwhc5.18ee0045c515d7b8",
+    "namespace": "demo-data",
+    "uid": "5a64214c-ed1e-405c-82e6-11fcd3c1bf41",
+    "resourceVersion": "53985",
+    "creationTimestamp": "2026-12-04T08:40:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939560-kwhc5",
+    "uid": "23723218-ecdf-48e7-8fe1-a573ea6bb07c",
+    "apiVersion": "v1",
+    "resourceVersion": "53981",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:40:01Z",
+   "lastTimestamp": "2026-12-04T08:40:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939560-kwhc5.18ee0045c688bd2a",
+    "namespace": "demo-data",
+    "uid": "92cbdbae-d346-4c81-957e-cd7a6e23d2cf",
+    "resourceVersion": "53986",
+    "creationTimestamp": "2026-12-04T08:40:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939560-kwhc5",
+    "uid": "23723218-ecdf-48e7-8fe1-a573ea6bb07c",
+    "apiVersion": "v1",
+    "resourceVersion": "53981",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:40:01Z",
+   "lastTimestamp": "2026-12-04T08:40:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939560-kwhc5.18ee0045cad8d5dc",
+    "namespace": "demo-data",
+    "uid": "7b8e6651-e38d-4bab-9323-1d841b14769a",
+    "resourceVersion": "53988",
+    "creationTimestamp": "2026-12-04T08:40:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939560-kwhc5",
+    "uid": "23723218-ecdf-48e7-8fe1-a573ea6bb07c",
+    "apiVersion": "v1",
+    "resourceVersion": "53981",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:40:01Z",
+   "lastTimestamp": "2026-12-04T08:40:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939560.18ee0045aa6940ee",
+    "namespace": "demo-data",
+    "uid": "dee0d295-a828-47d7-8cc1-b6b03b80935f",
+    "resourceVersion": "53980",
+    "creationTimestamp": "2026-12-04T08:40:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939560",
+    "uid": "14c612db-38d3-47dc-83ec-91d3a323a5f1",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53976"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939560-kwhc5",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:40:00Z",
+   "lastTimestamp": "2026-12-04T08:40:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939560.18ee004708761aed",
+    "namespace": "demo-data",
+    "uid": "1c89ba82-47da-49b9-a042-06ebd7aa9ab8",
+    "resourceVersion": "54000",
+    "creationTimestamp": "2026-12-04T08:40:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939560",
+    "uid": "14c612db-38d3-47dc-83ec-91d3a323a5f1",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "53997"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:40:06Z",
+   "lastTimestamp": "2026-12-04T08:40:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939565-bckv2.18ee008b8413c8e7",
+    "namespace": "demo-data",
+    "uid": "39da9516-5f02-4381-b6e6-cb853412f207",
+    "resourceVersion": "54208",
+    "creationTimestamp": "2026-12-04T08:45:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939565-bckv2",
+    "uid": "ba33d9bf-9e35-45e3-bffa-2d6f6431af15",
+    "apiVersion": "v1",
+    "resourceVersion": "54204"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939565-bckv2 to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:45:00.583745Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939565-bckv2.18ee008b9d3cd1da",
+    "namespace": "demo-data",
+    "uid": "9ab1adc1-10aa-475f-b463-a5885775152a",
+    "resourceVersion": "54210",
+    "creationTimestamp": "2026-12-04T08:45:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939565-bckv2",
+    "uid": "ba33d9bf-9e35-45e3-bffa-2d6f6431af15",
+    "apiVersion": "v1",
+    "resourceVersion": "54207",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:45:01Z",
+   "lastTimestamp": "2026-12-04T08:45:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939565-bckv2.18ee008b9e662612",
+    "namespace": "demo-data",
+    "uid": "66b2261a-1cca-4b3f-90d4-1e2a3b77d923",
+    "resourceVersion": "54211",
+    "creationTimestamp": "2026-12-04T08:45:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939565-bckv2",
+    "uid": "ba33d9bf-9e35-45e3-bffa-2d6f6431af15",
+    "apiVersion": "v1",
+    "resourceVersion": "54207",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:45:01Z",
+   "lastTimestamp": "2026-12-04T08:45:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939565-bckv2.18ee008ba25b4f6a",
+    "namespace": "demo-data",
+    "uid": "da739393-b563-49b0-b566-bdcb54fe15b1",
+    "resourceVersion": "54212",
+    "creationTimestamp": "2026-12-04T08:45:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939565-bckv2",
+    "uid": "ba33d9bf-9e35-45e3-bffa-2d6f6431af15",
+    "apiVersion": "v1",
+    "resourceVersion": "54207",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:45:01Z",
+   "lastTimestamp": "2026-12-04T08:45:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939565.18ee008b83cbf67d",
+    "namespace": "demo-data",
+    "uid": "9d3b99c6-5abb-42ce-9763-f4f0f7d75318",
+    "resourceVersion": "54205",
+    "creationTimestamp": "2026-12-04T08:45:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939565",
+    "uid": "6dc68f0f-e42f-46bf-a87e-5f25953f97d6",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "54201"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939565-bckv2",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:45:00Z",
+   "lastTimestamp": "2026-12-04T08:45:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939565.18ee008d078f8e76",
+    "namespace": "demo-data",
+    "uid": "2e873592-ff91-4b77-94d9-53b553d1ffc8",
+    "resourceVersion": "54227",
+    "creationTimestamp": "2026-12-04T08:45:07Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939565",
+    "uid": "6dc68f0f-e42f-46bf-a87e-5f25953f97d6",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "54224"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:45:07Z",
+   "lastTimestamp": "2026-12-04T08:45:07Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939570-5x65b.18ee00d15d68f9c6",
+    "namespace": "demo-data",
+    "uid": "af70f8f3-ccda-4225-8e78-4d3db6221d61",
+    "resourceVersion": "54418",
+    "creationTimestamp": "2026-12-04T08:50:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939570-5x65b",
+    "uid": "286225f2-c208-43f7-b65b-ab83d792906f",
+    "apiVersion": "v1",
+    "resourceVersion": "54414"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939570-5x65b to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:50:00.582727Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939570-5x65b.18ee00d175c1b000",
+    "namespace": "demo-data",
+    "uid": "c0e7c413-812b-4d0a-b788-540553ba261d",
+    "resourceVersion": "54420",
+    "creationTimestamp": "2026-12-04T08:50:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939570-5x65b",
+    "uid": "286225f2-c208-43f7-b65b-ab83d792906f",
+    "apiVersion": "v1",
+    "resourceVersion": "54417",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:50:00Z",
+   "lastTimestamp": "2026-12-04T08:50:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939570-5x65b.18ee00d176d128d3",
+    "namespace": "demo-data",
+    "uid": "6daa4ca7-e13a-447c-a483-a7c584f0cae1",
+    "resourceVersion": "54421",
+    "creationTimestamp": "2026-12-04T08:50:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939570-5x65b",
+    "uid": "286225f2-c208-43f7-b65b-ab83d792906f",
+    "apiVersion": "v1",
+    "resourceVersion": "54417",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:50:01Z",
+   "lastTimestamp": "2026-12-04T08:50:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939570-5x65b.18ee00d17a1e66b2",
+    "namespace": "demo-data",
+    "uid": "56033ffd-4aeb-44d5-bcb8-93f142d26ee1",
+    "resourceVersion": "54422",
+    "creationTimestamp": "2026-12-04T08:50:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939570-5x65b",
+    "uid": "286225f2-c208-43f7-b65b-ab83d792906f",
+    "apiVersion": "v1",
+    "resourceVersion": "54417",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:50:01Z",
+   "lastTimestamp": "2026-12-04T08:50:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939570.18ee00d15d2e5f08",
+    "namespace": "demo-data",
+    "uid": "1fa6fce7-458b-4e3c-9332-6d741ba6e7ae",
+    "resourceVersion": "54415",
+    "creationTimestamp": "2026-12-04T08:50:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939570",
+    "uid": "9e47c9a6-dc5c-4bf5-9a3e-ce86d1fd1359",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "54411"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939570-5x65b",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:50:00Z",
+   "lastTimestamp": "2026-12-04T08:50:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939570.18ee00d2cb760a07",
+    "namespace": "demo-data",
+    "uid": "cf6ef6dc-3eab-4ded-bf9c-1c2dfee77871",
+    "resourceVersion": "54433",
+    "creationTimestamp": "2026-12-04T08:50:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939570",
+    "uid": "9e47c9a6-dc5c-4bf5-9a3e-ce86d1fd1359",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "54430"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:50:06Z",
+   "lastTimestamp": "2026-12-04T08:50:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939575-xplzs.18ee011736b9347d",
+    "namespace": "demo-data",
+    "uid": "fa0649a8-b522-487e-aa20-955d79bdfccd",
+    "resourceVersion": "54623",
+    "creationTimestamp": "2026-12-04T08:55:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939575-xplzs",
+    "uid": "21b1c85b-d621-492d-bb43-5f62b3f09121",
+    "apiVersion": "v1",
+    "resourceVersion": "54619"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939575-xplzs to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:55:00.581386Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939575-xplzs.18ee01174ff709af",
+    "namespace": "demo-data",
+    "uid": "6f7c1d9d-094e-491e-b47d-7e9b5261f535",
+    "resourceVersion": "54625",
+    "creationTimestamp": "2026-12-04T08:55:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939575-xplzs",
+    "uid": "21b1c85b-d621-492d-bb43-5f62b3f09121",
+    "apiVersion": "v1",
+    "resourceVersion": "54622",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:55:01Z",
+   "lastTimestamp": "2026-12-04T08:55:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939575-xplzs.18ee0117510b849d",
+    "namespace": "demo-data",
+    "uid": "9678b7cd-12af-4463-b154-5122204c216a",
+    "resourceVersion": "54626",
+    "creationTimestamp": "2026-12-04T08:55:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939575-xplzs",
+    "uid": "21b1c85b-d621-492d-bb43-5f62b3f09121",
+    "apiVersion": "v1",
+    "resourceVersion": "54622",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:55:01Z",
+   "lastTimestamp": "2026-12-04T08:55:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939575-xplzs.18ee011754b5c1ea",
+    "namespace": "demo-data",
+    "uid": "a4aa6c54-02f8-4e19-80a2-2cbbcfd9c730",
+    "resourceVersion": "54627",
+    "creationTimestamp": "2026-12-04T08:55:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939575-xplzs",
+    "uid": "21b1c85b-d621-492d-bb43-5f62b3f09121",
+    "apiVersion": "v1",
+    "resourceVersion": "54622",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T08:55:01Z",
+   "lastTimestamp": "2026-12-04T08:55:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939575.18ee01173687fb4e",
+    "namespace": "demo-data",
+    "uid": "246517b3-684f-46f2-8b69-44fb6d1844b6",
+    "resourceVersion": "54620",
+    "creationTimestamp": "2026-12-04T08:55:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939575",
+    "uid": "99edf993-899f-4a17-a4c6-0adf3b485842",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "54616"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939575-xplzs",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:55:00Z",
+   "lastTimestamp": "2026-12-04T08:55:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939575.18ee01188dedf8f4",
+    "namespace": "demo-data",
+    "uid": "51af4ad6-abbf-46bc-a79c-5d8cda625251",
+    "resourceVersion": "54644",
+    "creationTimestamp": "2026-12-04T08:55:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939575",
+    "uid": "99edf993-899f-4a17-a4c6-0adf3b485842",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "54641"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:55:06Z",
+   "lastTimestamp": "2026-12-04T08:55:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939580-flz9k.18ee015d102434cd",
+    "namespace": "demo-data",
+    "uid": "074277bb-a481-45d3-a5dc-0f22df8fc9f3",
+    "resourceVersion": "54834",
+    "creationTimestamp": "2026-12-04T09:00:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939580-flz9k",
+    "uid": "a740b619-a095-4f9a-8ec0-99ff05cda4ee",
+    "apiVersion": "v1",
+    "resourceVersion": "54830"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939580-flz9k to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T09:00:00.581798Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939580-flz9k.18ee015d2acbb7d0",
+    "namespace": "demo-data",
+    "uid": "c73bdce9-2e5f-4f30-abb2-6bc1ba730957",
+    "resourceVersion": "54836",
+    "creationTimestamp": "2026-12-04T09:00:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939580-flz9k",
+    "uid": "a740b619-a095-4f9a-8ec0-99ff05cda4ee",
+    "apiVersion": "v1",
+    "resourceVersion": "54833",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:00:01Z",
+   "lastTimestamp": "2026-12-04T09:00:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939580-flz9k.18ee015d2beec52c",
+    "namespace": "demo-data",
+    "uid": "9ecf00fe-8527-4009-9694-097f9bfc1fd6",
+    "resourceVersion": "54837",
+    "creationTimestamp": "2026-12-04T09:00:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939580-flz9k",
+    "uid": "a740b619-a095-4f9a-8ec0-99ff05cda4ee",
+    "apiVersion": "v1",
+    "resourceVersion": "54833",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:00:01Z",
+   "lastTimestamp": "2026-12-04T09:00:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939580-flz9k.18ee015d2f11b33d",
+    "namespace": "demo-data",
+    "uid": "97e38f95-759b-4301-af17-5c03dba82db2",
+    "resourceVersion": "54838",
+    "creationTimestamp": "2026-12-04T09:00:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939580-flz9k",
+    "uid": "a740b619-a095-4f9a-8ec0-99ff05cda4ee",
+    "apiVersion": "v1",
+    "resourceVersion": "54833",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:00:01Z",
+   "lastTimestamp": "2026-12-04T09:00:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939580.18ee015d0ff32d85",
+    "namespace": "demo-data",
+    "uid": "99c76398-fc5f-4e60-9fbf-94ddddc7e19c",
+    "resourceVersion": "54831",
+    "creationTimestamp": "2026-12-04T09:00:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939580",
+    "uid": "a8404c08-7c8c-4e74-b2ad-5779a0239fcc",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "54827"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939580-flz9k",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T09:00:00Z",
+   "lastTimestamp": "2026-12-04T09:00:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939580.18ee015e8b6ccd8e",
+    "namespace": "demo-data",
+    "uid": "628efa11-93ee-43b0-85ff-f54b2a42ecfe",
+    "resourceVersion": "54849",
+    "creationTimestamp": "2026-12-04T09:00:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939580",
+    "uid": "a8404c08-7c8c-4e74-b2ad-5779a0239fcc",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "54846"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T09:00:06Z",
+   "lastTimestamp": "2026-12-04T09:00:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939585-h2s8c.18ee01a2e99ca7d7",
+    "namespace": "demo-data",
+    "uid": "bc86356b-a3c4-4eee-9df0-090a49443371",
+    "resourceVersion": "55035",
+    "creationTimestamp": "2026-12-04T09:05:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939585-h2s8c",
+    "uid": "016f28d2-b97a-4df7-9bcb-7050ccfd7282",
+    "apiVersion": "v1",
+    "resourceVersion": "55032"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939585-h2s8c to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T09:05:00.583090Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939585-h2s8c.18ee01a3026437cd",
+    "namespace": "demo-data",
+    "uid": "eca59012-c8e5-451e-9c9e-508858377a63",
+    "resourceVersion": "55038",
+    "creationTimestamp": "2026-12-04T09:05:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939585-h2s8c",
+    "uid": "016f28d2-b97a-4df7-9bcb-7050ccfd7282",
+    "apiVersion": "v1",
+    "resourceVersion": "55033",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:05:00Z",
+   "lastTimestamp": "2026-12-04T09:05:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939585-h2s8c.18ee01a30390848f",
+    "namespace": "demo-data",
+    "uid": "37841727-77e7-40af-ab6e-ee9f8ab22b3c",
+    "resourceVersion": "55039",
+    "creationTimestamp": "2026-12-04T09:05:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939585-h2s8c",
+    "uid": "016f28d2-b97a-4df7-9bcb-7050ccfd7282",
+    "apiVersion": "v1",
+    "resourceVersion": "55033",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:05:01Z",
+   "lastTimestamp": "2026-12-04T09:05:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939585-h2s8c.18ee01a307045375",
+    "namespace": "demo-data",
+    "uid": "e7d815e4-75fe-4f7b-b35e-639993842766",
+    "resourceVersion": "55040",
+    "creationTimestamp": "2026-12-04T09:05:01Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939585-h2s8c",
+    "uid": "016f28d2-b97a-4df7-9bcb-7050ccfd7282",
+    "apiVersion": "v1",
+    "resourceVersion": "55033",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:05:01Z",
+   "lastTimestamp": "2026-12-04T09:05:01Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939585.18ee01a2e97c0821",
+    "namespace": "demo-data",
+    "uid": "873cee21-e1da-47c3-a356-3ea20f400c24",
+    "resourceVersion": "55036",
+    "creationTimestamp": "2026-12-04T09:05:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939585",
+    "uid": "a72cdb11-6233-4fb5-a952-12607ba05796",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "55028"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939585-h2s8c",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T09:05:00Z",
+   "lastTimestamp": "2026-12-04T09:05:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939585.18ee01a44f6525f5",
+    "namespace": "demo-data",
+    "uid": "a7debaa3-5b65-4983-8667-4d97f259465b",
+    "resourceVersion": "55054",
+    "creationTimestamp": "2026-12-04T09:05:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939585",
+    "uid": "a72cdb11-6233-4fb5-a952-12607ba05796",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "55051"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T09:05:06Z",
+   "lastTimestamp": "2026-12-04T09:05:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939590-g8bsk.18ee01e8b5e46137",
+    "namespace": "demo-data",
+    "uid": "4e0f6850-5bcd-465d-a252-553b3f5f9824",
+    "resourceVersion": "55246",
+    "creationTimestamp": "2026-12-04T09:10:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939590-g8bsk",
+    "uid": "6a9e000b-9301-44ec-b766-3d0c0220d2d3",
+    "apiVersion": "v1",
+    "resourceVersion": "55242"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-data/backup-29939590-g8bsk to k3d-k8sdash-agent-1",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T09:10:00.363087Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939590-g8bsk.18ee01e8cfee6cda",
+    "namespace": "demo-data",
+    "uid": "7fdd3055-c02e-4d39-a307-4b43f0e1cb2c",
+    "resourceVersion": "55248",
+    "creationTimestamp": "2026-12-04T09:10:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939590-g8bsk",
+    "uid": "6a9e000b-9301-44ec-b766-3d0c0220d2d3",
+    "apiVersion": "v1",
+    "resourceVersion": "55245",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:10:00Z",
+   "lastTimestamp": "2026-12-04T09:10:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939590-g8bsk.18ee01e8d108b4a7",
+    "namespace": "demo-data",
+    "uid": "a7294138-927c-420b-9005-99f84495d213",
+    "resourceVersion": "55249",
+    "creationTimestamp": "2026-12-04T09:10:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939590-g8bsk",
+    "uid": "6a9e000b-9301-44ec-b766-3d0c0220d2d3",
+    "apiVersion": "v1",
+    "resourceVersion": "55245",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:10:00Z",
+   "lastTimestamp": "2026-12-04T09:10:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939590-g8bsk.18ee01e8d487af20",
+    "namespace": "demo-data",
+    "uid": "1d8689ab-ad21-421b-896d-68e9a4c10087",
+    "resourceVersion": "55250",
+    "creationTimestamp": "2026-12-04T09:10:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-data",
+    "name": "backup-29939590-g8bsk",
+    "uid": "6a9e000b-9301-44ec-b766-3d0c0220d2d3",
+    "apiVersion": "v1",
+    "resourceVersion": "55245",
+    "fieldPath": "spec.containers{backup}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-agent-1"
+   },
+   "firstTimestamp": "2026-12-04T09:10:00Z",
+   "lastTimestamp": "2026-12-04T09:10:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-agent-1",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939590.18ee01e8b5ad2de2",
+    "namespace": "demo-data",
+    "uid": "f8d65b47-86c5-484f-8ee7-57472dcf8a49",
+    "resourceVersion": "55243",
+    "creationTimestamp": "2026-12-04T09:10:00Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939590",
+    "uid": "37db8fcb-be39-4506-bbe3-c048b5cbc0f3",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "55238"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: backup-29939590-g8bsk",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T09:10:00Z",
+   "lastTimestamp": "2026-12-04T09:10:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939590.18ee01ea11b1f988",
+    "namespace": "demo-data",
+    "uid": "4f6bef32-8c0b-49eb-8e39-2281a450be2a",
+    "resourceVersion": "55261",
+    "creationTimestamp": "2026-12-04T09:10:06Z"
+   },
+   "involvedObject": {
+    "kind": "Job",
+    "namespace": "demo-data",
+    "name": "backup-29939590",
+    "uid": "37db8fcb-be39-4506-bbe3-c048b5cbc0f3",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "55258"
+   },
+   "reason": "Completed",
+   "message": "Job completed",
+   "source": {
+    "component": "job-controller"
+   },
+   "firstTimestamp": "2026-12-04T09:10:06Z",
+   "lastTimestamp": "2026-12-04T09:10:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "job-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "backup.18edc06cd806c163",
+    "namespace": "demo-data",
+    "uid": "f21ff54d-2e21-4b58-a9cc-159e3c7afcdb",
+    "resourceVersion": "55240",
+    "creationTimestamp": "2026-12-03T13:10:00Z"
+   },
+   "involvedObject": {
+    "kind": "CronJob",
+    "namespace": "demo-data",
+    "name": "backup",
+    "uid": "67459e0f-3398-4dc6-8efb-e8e596ce0c1f",
+    "apiVersion": "batch/v1",
+    "resourceVersion": "4985"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "(combined from similar events): Created job backup-29939590",
+   "source": {
+    "component": "cronjob-controller"
+   },
+   "firstTimestamp": "2026-12-03T13:10:00Z",
+   "lastTimestamp": "2026-12-04T09:10:00Z",
+   "count": 241,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58-nvnms.18ee000cdb322836",
+    "namespace": "demo-web",
+    "uid": "4f9f4d59-3efa-42f7-8af5-5af73128f13e",
+    "resourceVersion": "53810",
+    "creationTimestamp": "2026-12-04T08:35:56Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-web",
+    "name": "web-977998b58-nvnms",
+    "uid": "6cc01cb9-697b-49a6-92bb-e01c535dde39",
+    "apiVersion": "v1",
+    "resourceVersion": "53806"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned demo-web/web-977998b58-nvnms to k3d-k8sdash-server-0",
+   "source": {},
+   "firstTimestamp": null,
+   "lastTimestamp": null,
+   "type": "Normal",
+   "eventTime": "2026-12-04T08:35:56.584503Z",
+   "action": "Binding",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58-nvnms.18ee000cf7b7b500",
+    "namespace": "demo-web",
+    "uid": "f8898a63-b4d3-4586-b2b9-927c441c146b",
+    "resourceVersion": "53815",
+    "creationTimestamp": "2026-12-04T08:35:57Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-web",
+    "name": "web-977998b58-nvnms",
+    "uid": "6cc01cb9-697b-49a6-92bb-e01c535dde39",
+    "apiVersion": "v1",
+    "resourceVersion": "53809",
+    "fieldPath": "spec.containers{nginx}"
+   },
+   "reason": "Pulling",
+   "message": "Pulling image \"nginx:1.27-alpine\"",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-server-0"
+   },
+   "firstTimestamp": "2026-12-04T08:35:57Z",
+   "lastTimestamp": "2026-12-04T08:35:57Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58-nvnms.18ee000dda180b4d",
+    "namespace": "demo-web",
+    "uid": "dd2f797a-1dc3-4b79-a79a-9ecb3385c959",
+    "resourceVersion": "53819",
+    "creationTimestamp": "2026-12-04T08:36:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-web",
+    "name": "web-977998b58-nvnms",
+    "uid": "6cc01cb9-697b-49a6-92bb-e01c535dde39",
+    "apiVersion": "v1",
+    "resourceVersion": "53809",
+    "fieldPath": "spec.containers{nginx}"
+   },
+   "reason": "Pulled",
+   "message": "Successfully pulled image \"nginx:1.27-alpine\" in 3.797s (3.797s including waiting). Image size: 20984244 bytes.",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-server-0"
+   },
+   "firstTimestamp": "2026-12-04T08:36:00Z",
+   "lastTimestamp": "2026-12-04T08:36:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58-nvnms.18ee000ddb8dacbd",
+    "namespace": "demo-web",
+    "uid": "dbd72ae9-bedb-42c3-b6aa-7fbfc36c4bdb",
+    "resourceVersion": "53820",
+    "creationTimestamp": "2026-12-04T08:36:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-web",
+    "name": "web-977998b58-nvnms",
+    "uid": "6cc01cb9-697b-49a6-92bb-e01c535dde39",
+    "apiVersion": "v1",
+    "resourceVersion": "53809",
+    "fieldPath": "spec.containers{nginx}"
+   },
+   "reason": "Created",
+   "message": "Container created",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-server-0"
+   },
+   "firstTimestamp": "2026-12-04T08:36:00Z",
+   "lastTimestamp": "2026-12-04T08:36:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58-nvnms.18ee000de03d2519",
+    "namespace": "demo-web",
+    "uid": "3a4a0305-5594-4d78-ae17-806b76f39d06",
+    "resourceVersion": "53822",
+    "creationTimestamp": "2026-12-04T08:36:00Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-web",
+    "name": "web-977998b58-nvnms",
+    "uid": "6cc01cb9-697b-49a6-92bb-e01c535dde39",
+    "apiVersion": "v1",
+    "resourceVersion": "53809",
+    "fieldPath": "spec.containers{nginx}"
+   },
+   "reason": "Started",
+   "message": "Container started",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-server-0"
+   },
+   "firstTimestamp": "2026-12-04T08:36:00Z",
+   "lastTimestamp": "2026-12-04T08:36:00Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58-nvnms.18ee0052a5ecaaf1",
+    "namespace": "demo-web",
+    "uid": "4fb85d73-f364-4155-898f-4bbadb6d27b0",
+    "resourceVersion": "54041",
+    "creationTimestamp": "2026-12-04T08:40:56Z"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "demo-web",
+    "name": "web-977998b58-nvnms",
+    "uid": "6cc01cb9-697b-49a6-92bb-e01c535dde39",
+    "apiVersion": "v1",
+    "resourceVersion": "53809",
+    "fieldPath": "spec.containers{nginx}"
+   },
+   "reason": "Killing",
+   "message": "Stopping container nginx",
+   "source": {
+    "component": "kubelet",
+    "host": "k3d-k8sdash-server-0"
+   },
+   "firstTimestamp": "2026-12-04T08:40:56Z",
+   "lastTimestamp": "2026-12-04T08:40:56Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "k3d-k8sdash-server-0",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58.18ee000cdae5a58a",
+    "namespace": "demo-web",
+    "uid": "43d8902c-356e-430b-a4e2-ab8ba55c9599",
+    "resourceVersion": "53807",
+    "creationTimestamp": "2026-12-04T08:35:56Z"
+   },
+   "involvedObject": {
+    "kind": "ReplicaSet",
+    "namespace": "demo-web",
+    "name": "web-977998b58",
+    "uid": "8d19f588-f60a-42bd-8075-5c793f5dfb35",
+    "apiVersion": "apps/v1",
+    "resourceVersion": "53802"
+   },
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: web-977998b58-nvnms",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:35:56Z",
+   "lastTimestamp": "2026-12-04T08:35:56Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58.18ee0052a5af75ab",
+    "namespace": "demo-web",
+    "uid": "39ab2d08-426c-4742-ba48-b6d5a942e8ce",
+    "resourceVersion": "54036",
+    "creationTimestamp": "2026-12-04T08:40:56Z"
+   },
+   "involvedObject": {
+    "kind": "ReplicaSet",
+    "namespace": "demo-web",
+    "name": "web-977998b58",
+    "uid": "8d19f588-f60a-42bd-8075-5c793f5dfb35",
+    "apiVersion": "apps/v1",
+    "resourceVersion": "54032"
+   },
+   "reason": "SuccessfulDelete",
+   "message": "Deleted pod: web-977998b58-nvnms",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:40:56Z",
+   "lastTimestamp": "2026-12-04T08:40:56Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web.18ee000cc18256d1",
+    "namespace": "demo-web",
+    "uid": "2e0b7657-ae54-4d0d-b74b-6b6ac97240cb",
+    "resourceVersion": "53800",
+    "creationTimestamp": "2026-12-04T08:35:56Z"
+   },
+   "involvedObject": {
+    "kind": "HorizontalPodAutoscaler",
+    "namespace": "demo-web",
+    "name": "web",
+    "uid": "87a48dad-1236-4b86-97c5-35b73307ea40",
+    "apiVersion": "autoscaling/v2",
+    "resourceVersion": "53732"
+   },
+   "reason": "SuccessfulRescale",
+   "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "firstTimestamp": "2026-12-04T08:35:56Z",
+   "lastTimestamp": "2026-12-04T08:35:56Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web.18ee000cc1bc96b9",
+    "namespace": "demo-web",
+    "uid": "6d8810ad-548b-4474-b244-26221edb600d",
+    "resourceVersion": "53803",
+    "creationTimestamp": "2026-12-04T08:35:56Z"
+   },
+   "involvedObject": {
+    "kind": "Deployment",
+    "namespace": "demo-web",
+    "name": "web",
+    "uid": "bf570baf-0d80-4b3a-b267-2d2b7a55b144",
+    "apiVersion": "apps/v1",
+    "resourceVersion": "53799"
+   },
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled up replica set web-977998b58 from 2 to 3",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:35:56Z",
+   "lastTimestamp": "2026-12-04T08:35:56Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web.18ee0052a51f78eb",
+    "namespace": "demo-web",
+    "uid": "1ffbe258-bbcb-4cd6-8bf2-771f7f10c122",
+    "resourceVersion": "54030",
+    "creationTimestamp": "2026-12-04T08:40:56Z"
+   },
+   "involvedObject": {
+    "kind": "HorizontalPodAutoscaler",
+    "namespace": "demo-web",
+    "name": "web",
+    "uid": "87a48dad-1236-4b86-97c5-35b73307ea40",
+    "apiVersion": "autoscaling/v2",
+    "resourceVersion": "53901"
+   },
+   "reason": "SuccessfulRescale",
+   "message": "New size: 2; reason: All metrics below target",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "firstTimestamp": "2026-12-04T08:40:56Z",
+   "lastTimestamp": "2026-12-04T08:40:56Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "web.18ee0052a55ed48b",
+    "namespace": "demo-web",
+    "uid": "15e0582c-9616-445c-bdde-1115325ec24d",
+    "resourceVersion": "54033",
+    "creationTimestamp": "2026-12-04T08:40:56Z"
+   },
+   "involvedObject": {
+    "kind": "Deployment",
+    "namespace": "demo-web",
+    "name": "web",
+    "uid": "bf570baf-0d80-4b3a-b267-2d2b7a55b144",
+    "apiVersion": "apps/v1",
+    "resourceVersion": "54029"
+   },
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled down replica set web-977998b58 from 3 to 2",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "firstTimestamp": "2026-12-04T08:40:56Z",
+   "lastTimestamp": "2026-12-04T08:40:56Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "kind": "Event"
+  },
+  {
+   "metadata": {
+    "name": "traefik.18edbe33fada617d",
+    "namespace": "kube-system",
+    "uid": "862476c8-f4a1-4f44-a94f-b675f55c8891",
+    "resourceVersion": "53479",
+    "creationTimestamp": "2026-12-04T08:28:48Z"
+   },
+   "involvedObject": {
+    "kind": "Service",
+    "namespace": "kube-system",
+    "name": "traefik",
+    "uid": "fcbae521-1056-4ccb-88e4-42e5fa7082a2",
+    "apiVersion": "v1",
+    "resourceVersion": "2990"
+   },
+   "reason": "UpdatedLoadBalancer",
+   "message": "Updated LoadBalancer with new IPs: [10.99.0.6 10.99.0.1 10.99.0.4] -> [10.99.0.6 10.99.0.1 10.99.0.4]",
+   "source": {
+    "component": "service-lb-controller",
+    "host": "k3d-k8sdash-server-0"
+   },
+   "firstTimestamp": "2026-12-03T12:29:16Z",
+   "lastTimestamp": "2026-12-04T08:28:48Z",
+   "count": 6,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "service-lb-controller",
+   "reportingInstance": "k3d-k8sdash-server-0",
+   "kind": "Event"
+  }
+ ]
+}

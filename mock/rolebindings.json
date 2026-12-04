@@ -1,0 +1,290 @@
+{
+ "kind": "RoleBindingList",
+ "apiVersion": "rbac.authorization.k8s.io/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "system:controller:bootstrap-signer",
+    "namespace": "kube-public",
+    "uid": "7a16d039-691e-4c65-b4e0-ece36ee2193e",
+    "resourceVersion": "205",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "bootstrap-signer",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "system:controller:bootstrap-signer"
+   },
+   "kind": "RoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "k3s-cloud-controller-manager-authentication-reader",
+    "namespace": "kube-system",
+    "uid": "6adf8dd3-7a87-40d4-8704-edffad5ff9ae",
+    "resourceVersion": "275",
+    "creationTimestamp": "2026-12-02T12:01:03Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "5089468545c5482413c7f05e837e9b88f02ad052"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4ySv27jMAyHX+XA2fI5sX1xDNxwt3ToFqBdig60xCSqZdKQZPdPkHcvnLRBOyTpKJD88JE/7QB7e08+WGGowTeoUxziVrx9w2iF07YKqZXf4wwSaC0bqGEljv5bNpY3kEBHEQ1GhHoHyCzxMBempzRPpGOgmHorqcYYHU0wO1EgOVuXZyavNmMLNbR5+FIZZ8mvW8vm7z9jhK8iGDuCGrTuftQaetRTfzs0pMJriNTBPgGHDbmLC20xbKGGMquWxZ+qLEpdFtW8mOV6sc5KqvIFLZuqWmdzNFk5n6Afam0elHYyGKWFoxfnyKsOGTfk1ZQEcbT6cFLlCQ15OM6ecfXiaEXrQxi9vfEy9Jdy/R4qnLToJRJPn0JhbwP58azNPoEwHM8C9cPuE3cXTqZXtry0z+P+PQAA//8x+Zq3oQIAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "ccm",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "k3s-cloud-controller-manager",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "extension-apiserver-authentication-reader"
+   },
+   "kind": "RoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "metrics-server-auth-reader",
+    "namespace": "kube-system",
+    "uid": "bc665949-4922-4e88-ace4-658c604dde8e",
+    "resourceVersion": "373",
+    "creationTimestamp": "2026-12-02T12:01:05Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "5d6dedcb51e1c2ee2c5af2045e43d8551b6d83f6"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4ySP0/DMBDFvwq6OQmkbaoqEkNZGNiKxIIYLvZreySxI9sJf6p+d+RCUTs0MFqn9/P7+bwj7uQJzos1VJKrWGXch6118slBrMnqhc/EXg85JVSL0VTSyja4E6PFbCihFoE1B6ZyR2yMDYecj0dbvUIFj5A5sZniEBpEmEQKJRfn9s3ApZuhppLqqT+ZDHly9SBG3y61tuZPhOEWVFI0Sh1Yw/0r4jtWMVf3FVL/4QNa2ifUcIVmVGzLfkslFXquoVVV5MjVBJiogteTm1mB2VQviiKv5noxXc8j9Kdii+BE+dTDDXDpeeORTs42WGF9ePxO7p3tu7E9ni+Rfq/He4CJnyDlTk46wARRB8CxzT4h33/rU/m8O+Ie4QZRWCplexPogteYy8v+KwAA///W26sDjQIAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "auth-reader",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "metrics-server",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "extension-apiserver-authentication-reader"
+   },
+   "kind": "RoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system::extension-apiserver-authentication-reader",
+    "namespace": "kube-system",
+    "uid": "762e1fa5-2f16-4997-8745-42b9708c216c",
+    "resourceVersion": "199",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:kube-controller-manager"
+    },
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:kube-scheduler"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "extension-apiserver-authentication-reader"
+   },
+   "kind": "RoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system::leader-locking-kube-controller-manager",
+    "namespace": "kube-system",
+    "uid": "3d7588d4-7a42-4395-bb2b-0ed872b68d32",
+    "resourceVersion": "200",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:kube-controller-manager"
+    },
+    {
+     "kind": "ServiceAccount",
+     "name": "kube-controller-manager",
+     "namespace": "kube-system"
+    },
+    {
+     "kind": "ServiceAccount",
+     "name": "leader-election-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "system::leader-locking-kube-controller-manager"
+   },
+   "kind": "RoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system::leader-locking-kube-scheduler",
+    "namespace": "kube-system",
+    "uid": "5451fdd1-5b6a-415e-8074-399ed585488e",
+    "resourceVersion": "201",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:kube-scheduler"
+    },
+    {
+     "kind": "ServiceAccount",
+     "name": "kube-scheduler",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "system::leader-locking-kube-scheduler"
+   },
+   "kind": "RoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:bootstrap-signer",
+    "namespace": "kube-system",
+    "uid": "ee0b87ee-e559-45f8-b125-bc5b4900fd58",
+    "resourceVersion": "202",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "bootstrap-signer",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "system:controller:bootstrap-signer"
+   },
+   "kind": "RoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:cloud-provider",
+    "namespace": "kube-system",
+    "uid": "9af3bc8b-8122-4d50-8cd5-5bef7134958a",
+    "resourceVersion": "203",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "cloud-provider",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "system:controller:cloud-provider"
+   },
+   "kind": "RoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:token-cleaner",
+    "namespace": "kube-system",
+    "uid": "32a61d45-e3f1-46c6-adee-d9083739055d",
+    "resourceVersion": "204",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "token-cleaner",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "system:controller:token-cleaner"
+   },
+   "kind": "RoleBinding"
+  }
+ ]
+}

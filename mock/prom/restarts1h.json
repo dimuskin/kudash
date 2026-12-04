@@ -1,0 +1,18 @@
+[
+ {
+  "labels": {
+   "container": "app",
+   "namespace": "demo-broken",
+   "pod": "crasher-bc6fd489f-z69tm"
+  },
+  "value": 12.100840336134453
+ },
+ {
+  "labels": {
+   "container": "app",
+   "namespace": "demo-broken",
+   "pod": "memory-hog-6557c59559-bkt4k"
+  },
+  "value": 11.092436974789916
+ }
+]

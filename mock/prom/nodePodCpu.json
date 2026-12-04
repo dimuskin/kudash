@@ -1,0 +1,20 @@
+[
+ {
+  "labels": {
+   "node": "k3d-k8sdash-agent-1"
+  },
+  "value": 0.26934515148596605
+ },
+ {
+  "labels": {
+   "node": "k3d-k8sdash-server-0"
+  },
+  "value": 0.28401219509979614
+ },
+ {
+  "labels": {
+   "node": "k3d-k8sdash-agent-0"
+  },
+  "value": 0.7728304190043069
+ }
+]

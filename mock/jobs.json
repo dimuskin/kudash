@@ -1,0 +1,845 @@
+{
+ "kind": "JobList",
+ "apiVersion": "batch/v1",
+ "metadata": {
+  "resourceVersion": "55352"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "backup-29939580",
+    "namespace": "demo-data",
+    "uid": "a8404c08-7c8c-4e74-b2ad-5779a0239fcc",
+    "resourceVersion": "54848",
+    "generation": 1,
+    "creationTimestamp": "2026-12-04T09:00:00Z",
+    "labels": {
+     "batch.kubernetes.io/controller-uid": "a8404c08-7c8c-4e74-b2ad-5779a0239fcc",
+     "batch.kubernetes.io/job-name": "backup-29939580",
+     "controller-uid": "a8404c08-7c8c-4e74-b2ad-5779a0239fcc",
+     "job-name": "backup-29939580"
+    },
+    "annotations": {
+     "batch.kubernetes.io/cronjob-scheduled-timestamp": "2026-12-04T09:00:00Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "name": "backup",
+      "uid": "67459e0f-3398-4dc6-8efb-e8e596ce0c1f",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "parallelism": 1,
+    "completions": 1,
+    "backoffLimit": 6,
+    "selector": {
+     "matchLabels": {
+      "batch.kubernetes.io/controller-uid": "a8404c08-7c8c-4e74-b2ad-5779a0239fcc"
+     }
+    },
+    "manualSelector": false,
+    "template": {
+     "metadata": {
+      "labels": {
+       "batch.kubernetes.io/controller-uid": "a8404c08-7c8c-4e74-b2ad-5779a0239fcc",
+       "batch.kubernetes.io/job-name": "backup-29939580",
+       "controller-uid": "a8404c08-7c8c-4e74-b2ad-5779a0239fcc",
+       "job-name": "backup-29939580"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "backup",
+        "image": "busybox:1.36",
+        "command": [
+         "sh",
+         "-c",
+         "echo backing up; sleep 3"
+        ],
+        "resources": {},
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent"
+       }
+      ],
+      "restartPolicy": "Never",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "securityContext": {},
+      "schedulerName": "default-scheduler"
+     }
+    },
+    "completionMode": "NonIndexed",
+    "suspend": false,
+    "podReplacementPolicy": "TerminatingOrFailed"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "SuccessCriteriaMet",
+      "status": "True",
+      "lastProbeTime": "2026-12-04T09:00:06Z",
+      "lastTransitionTime": "2026-12-04T09:00:06Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     },
+     {
+      "type": "Complete",
+      "status": "True",
+      "lastProbeTime": "2026-12-04T09:00:06Z",
+      "lastTransitionTime": "2026-12-04T09:00:06Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     }
+    ],
+    "startTime": "2026-12-04T09:00:00Z",
+    "completionTime": "2026-12-04T09:00:06Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {},
+    "ready": 0
+   },
+   "kind": "Job"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939585",
+    "namespace": "demo-data",
+    "uid": "a72cdb11-6233-4fb5-a952-12607ba05796",
+    "resourceVersion": "55053",
+    "generation": 1,
+    "creationTimestamp": "2026-12-04T09:05:00Z",
+    "labels": {
+     "batch.kubernetes.io/controller-uid": "a72cdb11-6233-4fb5-a952-12607ba05796",
+     "batch.kubernetes.io/job-name": "backup-29939585",
+     "controller-uid": "a72cdb11-6233-4fb5-a952-12607ba05796",
+     "job-name": "backup-29939585"
+    },
+    "annotations": {
+     "batch.kubernetes.io/cronjob-scheduled-timestamp": "2026-12-04T09:05:00Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "name": "backup",
+      "uid": "67459e0f-3398-4dc6-8efb-e8e596ce0c1f",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "parallelism": 1,
+    "completions": 1,
+    "backoffLimit": 6,
+    "selector": {
+     "matchLabels": {
+      "batch.kubernetes.io/controller-uid": "a72cdb11-6233-4fb5-a952-12607ba05796"
+     }
+    },
+    "manualSelector": false,
+    "template": {
+     "metadata": {
+      "labels": {
+       "batch.kubernetes.io/controller-uid": "a72cdb11-6233-4fb5-a952-12607ba05796",
+       "batch.kubernetes.io/job-name": "backup-29939585",
+       "controller-uid": "a72cdb11-6233-4fb5-a952-12607ba05796",
+       "job-name": "backup-29939585"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "backup",
+        "image": "busybox:1.36",
+        "command": [
+         "sh",
+         "-c",
+         "echo backing up; sleep 3"
+        ],
+        "resources": {},
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent"
+       }
+      ],
+      "restartPolicy": "Never",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "securityContext": {},
+      "schedulerName": "default-scheduler"
+     }
+    },
+    "completionMode": "NonIndexed",
+    "suspend": false,
+    "podReplacementPolicy": "TerminatingOrFailed"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "SuccessCriteriaMet",
+      "status": "True",
+      "lastProbeTime": "2026-12-04T09:05:06Z",
+      "lastTransitionTime": "2026-12-04T09:05:06Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     },
+     {
+      "type": "Complete",
+      "status": "True",
+      "lastProbeTime": "2026-12-04T09:05:06Z",
+      "lastTransitionTime": "2026-12-04T09:05:06Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     }
+    ],
+    "startTime": "2026-12-04T09:05:00Z",
+    "completionTime": "2026-12-04T09:05:06Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {},
+    "ready": 0
+   },
+   "kind": "Job"
+  },
+  {
+   "metadata": {
+    "name": "backup-29939590",
+    "namespace": "demo-data",
+    "uid": "37db8fcb-be39-4506-bbe3-c048b5cbc0f3",
+    "resourceVersion": "55260",
+    "generation": 1,
+    "creationTimestamp": "2026-12-04T09:10:00Z",
+    "labels": {
+     "batch.kubernetes.io/controller-uid": "37db8fcb-be39-4506-bbe3-c048b5cbc0f3",
+     "batch.kubernetes.io/job-name": "backup-29939590",
+     "controller-uid": "37db8fcb-be39-4506-bbe3-c048b5cbc0f3",
+     "job-name": "backup-29939590"
+    },
+    "annotations": {
+     "batch.kubernetes.io/cronjob-scheduled-timestamp": "2026-12-04T09:10:00Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "name": "backup",
+      "uid": "67459e0f-3398-4dc6-8efb-e8e596ce0c1f",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "parallelism": 1,
+    "completions": 1,
+    "backoffLimit": 6,
+    "selector": {
+     "matchLabels": {
+      "batch.kubernetes.io/controller-uid": "37db8fcb-be39-4506-bbe3-c048b5cbc0f3"
+     }
+    },
+    "manualSelector": false,
+    "template": {
+     "metadata": {
+      "labels": {
+       "batch.kubernetes.io/controller-uid": "37db8fcb-be39-4506-bbe3-c048b5cbc0f3",
+       "batch.kubernetes.io/job-name": "backup-29939590",
+       "controller-uid": "37db8fcb-be39-4506-bbe3-c048b5cbc0f3",
+       "job-name": "backup-29939590"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "backup",
+        "image": "busybox:1.36",
+        "command": [
+         "sh",
+         "-c",
+         "echo backing up; sleep 3"
+        ],
+        "resources": {},
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent"
+       }
+      ],
+      "restartPolicy": "Never",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "securityContext": {},
+      "schedulerName": "default-scheduler"
+     }
+    },
+    "completionMode": "NonIndexed",
+    "suspend": false,
+    "podReplacementPolicy": "TerminatingOrFailed"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "SuccessCriteriaMet",
+      "status": "True",
+      "lastProbeTime": "2026-12-04T09:10:06Z",
+      "lastTransitionTime": "2026-12-04T09:10:06Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     },
+     {
+      "type": "Complete",
+      "status": "True",
+      "lastProbeTime": "2026-12-04T09:10:06Z",
+      "lastTransitionTime": "2026-12-04T09:10:06Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     }
+    ],
+    "startTime": "2026-12-04T09:10:00Z",
+    "completionTime": "2026-12-04T09:10:06Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {},
+    "ready": 0
+   },
+   "kind": "Job"
+  },
+  {
+   "metadata": {
+    "name": "helm-install-traefik",
+    "namespace": "kube-system",
+    "uid": "c95b30db-77a4-4cd8-9f1c-f72dbff7b561",
+    "resourceVersion": "780",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:01:07Z",
+    "labels": {
+     "helmcharts.helm.cattle.io/chart": "traefik",
+     "objectset.rio.cattle.io/hash": "c0f97ea7a25e3dec71957c7a3241a38f3e5fae5f"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/5xWb4/auBP+Kj9Z6qtfEpLwJ2ykvshC6HLlTwR0dadqhYyZgA8nztkOLVrx3U92skvobrfbexebmccz8zwzwyPCBb0HISnPUYg2WJF96+ghCx1ovkUh+oNvkIUyUHiLFUbhI8J5zhVWlOdSH/nmbyBKgnIE5Q7BSjFwKG9R7b0HltmE50pwxkDYZI+FsgXsqFTCYCDrpwj8Ww7C3h0PNVDjp6Nn/e8zzbcf74BlAw36S5wcZ4BCpASGlB7eZS4LTLTPodyALU9SQYbOFmJ4A8zkrqMyKUnnhwDN7bue22O5RyEibnoTAA6w34X2Fkjg3XQDEuC23/Fwu5+2oZti6KY6gDoVU1yaS4UZsy8P/SxyC5nMFpCCgJyAROHXH+h/UWVkoQ3j5DDXnkNgYCgLU8wkWOhC7PNVrZomLS8KXxppeP0+6XvBxt50+qndCbyN3fc7gd1N+z2ftH0/8Nvo/HC2kCyA6GpvMDnwNJ3QjCoUeq7rWkhBVjCsQP/+hkjfIIrnKd3dVSQs7yK/2/vYH3pe178NuvFtr++N+nEvjj0v7g29Uc/rj25HNx1v2PGHN7eB3wtivx243XZn2A3+qzrOjSx1UTHNQdT8iJ3+QDXPyEK2LUHZUgma75CFdoxvMHMqkoeQ4pKpRdVgp4/owUKQHw1SzcMsmsbIQkfMyiYtZ+vZ4j5eLMfzWfNqESfz5vkunkzXw8X4Pl40sCQQAappN7iLFqu1fnKZRIPmu9c9de3QMNsrVciw1frw+PnLbbyYxat4uY6S8flDS2p+SVVL2arzsNs3jusErvf/stCfL4J+JblVtPgU/1aU0ZfV3TqJlsv1YBEP49lqHE2WDTfTDE2H8WwZD74s4vXy8zhZryZLHcd49NdbPskkGs/Wd6tV8pbVbL5OFvM/m0iOPBLLIayUCoTDOMHM8lyn4zuu47a8njm060MTaxSNJzrIZD4ZD5qIAp7kd36wEM3wztzinOxBtA6MFgUIW4s8PLqO5zquvSkp2/qu33O7XhvVTknJWMIZJSddk3TGVSJAQt4YExoEWUiA5KUwQ+oRMd3x5osUJQpR2zcrKePiZE6fdN8J+KcE2TTzXDdrGnrutOo0IKWg6jTguYLvyowLxvi3RNAjZbCDWBLM8PWowwXeUEYVrULaCl7otowmE/RgXsfbec5OC87ViDKoNRMqUcLZQkfOygymvMxV1daZ/kyw0lOntecZXFWx5dRlqIvS/M0Q9it3gskeXvpX1+8CMGPxFYTq/gWEyorGqM+KlxY/IhptyVfsrteGHodaIOcHLb2cb2EJDIjiQtOg+1PkoECazS1RiBjNy+9aEIWg3NDMsJSzCq2ixa57wyaCKkowqwSnsFDP6pznI0xZKXQVXxGMKPNIzniu+a5YNmaEZ0UieEqZ2UjqVJjpWeaKZlAP51qD4kgJRITo3GeNhX7Zk5VoKr1AVqjTkIpqz21pmaEQTStln3+uk99zu8jjN/0uonif45NArqWgKeP6TxJsTYtV5ZryLaCw47sWeh4JXx+fdk34iKiCrLo7wKn53+PewA5qAVmoqBRWvWa7tuu69rOxfWXtnHBWDbsnGRqb2vWyth/OOo0q/ykuXg/7CqLW8wXjNaUbhSisSj1rzud/AwAA///7kJH+pQsAAA",
+     "objectset.rio.cattle.io/id": "helm-controller-chart-registration",
+     "objectset.rio.cattle.io/owner-gvk": "helm.cattle.io/v1, Kind=HelmChart",
+     "objectset.rio.cattle.io/owner-name": "traefik",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "helm.cattle.io/v1",
+      "kind": "HelmChart",
+      "name": "traefik",
+      "uid": "188c817b-b48f-471b-8247-5f862c322723",
+      "controller": false,
+      "blockOwnerDeletion": false
+     }
+    ]
+   },
+   "spec": {
+    "parallelism": 1,
+    "completions": 1,
+    "backoffLimit": 1000,
+    "selector": {
+     "matchLabels": {
+      "batch.kubernetes.io/controller-uid": "c95b30db-77a4-4cd8-9f1c-f72dbff7b561"
+     }
+    },
+    "manualSelector": false,
+    "template": {
+     "metadata": {
+      "labels": {
+       "batch.kubernetes.io/controller-uid": "c95b30db-77a4-4cd8-9f1c-f72dbff7b561",
+       "batch.kubernetes.io/job-name": "helm-install-traefik",
+       "controller-uid": "c95b30db-77a4-4cd8-9f1c-f72dbff7b561",
+       "helmcharts.helm.cattle.io/chart": "traefik",
+       "job-name": "helm-install-traefik"
+      },
+      "annotations": {
+       "helmcharts.helm.cattle.io/configHash": "SHA256=8D1152B75EB681F8E6EE11E6D1F618FBF941D42D9B7267E2370534D57EA8EF9D"
+      }
+     },
+     "spec": {
+      "volumes": [
+       {
+        "name": "klipper-helm",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "klipper-cache",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "klipper-config",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "tmp",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "values",
+        "projected": {
+         "sources": [
+          {
+           "secret": {
+            "name": "chart-values-traefik",
+            "items": [
+             {
+              "key": "HelmChartValuesContent",
+              "path": "values-0-000-HelmChart-ValuesContent.yaml"
+             }
+            ]
+           }
+          }
+         ],
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "content",
+        "configMap": {
+         "name": "chart-content-traefik",
+         "defaultMode": 420
+        }
+       }
+      ],
+      "containers": [
+       {
+        "name": "helm",
+        "image": "rancher/klipper-helm:v0.10.0-build20260513",
+        "args": [
+         "install",
+         "--set-string",
+         "global.systemDefaultRegistry="
+        ],
+        "env": [
+         {
+          "name": "NAME",
+          "valueHidden": true
+         },
+         {
+          "name": "VERSION",
+          "valueHidden": false
+         },
+         {
+          "name": "REPO",
+          "valueHidden": false
+         },
+         {
+          "name": "HELM_DRIVER",
+          "valueHidden": true
+         },
+         {
+          "name": "CHART_NAMESPACE",
+          "valueHidden": true
+         },
+         {
+          "name": "CHART",
+          "valueHidden": true
+         },
+         {
+          "name": "HELM_VERSION",
+          "valueHidden": false
+         },
+         {
+          "name": "TARGET_NAMESPACE",
+          "valueHidden": true
+         },
+         {
+          "name": "AUTH_PASS_CREDENTIALS",
+          "valueHidden": true
+         },
+         {
+          "name": "INSECURE_SKIP_TLS_VERIFY",
+          "valueHidden": true
+         },
+         {
+          "name": "PLAIN_HTTP",
+          "valueHidden": true
+         },
+         {
+          "name": "NO_PROXY",
+          "valueHidden": true
+         },
+         {
+          "name": "FAILURE_POLICY",
+          "valueHidden": true
+         }
+        ],
+        "resources": {
+         "limits": {
+          "cpu": "32",
+          "memory": "32G"
+         },
+         "requests": {
+          "cpu": "100m",
+          "memory": "10M"
+         }
+        },
+        "volumeMounts": [
+         {
+          "name": "klipper-helm",
+          "mountPath": "/home/klipper-helm/.helm"
+         },
+         {
+          "name": "klipper-cache",
+          "mountPath": "/home/klipper-helm/.cache"
+         },
+         {
+          "name": "klipper-config",
+          "mountPath": "/home/klipper-helm/.config"
+         },
+         {
+          "name": "tmp",
+          "mountPath": "/tmp"
+         },
+         {
+          "name": "values",
+          "mountPath": "/config"
+         },
+         {
+          "name": "content",
+          "mountPath": "/chart"
+         }
+        ],
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false
+        }
+       }
+      ],
+      "restartPolicy": "OnFailure",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "nodeSelector": {
+       "kubernetes.io/os": "linux"
+      },
+      "serviceAccountName": "helm-traefik",
+      "serviceAccount": "helm-traefik",
+      "securityContext": {
+       "runAsNonRoot": true,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "schedulerName": "default-scheduler",
+      "priorityClassName": "system-cluster-critical"
+     }
+    },
+    "completionMode": "NonIndexed",
+    "suspend": false,
+    "podReplacementPolicy": "TerminatingOrFailed"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "SuccessCriteriaMet",
+      "status": "True",
+      "lastProbeTime": "2026-12-02T12:01:37Z",
+      "lastTransitionTime": "2026-12-02T12:01:37Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     },
+     {
+      "type": "Complete",
+      "status": "True",
+      "lastProbeTime": "2026-12-02T12:01:37Z",
+      "lastTransitionTime": "2026-12-02T12:01:37Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     }
+    ],
+    "startTime": "2026-12-02T12:01:07Z",
+    "completionTime": "2026-12-02T12:01:37Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {},
+    "ready": 0
+   },
+   "kind": "Job"
+  },
+  {
+   "metadata": {
+    "name": "helm-install-traefik-crd",
+    "namespace": "kube-system",
+    "uid": "e3732ecf-5b9f-47b3-a662-758578f011f4",
+    "resourceVersion": "776",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:01:07Z",
+    "labels": {
+     "helmcharts.helm.cattle.io/chart": "traefik-crd",
+     "objectset.rio.cattle.io/hash": "48ff3d5c3117b372fcdca509795f9f2702af0592"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/6RW3W7bOBN9lQ8EevVJsiTLcSSgF4ojN976R7DdYhdFYNDUKOaaErUk5dYI/O4LUmoqJ26aYu9MauZwZs6ZGT8iXNHPICTlJYrQFiuy6x08ZKE9LTMUoT/4FlmoAIUzrDCKHhEuS66woryU+si3fwNREpQjKHcIVoqBQ3mPau8dsMImvFSCMwbCJjsslC3ggUolDAayforAv5Yg7IfDvgXqfDp41v8+0jJ7fwesGGnQX+KUuAAUISUw5HRvE5G9yUVWmGi/fb0FWx6lggKdLMTwFpjJX0dm0pLOsyDN7Zuf3GG5QxEKrvO8nw1I3/OG2/7Qz0lG8MANh+EgD3N/6Po4dwehr4NoUzJFpqVUmDH7/LGfZWAhk+ESchBQEpAo+vJMCi8qjiy0ZZzsF9rzFhgY+qIcMwkW+kHy01WroC5FF0mojVS2WRhinwxt13OxHfSvB/YWk4ENXoavQuJnsCXodH+ykKyA6MpvMdnzPJ/SgioUea7rWkhBUTGsQH9/RbSvkMbLnD7cNWSs7mJ/cPU+6d+4oyDww+vxyBt5QRiPb8bB6DoMr8Y3oR/4wzgJvCS4CsKbsB+M4iAchKF3M/wvSjl1MtXFxbQE0fIkHvQP1HKO7i0E5cF8ags8j2cJstABs/p5vU/Wk9XnZLmaLObdq2WSLrrnu2Q629wuJ5+TZQdPAhGgunaju3i53uhnV2k86r593jjnDh2znVKVjHq9d48fP90ky3myTlabOJ2c3vWkJo40RZK9Ti52P3RcZ+h6/6+rF0FfSG4dLz8kvxVl/Gl9t0nj1WozWia3yXw9iaerjptRetdhMl8lo0/LZLP6OEk36+lKxzEZ//WaTzqNJ/PN3XqdvmY1X2zS5eLPLpIjD8RyCKulAuEwTjCzPNcJfMd13J53ZQ799tDFGseTqQ4yXUwnoy6igO+aOt1biBb4wdzikuxA9PaMVhUIW6s3OriO5zquva0py3zXv3IHXh+1TmnNWMoZJUddk3zOVSpAQtmZARoEWUiA5LUwE+gRMd3K5hepahShvm92T8HF0Zw+6IYS8E8NsmvmuW7RNfTcWdM+QGpB1XHESwXflJkDjPGvqaAHyuABEkkww+dzDFd4SxlVtAkpE7zSvRZPp+jevI6zRcmOS87VmDJoNRMpUcPJQgfO6gJmvC5V06uF/plipcdJb8cLOKtiz2nL0Bal+80Q9it3gskOXvo3128CMPPuAkJz/wJCFVVnjhfVS4vniEZb8oLd+U7QM04L5HSvpVfyDFbAgCguNA26P0UJCqRZzxJFiNGy/qYFUQnKDc0MSzlv0Bpa7LY3bCKoogSzRnAKC/WkzkU5xpTVQlfxgmBEXcZyzkvNd8OyMSO8qFLBc8rMqlHHykzPulS0gFvIcc1Uq0FxoARiQnTu887GPl+CjXAazUBRqeMtFc0Sy2hdoAjNGnWffq6V33P7IZHf9PshjLc5fhfJuRw0bVz/E4LMtFlTshnPAEWB71roaSx8efy+b6InkOZ/ZANln2/N+5N+rIlyhqvL4GcwrfLOcS7p0vCpsKr1ZDid/g0AAP//8pjbaDwLAAA",
+     "objectset.rio.cattle.io/id": "helm-controller-chart-registration",
+     "objectset.rio.cattle.io/owner-gvk": "helm.cattle.io/v1, Kind=HelmChart",
+     "objectset.rio.cattle.io/owner-name": "traefik-crd",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "helm.cattle.io/v1",
+      "kind": "HelmChart",
+      "name": "traefik-crd",
+      "uid": "bd99a2c7-010a-4385-bac5-e1da69c2debc",
+      "controller": false,
+      "blockOwnerDeletion": false
+     }
+    ]
+   },
+   "spec": {
+    "parallelism": 1,
+    "completions": 1,
+    "backoffLimit": 1000,
+    "selector": {
+     "matchLabels": {
+      "batch.kubernetes.io/controller-uid": "e3732ecf-5b9f-47b3-a662-758578f011f4"
+     }
+    },
+    "manualSelector": false,
+    "template": {
+     "metadata": {
+      "labels": {
+       "batch.kubernetes.io/controller-uid": "e3732ecf-5b9f-47b3-a662-758578f011f4",
+       "batch.kubernetes.io/job-name": "helm-install-traefik-crd",
+       "controller-uid": "e3732ecf-5b9f-47b3-a662-758578f011f4",
+       "helmcharts.helm.cattle.io/chart": "traefik-crd",
+       "job-name": "helm-install-traefik-crd"
+      },
+      "annotations": {
+       "helmcharts.helm.cattle.io/configHash": "SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+     },
+     "spec": {
+      "volumes": [
+       {
+        "name": "klipper-helm",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "klipper-cache",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "klipper-config",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "tmp",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "values",
+        "projected": {
+         "sources": [
+          {
+           "secret": {
+            "name": "chart-values-traefik-crd"
+           }
+          }
+         ],
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "content",
+        "configMap": {
+         "name": "chart-content-traefik-crd",
+         "defaultMode": 420
+        }
+       }
+      ],
+      "containers": [
+       {
+        "name": "helm",
+        "image": "rancher/klipper-helm:v0.10.0-build20260513",
+        "args": [
+         "install"
+        ],
+        "env": [
+         {
+          "name": "NAME",
+          "valueHidden": true
+         },
+         {
+          "name": "VERSION",
+          "valueHidden": false
+         },
+         {
+          "name": "REPO",
+          "valueHidden": false
+         },
+         {
+          "name": "HELM_DRIVER",
+          "valueHidden": true
+         },
+         {
+          "name": "CHART_NAMESPACE",
+          "valueHidden": true
+         },
+         {
+          "name": "CHART",
+          "valueHidden": true
+         },
+         {
+          "name": "HELM_VERSION",
+          "valueHidden": false
+         },
+         {
+          "name": "TARGET_NAMESPACE",
+          "valueHidden": true
+         },
+         {
+          "name": "AUTH_PASS_CREDENTIALS",
+          "valueHidden": true
+         },
+         {
+          "name": "INSECURE_SKIP_TLS_VERIFY",
+          "valueHidden": true
+         },
+         {
+          "name": "PLAIN_HTTP",
+          "valueHidden": true
+         },
+         {
+          "name": "NO_PROXY",
+          "valueHidden": true
+         },
+         {
+          "name": "FAILURE_POLICY",
+          "valueHidden": true
+         }
+        ],
+        "resources": {
+         "limits": {
+          "cpu": "32",
+          "memory": "32G"
+         },
+         "requests": {
+          "cpu": "100m",
+          "memory": "10M"
+         }
+        },
+        "volumeMounts": [
+         {
+          "name": "klipper-helm",
+          "mountPath": "/home/klipper-helm/.helm"
+         },
+         {
+          "name": "klipper-cache",
+          "mountPath": "/home/klipper-helm/.cache"
+         },
+         {
+          "name": "klipper-config",
+          "mountPath": "/home/klipper-helm/.config"
+         },
+         {
+          "name": "tmp",
+          "mountPath": "/tmp"
+         },
+         {
+          "name": "values",
+          "mountPath": "/config"
+         },
+         {
+          "name": "content",
+          "mountPath": "/chart"
+         }
+        ],
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false
+        }
+       }
+      ],
+      "restartPolicy": "OnFailure",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "nodeSelector": {
+       "kubernetes.io/os": "linux"
+      },
+      "serviceAccountName": "helm-traefik-crd",
+      "serviceAccount": "helm-traefik-crd",
+      "securityContext": {
+       "runAsNonRoot": true,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "schedulerName": "default-scheduler",
+      "priorityClassName": "system-cluster-critical"
+     }
+    },
+    "completionMode": "NonIndexed",
+    "suspend": false,
+    "podReplacementPolicy": "TerminatingOrFailed"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "SuccessCriteriaMet",
+      "status": "True",
+      "lastProbeTime": "2026-12-02T12:01:36Z",
+      "lastTransitionTime": "2026-12-02T12:01:36Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     },
+     {
+      "type": "Complete",
+      "status": "True",
+      "lastProbeTime": "2026-12-02T12:01:36Z",
+      "lastTransitionTime": "2026-12-02T12:01:36Z",
+      "reason": "CompletionsReached",
+      "message": "Reached expected number of succeeded pods"
+     }
+    ],
+    "startTime": "2026-12-02T12:01:07Z",
+    "completionTime": "2026-12-02T12:01:36Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {},
+    "ready": 0
+   },
+   "kind": "Job"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "labels": {
+   "namespace": "demo-data",
+   "persistentvolumeclaim": "data-db-0"
+  },
+  "value": 976685617152
+ },
+ {
+  "labels": {
+   "namespace": "default",
+   "persistentvolumeclaim": "data-ingest-0"
+  },
+  "value": 976675733504
+ },
+ {
+  "labels": {
+   "namespace": "demo-load",
+   "persistentvolumeclaim": "data-ingest-0"
+  },
+  "value": 976675733504
+ }
+]

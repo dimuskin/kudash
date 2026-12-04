@@ -1,0 +1,35 @@
+# kube-prometheus-stack for the local k3d cluster (see README.md here).
+# Release name kube-prometheus-stack in namespace monitoring, so the Prometheus
+# Service has the same name as on the real clusters.
+grafana:
+  enabled: false
+# k3s runs these inside the k3s binary and does not expose their metrics:
+# scraping them would only fire "target down" alerts.
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+prometheus:
+  prometheusSpec:
+    retention: 2d
+    resources:
+      requests: { cpu: 100m, memory: 400Mi }
+      limits: { memory: 1Gi }
+    # Pick up every ServiceMonitor / PodMonitor / rule, not only the chart's own.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+prometheus-node-exporter:
+  # k3d nodes are containers on Docker Desktop: mounting / with rshared
+  # propagation fails there. Without it the node's own disks are still read
+  # from /proc and /sys.
+  hostRootFsMount:
+    enabled: false

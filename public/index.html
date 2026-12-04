@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes</title>
+  <link rel="icon" id="favicon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <span class="logo" id="logo" aria-hidden="true"></span>
+      <div>
+        <h1 id="title">Kubernetes</h1>
+        <p class="meta" id="meta">Loading…</p>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="view-switch" role="tablist" aria-label="View" id="views">
+        <button role="tab" data-view="overview" aria-selected="true">Overview</button>
+        <button role="tab" data-view="nodes" aria-selected="false">Nodes</button>
+        <button role="tab" data-view="namespaces" aria-selected="false">Namespaces</button>
+        <button role="tab" data-view="workloads" aria-selected="false">Workloads</button>
+        <button role="tab" data-view="pods" aria-selected="false">Pods</button>
+        <button role="tab" data-view="network" aria-selected="false">Network</button>
+        <button role="tab" data-view="storage" aria-selected="false">Storage</button>
+        <button role="tab" data-view="security" aria-selected="false">Security</button>
+        <button role="tab" data-view="events" aria-selected="false">Events</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Theme: auto / dark / light"></button>
+      <button class="icon-btn" id="simpleBtn" title="Simple mode: is the cluster OK, and what to do if not (for on-call and wall screens)" aria-pressed="false">◉ Simple</button>
+      <button class="icon-btn" id="tvBtn" title="Wall-screen mode (Esc to exit)">⛶ TV</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="main"><p class="empty">Loading…</p></main>
+
+  <div id="drawer" hidden></div>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

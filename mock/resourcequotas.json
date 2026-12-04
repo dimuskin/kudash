@@ -1,0 +1,8 @@
+{
+ "kind": "ResourceQuotaList",
+ "apiVersion": "v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": []
+}

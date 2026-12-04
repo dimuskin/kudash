@@ -1,0 +1,194 @@
+[
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.6:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/hostname",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-xrngz",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.6:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/hosts",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-xrngz",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.6:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/resolv.conf",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-xrngz",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.6:9100",
+   "job": "node-exporter",
+   "mountpoint": "/var/log",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-xrngz",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.4:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/hostname",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-s9g4d",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.4:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/hosts",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-s9g4d",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.4:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/resolv.conf",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-s9g4d",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.4:9100",
+   "job": "node-exporter",
+   "mountpoint": "/var/log",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-s9g4d",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.1:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/hostname",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-2hrqp",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.1:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/hosts",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-2hrqp",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.1:9100",
+   "job": "node-exporter",
+   "mountpoint": "/etc/resolv.conf",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-2hrqp",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ },
+ {
+  "labels": {
+   "__name__": "node_filesystem_size_bytes",
+   "container": "node-exporter",
+   "device": "/dev/sdf",
+   "endpoint": "http-metrics",
+   "fstype": "ext4",
+   "instance": "10.99.0.1:9100",
+   "job": "node-exporter",
+   "mountpoint": "/var/log",
+   "namespace": "monitoring",
+   "pod": "kube-prometheus-stack-prometheus-node-exporter-2hrqp",
+   "service": "kube-prometheus-stack-prometheus-node-exporter"
+  },
+  "value": 1081101176832
+ }
+]

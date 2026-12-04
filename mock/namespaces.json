@@ -1,0 +1,216 @@
+{
+ "kind": "NamespaceList",
+ "apiVersion": "v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "default",
+    "uid": "28670ef3-42fe-43a5-8f31-a0ab5bb62be7",
+    "resourceVersion": "28",
+    "creationTimestamp": "2026-12-02T12:00:58Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "default"
+    }
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "demo-broken",
+    "uid": "05e3ef08-da46-414b-b7ce-43b4e4f18ed5",
+    "resourceVersion": "901",
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "demo-broken"
+    },
+    "annotations": {}
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "demo-data",
+    "uid": "e46576d9-5b2b-4cb1-8958-a1dcdb6b7842",
+    "resourceVersion": "965",
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "demo-data"
+    },
+    "annotations": {}
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "demo-load",
+    "uid": "df19cc11-5565-41f5-a571-635a14119a76",
+    "resourceVersion": "3278",
+    "creationTimestamp": "2026-12-03T12:30:22Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "demo-load"
+    },
+    "annotations": {}
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "demo-web",
+    "uid": "a4418a4c-2046-4436-8297-2bbdad779d9d",
+    "resourceVersion": "870",
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "demo-web",
+     "team": "demo"
+    },
+    "annotations": {}
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "kudash",
+    "uid": "b4723dd3-1658-4d72-9ba8-1e4be7e44b8b",
+    "resourceVersion": "845",
+    "creationTimestamp": "2026-12-02T12:02:01Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "kudash"
+    },
+    "annotations": {}
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "kube-node-lease",
+    "uid": "7415eced-b2f6-484c-b95c-7b54be0ee5b8",
+    "resourceVersion": "36",
+    "creationTimestamp": "2026-12-02T12:00:58Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "kube-node-lease"
+    }
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "kube-public",
+    "uid": "2d04b7db-e408-4514-9c49-03f684f8986d",
+    "resourceVersion": "19",
+    "creationTimestamp": "2026-12-02T12:00:58Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "kube-public"
+    }
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "kube-system",
+    "uid": "907be3b4-b7da-4f40-a604-1d7e80fabeae",
+    "resourceVersion": "9",
+    "creationTimestamp": "2026-12-02T12:00:58Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "kube-system"
+    }
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  },
+  {
+   "metadata": {
+    "name": "monitoring",
+    "uid": "f31849a6-dc43-4ddf-bb37-757f192c8a27",
+    "resourceVersion": "1683",
+    "creationTimestamp": "2026-12-02T12:11:10Z",
+    "labels": {
+     "kubernetes.io/metadata.name": "monitoring",
+     "name": "monitoring"
+    }
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   },
+   "kind": "Namespace"
+  }
+ ]
+}

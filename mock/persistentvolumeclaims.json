@@ -1,0 +1,99 @@
+{
+ "kind": "PersistentVolumeClaimList",
+ "apiVersion": "v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "data-db-0",
+    "namespace": "demo-data",
+    "uid": "4529feaa-c750-401b-b3a4-2ded33c32a0d",
+    "resourceVersion": "1094",
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "app": "db"
+    },
+    "annotations": {
+     "pv.kubernetes.io/bind-completed": "yes",
+     "pv.kubernetes.io/bound-by-controller": "yes",
+     "volume.beta.kubernetes.io/storage-provisioner": "rancher.io/local-path",
+     "volume.kubernetes.io/selected-node": "k3d-k8sdash-agent-1",
+     "volume.kubernetes.io/storage-provisioner": "rancher.io/local-path"
+    },
+    "finalizers": [
+     "kubernetes.io/pvc-protection"
+    ]
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "resources": {
+     "requests": {
+      "storage": "1Gi"
+     }
+    },
+    "volumeName": "pvc-4529feaa-c750-401b-b3a4-2ded33c32a0d",
+    "storageClassName": "local-path",
+    "volumeMode": "Filesystem"
+   },
+   "status": {
+    "phase": "Bound",
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "capacity": {
+     "storage": "1Gi"
+    }
+   },
+   "kind": "PersistentVolumeClaim"
+  },
+  {
+   "metadata": {
+    "name": "data-ingest-0",
+    "namespace": "demo-load",
+    "uid": "87369e09-de0d-4004-9e22-452ca11509f1",
+    "resourceVersion": "3413",
+    "creationTimestamp": "2026-12-03T12:30:22Z",
+    "labels": {
+     "app": "ingest"
+    },
+    "annotations": {
+     "pv.kubernetes.io/bind-completed": "yes",
+     "pv.kubernetes.io/bound-by-controller": "yes",
+     "volume.beta.kubernetes.io/storage-provisioner": "rancher.io/local-path",
+     "volume.kubernetes.io/selected-node": "k3d-k8sdash-server-0",
+     "volume.kubernetes.io/storage-provisioner": "rancher.io/local-path"
+    },
+    "finalizers": [
+     "kubernetes.io/pvc-protection"
+    ]
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "resources": {
+     "requests": {
+      "storage": "2Gi"
+     }
+    },
+    "volumeName": "pvc-87369e09-de0d-4004-9e22-452ca11509f1",
+    "storageClassName": "local-path",
+    "volumeMode": "Filesystem"
+   },
+   "status": {
+    "phase": "Bound",
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "capacity": {
+     "storage": "2Gi"
+    }
+   },
+   "kind": "PersistentVolumeClaim"
+  }
+ ]
+}

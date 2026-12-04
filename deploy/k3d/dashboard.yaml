@@ -1,0 +1,102 @@
+# kudash inside a local k3d cluster (see deploy/k3d/README.md).
+# Same image and RBAC as in a real cluster; no pull secret (the image is
+# imported into the cluster with `k3d image import`), no node selector,
+# Prometheus from deploy/k3d/prometheus-values.yaml.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kudash
+  namespace: kudash
+  labels:
+    app: kudash
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kudash
+  template:
+    metadata:
+      labels:
+        app: kudash
+    spec:
+      serviceAccountName: kudash
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kudash
+          # docker tag <built image> kudash:<ver> && k3d image import kudash:<ver> -c k8sdash
+          image: kudash:0.1.2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: CLUSTER_NAME
+              value: k3d-k8sdash
+            # .localhost names do not resolve inside the cluster; no point probing them.
+            - name: DNS_LOOKUP
+              value: "0"
+            - name: TLS_PROBE
+              value: "0"
+            # kube-prometheus-stack from deploy/k3d/prometheus-values.yaml; drop it to try the no-Prometheus mode
+            - name: PROM_URL
+              value: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kudash
+  namespace: kudash
+spec:
+  selector:
+    app: kudash
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+# k3s ships Traefik; k3d maps localhost:8090 to its port 80.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kudash
+  namespace: kudash
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: dash.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kudash
+                port:
+                  name: http

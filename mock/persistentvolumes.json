@@ -1,0 +1,127 @@
+{
+ "kind": "PersistentVolumeList",
+ "apiVersion": "v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "pvc-4529feaa-c750-401b-b3a4-2ded33c32a0d",
+    "uid": "58881ff4-db8d-416e-a945-d4d1e4709f54",
+    "resourceVersion": "1092",
+    "creationTimestamp": "2026-12-02T12:02:08Z",
+    "annotations": {
+     "local.path.provisioner/selected-node": "k3d-k8sdash-agent-1",
+     "pv.kubernetes.io/provisioned-by": "rancher.io/local-path"
+    },
+    "finalizers": [
+     "kubernetes.io/pv-protection"
+    ]
+   },
+   "spec": {
+    "capacity": {
+     "storage": "1Gi"
+    },
+    "local": {
+     "path": "/var/lib/rancher/k3s/storage/pvc-4529feaa-c750-401b-b3a4-2ded33c32a0d_demo-data_data-db-0"
+    },
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "claimRef": {
+     "kind": "PersistentVolumeClaim",
+     "namespace": "demo-data",
+     "name": "data-db-0",
+     "uid": "4529feaa-c750-401b-b3a4-2ded33c32a0d",
+     "apiVersion": "v1",
+     "resourceVersion": "985"
+    },
+    "persistentVolumeReclaimPolicy": "Delete",
+    "storageClassName": "local-path",
+    "volumeMode": "Filesystem",
+    "nodeAffinity": {
+     "required": {
+      "nodeSelectorTerms": [
+       {
+        "matchExpressions": [
+         {
+          "key": "kubernetes.io/hostname",
+          "operator": "In",
+          "values": [
+           "k3d-k8sdash-agent-1"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "phase": "Bound",
+    "lastPhaseTransitionTime": "2026-12-02T12:02:08Z"
+   },
+   "kind": "PersistentVolume"
+  },
+  {
+   "metadata": {
+    "name": "pvc-87369e09-de0d-4004-9e22-452ca11509f1",
+    "uid": "cf6d3c2c-2d42-40cb-8ea5-a62be37133b0",
+    "resourceVersion": "3411",
+    "creationTimestamp": "2026-12-03T12:30:28Z",
+    "annotations": {
+     "local.path.provisioner/selected-node": "k3d-k8sdash-server-0",
+     "pv.kubernetes.io/provisioned-by": "rancher.io/local-path"
+    },
+    "finalizers": [
+     "kubernetes.io/pv-protection"
+    ]
+   },
+   "spec": {
+    "capacity": {
+     "storage": "2Gi"
+    },
+    "local": {
+     "path": "/var/lib/rancher/k3s/storage/pvc-87369e09-de0d-4004-9e22-452ca11509f1_demo-load_data-ingest-0"
+    },
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "claimRef": {
+     "kind": "PersistentVolumeClaim",
+     "namespace": "demo-load",
+     "name": "data-ingest-0",
+     "uid": "87369e09-de0d-4004-9e22-452ca11509f1",
+     "apiVersion": "v1",
+     "resourceVersion": "3350"
+    },
+    "persistentVolumeReclaimPolicy": "Delete",
+    "storageClassName": "local-path",
+    "volumeMode": "Filesystem",
+    "nodeAffinity": {
+     "required": {
+      "nodeSelectorTerms": [
+       {
+        "matchExpressions": [
+         {
+          "key": "kubernetes.io/hostname",
+          "operator": "In",
+          "values": [
+           "k3d-k8sdash-server-0"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "phase": "Bound",
+    "lastPhaseTransitionTime": "2026-12-03T12:30:28Z"
+   },
+   "kind": "PersistentVolume"
+  }
+ ]
+}

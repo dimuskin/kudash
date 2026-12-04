@@ -1,0 +1,62 @@
+{
+ "kind": "CronJobList",
+ "apiVersion": "batch/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "backup",
+    "namespace": "demo-data",
+    "uid": "67459e0f-3398-4dc6-8efb-e8e596ce0c1f",
+    "resourceVersion": "55263",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "annotations": {}
+   },
+   "spec": {
+    "schedule": "*/5 * * * *",
+    "concurrencyPolicy": "Allow",
+    "suspend": false,
+    "jobTemplate": {
+     "metadata": {},
+     "spec": {
+      "template": {
+       "metadata": {},
+       "spec": {
+        "containers": [
+         {
+          "name": "backup",
+          "image": "busybox:1.36",
+          "command": [
+           "sh",
+           "-c",
+           "echo backing up; sleep 3"
+          ],
+          "resources": {},
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File",
+          "imagePullPolicy": "IfNotPresent"
+         }
+        ],
+        "restartPolicy": "Never",
+        "terminationGracePeriodSeconds": 30,
+        "dnsPolicy": "ClusterFirst",
+        "securityContext": {},
+        "schedulerName": "default-scheduler"
+       }
+      }
+     }
+    },
+    "successfulJobsHistoryLimit": 3,
+    "failedJobsHistoryLimit": 1
+   },
+   "status": {
+    "lastScheduleTime": "2026-12-04T09:10:00Z",
+    "lastSuccessfulTime": "2026-12-04T09:10:06Z"
+   },
+   "kind": "CronJob"
+  }
+ ]
+}

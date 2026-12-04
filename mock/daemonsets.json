@@ -1,0 +1,400 @@
+{
+ "kind": "DaemonSetList",
+ "apiVersion": "apps/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "svclb-traefik-fcbae521",
+    "namespace": "kube-system",
+    "uid": "21350a86-5c88-46ba-bdb6-49f97ecd3644",
+    "resourceVersion": "2986",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:01:34Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "836fcbce022d5dae5b36694fe1eaf389c93af7dc",
+     "svccontroller.k3s.cattle.io/nodeselector": "false",
+     "svccontroller.k3s.cattle.io/svcname": "traefik",
+     "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+    },
+    "annotations": {
+     "deprecated.daemonset.template.generation": "1",
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/8RVTW/jNhD9K8WcZVn+SNYR0EOQBEXQrmPY3l4WRjAiRzFriiTIkTZGoP9eUHGyStf5uHQXPhgk3zzOzBs9PgA69Tf5oKyBHNC5MGxGkMBOGQk5XCJV1qyIIYGKGCUyQv4AaIxlZGVNiEtb/EOCA3HqlU0FMmtKlR2qyAHJq+f2myE/uGt2kMOwGSW//amM/H1FvlGC3o0zWBHkwB6pVLsPwYNDEWN2dUGDsA9MFbQJaCxIv1nJFsMWcphNTktRCMrGY3kikU6Kyenp2bSkEWE5mZ2JswmWn6SABEIjhDXsrdbk090k9NiMlRRIk2DrIYcSdaB3QkIjfqj3A/hXCj5QhUboYnAgHJSiQDoZR/nfCA2OROzU9/wfoEIW27+em4jOvU7etgkwVU4jUxfbGyv9MYqf16levVizrWxt+DCe50LE1druyEDeSZhAvASVIR8g//oAZJru/5DPanlxu7hZriGBBnUdt2YZtMkLwPJ8/sfVqgfJ0u43fIG8vFqtbxfLm/VND7m+WPyIeeu+DnG96N82ytLpJB2PTtLxeAbtJgFV4V088WjElvxwp5Vz5Ae6yJssnaajT3AALWqtF1YrsYccrsu55YWnQIbheeKinMINZhkk4Kznxz49t21hPUM+yxLY2sDfV8eivWUrrH6qe5OAp2BrLyhOUFSORO0V7y+sYbrnKKJAh4XSihU9jpmUkH+F+dX69vzy8/UcNm0b+/O+cNPp5Ocq958Lf5l0MY83tJtOJ33xuuVRgv9Nvk0kV7YL1RjC/OB13Sc9iNY7EF6xEqjh6C1hHwTr0B8AQ5wq10xT5W5L67+hl/3GQ7vpEu4bw7xnsZAAW03+6cWM1lCWJBhymNuV2JKsdXwBdhT73+XoraY0mpE3xBSiUx0sbOA0mu55dJGye0Ku7lXg0A3II8fFocRzKa0JN0bvjwdsosfVTiLTij0y3e1jD6JTKnP3pTt4tPj7LwYbVBoLTZCPoo3vXSxx+QLbeSYj151CovaeDM/rqiD/VKiEPEtAUlCe5LEj0+19ViEc2V4Syj3kWdv+GwAA///iYy0PvggAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "/v1, Kind=Service",
+     "objectset.rio.cattle.io/owner-name": "traefik",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "svclb-traefik-fcbae521"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "svclb-traefik-fcbae521",
+       "svccontroller.k3s.cattle.io/svcname": "traefik",
+       "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "lb-tcp-80",
+        "image": "rancher/klipper-lb:v0.4.17",
+        "ports": [
+         {
+          "name": "lb-tcp-80",
+          "hostPort": 80,
+          "containerPort": 80,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "SRC_PORT",
+          "valueHidden": true
+         },
+         {
+          "name": "SRC_RANGES",
+          "valueHidden": true
+         },
+         {
+          "name": "DEST_PROTO",
+          "valueHidden": true
+         },
+         {
+          "name": "DEST_PORT",
+          "valueHidden": true
+         },
+         {
+          "name": "DEST_IPS",
+          "valueHidden": true
+         }
+        ],
+        "resources": {},
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "add": [
+           "NET_ADMIN"
+          ]
+         }
+        }
+       },
+       {
+        "name": "lb-tcp-443",
+        "image": "rancher/klipper-lb:v0.4.17",
+        "ports": [
+         {
+          "name": "lb-tcp-443",
+          "hostPort": 443,
+          "containerPort": 443,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "SRC_PORT",
+          "valueHidden": true
+         },
+         {
+          "name": "SRC_RANGES",
+          "valueHidden": true
+         },
+         {
+          "name": "DEST_PROTO",
+          "valueHidden": true
+         },
+         {
+          "name": "DEST_PORT",
+          "valueHidden": true
+         },
+         {
+          "name": "DEST_IPS",
+          "valueHidden": true
+         }
+        ],
+        "resources": {},
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "add": [
+           "NET_ADMIN"
+          ]
+         }
+        }
+       }
+      ],
+      "restartPolicy": "Always",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "serviceAccountName": "svclb",
+      "serviceAccount": "svclb",
+      "automountServiceAccountToken": false,
+      "securityContext": {
+       "sysctls": [
+        {
+         "name": "net.ipv4.ip_forward",
+         "value": "1"
+        }
+       ]
+      },
+      "schedulerName": "default-scheduler",
+      "tolerations": [
+       {
+        "key": "node-role.kubernetes.io/control-plane",
+        "operator": "Exists",
+        "effect": "NoSchedule"
+       },
+       {
+        "key": "CriticalAddonsOnly",
+        "operator": "Exists"
+       }
+      ],
+      "priorityClassName": "system-node-critical"
+     }
+    },
+    "updateStrategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "maxUnavailable": 1,
+      "maxSurge": 0
+     }
+    },
+    "revisionHistoryLimit": 10
+   },
+   "status": {
+    "currentNumberScheduled": 3,
+    "numberMisscheduled": 0,
+    "desiredNumberScheduled": 3,
+    "numberReady": 3,
+    "observedGeneration": 1,
+    "updatedNumberScheduled": 3,
+    "numberAvailable": 3
+   },
+   "kind": "DaemonSet"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-prometheus-node-exporter",
+    "namespace": "monitoring",
+    "uid": "27d8899f-1398-444a-8480-ea8ae72abd1a",
+    "resourceVersion": "3081",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "prometheus-node-exporter",
+     "app.kubernetes.io/part-of": "prometheus-node-exporter",
+     "app.kubernetes.io/version": "1.13.1",
+     "helm.sh/chart": "prometheus-node-exporter-6.0.0",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "deprecated.daemonset.template.generation": "1",
+     "meta.helm.sh/release-name": "kube-prometheus-stack",
+     "meta.helm.sh/release-namespace": "monitoring"
+    }
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app.kubernetes.io/instance": "kube-prometheus-stack",
+      "app.kubernetes.io/name": "prometheus-node-exporter"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app.kubernetes.io/component": "metrics",
+       "app.kubernetes.io/instance": "kube-prometheus-stack",
+       "app.kubernetes.io/managed-by": "Helm",
+       "app.kubernetes.io/name": "prometheus-node-exporter",
+       "app.kubernetes.io/part-of": "prometheus-node-exporter",
+       "app.kubernetes.io/version": "1.13.1",
+       "jobLabel": "node-exporter",
+       "release": "kube-prometheus-stack"
+      },
+      "annotations": {
+       "cluster-autoscaler.kubernetes.io/safe-to-evict": "true"
+      }
+     },
+     "spec": {
+      "volumes": [
+       {
+        "name": "proc",
+        "hostPath": {
+         "path": "/proc",
+         "type": ""
+        }
+       },
+       {
+        "name": "sys",
+        "hostPath": {
+         "path": "/sys",
+         "type": ""
+        }
+       }
+      ],
+      "containers": [
+       {
+        "name": "node-exporter",
+        "image": "quay.io/prometheus/node-exporter:v1.13.1-distroless",
+        "args": [
+         "--path.procfs=/host/proc",
+         "--path.sysfs=/host/sys",
+         "--web.listen-address=[$(HOST_IP)]:9100",
+         "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)",
+         "--collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$"
+        ],
+        "ports": [
+         {
+          "name": "http-metrics",
+          "containerPort": 9100,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "HOST_IP",
+          "valueHidden": true
+         }
+        ],
+        "resources": {},
+        "volumeMounts": [
+         {
+          "name": "proc",
+          "readOnly": true,
+          "mountPath": "/host/proc"
+         },
+         {
+          "name": "sys",
+          "readOnly": true,
+          "mountPath": "/host/sys"
+         }
+        ],
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/",
+          "port": "http-metrics",
+          "scheme": "HTTP"
+         },
+         "timeoutSeconds": 5,
+         "periodSeconds": 10,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/",
+          "port": "http-metrics",
+          "scheme": "HTTP"
+         },
+         "timeoutSeconds": 5,
+         "periodSeconds": 10,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false,
+         "seccompProfile": {
+          "type": "RuntimeDefault"
+         }
+        }
+       }
+      ],
+      "restartPolicy": "Always",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "nodeSelector": {
+       "kubernetes.io/os": "linux"
+      },
+      "serviceAccountName": "kube-prometheus-stack-prometheus-node-exporter",
+      "serviceAccount": "kube-prometheus-stack-prometheus-node-exporter",
+      "automountServiceAccountToken": false,
+      "hostNetwork": true,
+      "hostPID": true,
+      "securityContext": {
+       "runAsUser": 65534,
+       "runAsGroup": 65534,
+       "runAsNonRoot": true,
+       "fsGroup": 65534
+      },
+      "affinity": {
+       "nodeAffinity": {
+        "requiredDuringSchedulingIgnoredDuringExecution": {
+         "nodeSelectorTerms": [
+          {
+           "matchExpressions": [
+            {
+             "key": "eks.amazonaws.com/compute-type",
+             "operator": "NotIn",
+             "values": [
+              "fargate"
+             ]
+            },
+            {
+             "key": "type",
+             "operator": "NotIn",
+             "values": [
+              "virtual-kubelet"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      "schedulerName": "default-scheduler",
+      "tolerations": [
+       {
+        "operator": "Exists",
+        "effect": "NoSchedule"
+       }
+      ]
+     }
+    },
+    "updateStrategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "maxUnavailable": 1,
+      "maxSurge": 0
+     }
+    },
+    "revisionHistoryLimit": 10
+   },
+   "status": {
+    "currentNumberScheduled": 3,
+    "numberMisscheduled": 0,
+    "desiredNumberScheduled": 3,
+    "numberReady": 3,
+    "observedGeneration": 1,
+    "updatedNumberScheduled": 3,
+    "numberAvailable": 3
+   },
+   "kind": "DaemonSet"
+  }
+ ]
+}

@@ -1,0 +1,1499 @@
+{
+ "kind": "ReplicaSetList",
+ "apiVersion": "apps/v1",
+ "metadata": {
+  "resourceVersion": "55352"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "bad-image-8495f7bd9f",
+    "namespace": "demo-broken",
+    "uid": "dc46cc6f-7353-41c1-b15d-1ecee21fb37b",
+    "resourceVersion": "2555",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "app": "bad-image",
+     "pod-template-hash": "8495f7bd9f"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "bad-image",
+      "uid": "c7bc83c0-ea45-4eef-be5b-56639f6936f4",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "bad-image",
+      "pod-template-hash": "8495f7bd9f"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "app",
+        "image": "nginx:0.0.0-does-not-exist"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "crasher-bc6fd489f",
+    "namespace": "demo-broken",
+    "uid": "756d1f96-9530-415a-b20c-ae28560fa22e",
+    "resourceVersion": "55286",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "app": "crasher",
+     "pod-template-hash": "bc6fd489f"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "crasher",
+      "uid": "392a9994-a0e1-454d-8bbb-6eaaa424056f",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "crasher",
+      "pod-template-hash": "bc6fd489f"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "memory-hog-6557c59559",
+    "namespace": "demo-broken",
+    "uid": "b64fd4f7-0b8b-49ed-ac23-73f8cdb6b47b",
+    "resourceVersion": "55157",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "app": "memory-hog",
+     "pod-template-hash": "6557c59559"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "memory-hog",
+      "uid": "0e05602c-87dd-43be-b6bd-2890234acb7c",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "memory-hog",
+      "pod-template-hash": "6557c59559"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "app",
+        "image": "python:3.13-alpine"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "single-949959c8",
+    "namespace": "demo-broken",
+    "uid": "6c340b18-224d-444d-9d67-5dc67ed354ae",
+    "resourceVersion": "3022",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "app": "single",
+     "pod-template-hash": "949959c8"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "single",
+      "uid": "0e7790aa-ddf5-4672-adf8-43bc2ab5e65a",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "single",
+      "pod-template-hash": "949959c8"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "too-big-6c4768dc7c",
+    "namespace": "demo-broken",
+    "uid": "c48c820f-d3fa-4667-9bdd-09697763aa56",
+    "resourceVersion": "1001",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "app": "too-big",
+     "pod-template-hash": "6c4768dc7c"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "too-big",
+      "uid": "372f57eb-3e99-4096-8195-87fa57212fe6",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "too-big",
+      "pod-template-hash": "6c4768dc7c"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "analytics-78fc5cdf9c",
+    "namespace": "demo-load",
+    "uid": "8b4c8247-37de-4254-b8ea-50d51139ec17",
+    "resourceVersion": "5400",
+    "generation": 1,
+    "creationTimestamp": "2026-12-03T13:11:09Z",
+    "labels": {
+     "app": "analytics",
+     "pod-template-hash": "78fc5cdf9c"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "4",
+     "deployment.kubernetes.io/max-replicas": "5",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "analytics",
+      "uid": "d59cd016-0c02-47c6-a8c4-f53c7ce00a88",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 4,
+    "selector": {
+     "matchLabels": {
+      "app": "analytics",
+      "pod-template-hash": "78fc5cdf9c"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "analytics",
+        "image": "python:3.13-alpine"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 4,
+    "fullyLabeledReplicas": 4,
+    "readyReplicas": 4,
+    "availableReplicas": 4,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "cache-69c8f6dbf7",
+    "namespace": "demo-load",
+    "uid": "74259eae-9919-4e82-b021-0f5de48e3010",
+    "resourceVersion": "3397",
+    "generation": 1,
+    "creationTimestamp": "2026-12-03T12:30:22Z",
+    "labels": {
+     "app": "cache",
+     "pod-template-hash": "69c8f6dbf7"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "cache",
+      "uid": "8486e457-2ddb-4742-97e0-5649aedc7284",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "cache",
+      "pod-template-hash": "69c8f6dbf7"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "cache",
+        "image": "python:3.13-alpine"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "traffic-74b865bbcb",
+    "namespace": "demo-load",
+    "uid": "9b22370f-a141-473f-a7bc-5e568ed4751a",
+    "resourceVersion": "3384",
+    "generation": 1,
+    "creationTimestamp": "2026-12-03T12:30:22Z",
+    "labels": {
+     "app": "traffic",
+     "pod-template-hash": "74b865bbcb"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "2",
+     "deployment.kubernetes.io/max-replicas": "3",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "traffic",
+      "uid": "ed8ea352-71c7-4d3a-ac0c-4d6288edb203",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 2,
+    "selector": {
+     "matchLabels": {
+      "app": "traffic",
+      "pod-template-hash": "74b865bbcb"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "curl",
+        "image": "curlimages/curl:8.11.1"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 2,
+    "fullyLabeledReplicas": 2,
+    "readyReplicas": 2,
+    "availableReplicas": 2,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "worker-7bc4d8799",
+    "namespace": "demo-load",
+    "uid": "1d3d93b5-0822-4e6e-a971-92deab3f6510",
+    "resourceVersion": "3403",
+    "generation": 1,
+    "creationTimestamp": "2026-12-03T12:30:22Z",
+    "labels": {
+     "app": "worker",
+     "pod-template-hash": "7bc4d8799"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "3",
+     "deployment.kubernetes.io/max-replicas": "4",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "worker",
+      "uid": "4476551c-40f5-496b-bda8-be231620421b",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 3,
+    "selector": {
+     "matchLabels": {
+      "app": "worker",
+      "pod-template-hash": "7bc4d8799"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "worker",
+        "image": "python:3.13-alpine"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 3,
+    "fullyLabeledReplicas": 3,
+    "readyReplicas": 3,
+    "availableReplicas": 3,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "api-c88d8bd7c",
+    "namespace": "demo-web",
+    "uid": "2f3cec15-9ec6-48a9-8070-9a9ca19e476f",
+    "resourceVersion": "5403",
+    "generation": 1,
+    "creationTimestamp": "2026-12-03T13:11:09Z",
+    "labels": {
+     "app": "api",
+     "pod-template-hash": "c88d8bd7c"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "3",
+     "deployment.kubernetes.io/max-replicas": "4",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "api",
+      "uid": "12ab749d-66da-4578-9206-ce5f6cb0e2b9",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 3,
+    "selector": {
+     "matchLabels": {
+      "app": "api",
+      "pod-template-hash": "c88d8bd7c"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "api",
+        "image": "python:3.13-alpine"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 3,
+    "fullyLabeledReplicas": 3,
+    "readyReplicas": 3,
+    "availableReplicas": 3,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58",
+    "namespace": "demo-web",
+    "uid": "8d19f588-f60a-42bd-8075-5c793f5dfb35",
+    "resourceVersion": "54046",
+    "generation": 3,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "app": "web",
+     "pod-template-hash": "977998b58"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "2",
+     "deployment.kubernetes.io/max-replicas": "3",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "web",
+      "uid": "bf570baf-0d80-4b3a-b267-2d2b7a55b144",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 2,
+    "selector": {
+     "matchLabels": {
+      "app": "web",
+      "pod-template-hash": "977998b58"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "nginx",
+        "image": "nginx:1.27-alpine"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 2,
+    "fullyLabeledReplicas": 2,
+    "readyReplicas": 2,
+    "availableReplicas": 2,
+    "terminatingReplicas": 0,
+    "observedGeneration": 3
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-5c8465f448",
+    "namespace": "kudash",
+    "uid": "dfb4685c-a8be-4898-88ff-416f9d881b59",
+    "resourceVersion": "5284",
+    "generation": 2,
+    "creationTimestamp": "2026-12-03T13:06:24Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "5c8465f448"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "5"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "5c8465f448"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "kudash:0.1.4-demo"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "terminatingReplicas": 0,
+    "observedGeneration": 2
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-6b5df9ccc5",
+    "namespace": "kudash",
+    "uid": "77e2bd0d-d075-4967-862f-a50c776de1b7",
+    "resourceVersion": "7886",
+    "generation": 1,
+    "creationTimestamp": "2026-12-03T13:53:09Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "6b5df9ccc5"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "9"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "6b5df9ccc5"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "kudash:0.1.4-demo5"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-6d5c48c5f5",
+    "namespace": "kudash",
+    "uid": "d88c56ca-a845-4f91-a683-61444e66e233",
+    "resourceVersion": "2098",
+    "generation": 2,
+    "creationTimestamp": "2026-12-02T12:05:39Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "6d5c48c5f5"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "2"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "6d5c48c5f5"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "kudash:0.1.2"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "terminatingReplicas": 0,
+    "observedGeneration": 2
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-754d746788",
+    "namespace": "kudash",
+    "uid": "3d84bd7e-a5e8-4106-92a1-7698afb5e949",
+    "resourceVersion": "7900",
+    "generation": 2,
+    "creationTimestamp": "2026-12-03T13:50:21Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "754d746788"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "8"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "754d746788"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "kudash:0.1.4-demo4"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "terminatingReplicas": 0,
+    "observedGeneration": 2
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-76df88d56d",
+    "namespace": "kudash",
+    "uid": "bf412c30-f2d1-471a-a57d-aaf56e25872a",
+    "resourceVersion": "5073",
+    "generation": 2,
+    "creationTimestamp": "2026-12-03T12:30:33Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "76df88d56d"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "4"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "76df88d56d"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "kudash:0.1.4"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "terminatingReplicas": 0,
+    "observedGeneration": 2
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-86758b54c8",
+    "namespace": "kudash",
+    "uid": "02dbc593-e418-4a2b-8883-cb1021d45272",
+    "resourceVersion": "3466",
+    "generation": 2,
+    "creationTimestamp": "2026-12-02T12:11:49Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "86758b54c8"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "3"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "86758b54c8"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "kudash:0.1.2"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "terminatingReplicas": 0,
+    "observedGeneration": 2
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-bd4fcc846",
+    "namespace": "kudash",
+    "uid": "047efda4-5b98-4f6f-9a46-ff6a3db19725",
+    "resourceVersion": "5623",
+    "generation": 2,
+    "creationTimestamp": "2026-12-03T13:10:32Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "bd4fcc846"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "6"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "bd4fcc846"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "kudash:0.1.4-demo2"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "terminatingReplicas": 0,
+    "observedGeneration": 2
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-c7bcff98b",
+    "namespace": "kudash",
+    "uid": "d7e58ae9-c625-44a8-8d68-2e359934578f",
+    "resourceVersion": "1416",
+    "generation": 2,
+    "creationTimestamp": "2026-12-02T12:02:01Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "c7bcff98b"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "c7bcff98b"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "ghcr.io/dimuskin/kudash:0.1.2"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "terminatingReplicas": 0,
+    "observedGeneration": 2
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kudash-d58c77649",
+    "namespace": "kudash",
+    "uid": "7a69637f-eb4a-4c48-a3a4-d274b7b58285",
+    "resourceVersion": "7757",
+    "generation": 2,
+    "creationTimestamp": "2026-12-03T13:15:27Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "d58c77649"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "7"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kudash",
+      "uid": "3f246c8c-5979-43f4-9854-29a5a6144648",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "kudash",
+      "pod-template-hash": "d58c77649"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kudash",
+        "image": "kudash:0.1.4-demo3"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "terminatingReplicas": 0,
+    "observedGeneration": 2
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "coredns-8db54c48d",
+    "namespace": "kube-system",
+    "uid": "b4497d30-4503-4328-a721-fea2ab29e4b9",
+    "resourceVersion": "3031",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "k8s-app": "kube-dns",
+     "pod-template-hash": "8db54c48d"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1",
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/6xVUXPbNgz+Kzs8S7EVp42ruz10cbb22nq+OulLL9ejKcjiTBEcCTnRcv7vO0i2Y7dJ2u72JJEEwA8f8IH3oLz5hCEacpCD8j4O1hkksDKugBwm6C21NTqGBGpkVShWkN+Dco5YsSEXZUmLv1BzRD4Jhk60YrZ4YmhgJAgkT57TrcOQLtcryGE1igcn6yz55Z1xxa+vi4Lcd0M4VSPkoClg4eIPmUevtPismgWmsY2MNWwSsGqBtktqNY6p8n5n0seV3+CQMUq07bUXFHAynT9zbaViBTksNJ6OR6evxuMsOz8bqeFo/FItXmTD8rR8eY7l+dnp2VC/OBcg36T0DOjoUQvkgGsjtXxjIlNo35vaMOTDBCJa1ExBjGrFunr/XJobCclBMS7bLixZa9zy2heKsQ9xd+3UWhmrFhYhzzYJcOsF2ccjW9nH2tud30ELPUv05iApTY6VcRgi5J/vQYWl/ECqyZWQwABZD7YsDaQSpbEINwmYWi0FUVBOVxgGtQlBzNKt8e6bZyfZ2ckIth6zxtoZWaNbyOFtOSWeBYy9BKxZo8MYZ4EWXUKlMrYJeFUFjBXZAvJRAhWz/wNZzr1iqfugQmW5ggQ8BYZ8PBxLUXSFXY3fXF3NhCrjDBtlJ2hVO0dNroiQvxwm4DEYKvZbmTg3WmOMBzdnCbCpkRp+MHysjwRCT+We2VmH6sVob721DMSkyUIO1xNB+B2XlLU/dru6eNTtVXbgWCMHo+MjjjcJBFSF+U+Ui2f7wHg2zn6U8W8JP/0JvgNGaoLGrrWtKDD2rV9TkJbKzocfDHSGfzcY+1PtGzkaDutu0G5Ne0uRAuomGG4vyDHedWkqa+l2FszaWFziZdTKdvMY8lLZiAlo5dXCWMOmh6KKQmQzvbz68tvb6eTL/PLjp7cXl6KUIpCXM2Ut3Gx60v90tv1IxL8bi9tBk3NocJPAmmxT4wdq3LaPavmdbXk/kCMcdJ8rzTLtPeHhhl3Mp2MMdBOZ6oNQ3Tr9TsQbaZ7Cxb2SJ1iqxoqIHRU4P5iHxyOdIuRgjWvupEY+GOqItyrGaQ+gZyPVtomMIdXBsNHKgpQprI3G11pLMtOvhcdkMewezc/3sEIBdrH17x662KWQAHmxFHxweWekSYQjLEvUDDlMaa4rLBormfdhJKs0kMWT43xEeYFs6q1y+HjkG4HmydKynXvh8YKcjH+zq283quc//YTU6m6+wtteKdsL3nVgjyFWFLkrbgK3FbprFxWbWJr+bYEJTYn3+QoP/zue3eor7v4h9xSoHZ7Xrr1Vbcdh34r7yVqa5QflBY5hrI8qvnukkt2w2u9Idr3RlAp8Q1KfvdXDllz31VzfPKG17fR9QHPsl+7lRV46U9m9zJ/T2+Zms9ls/g0AAP//ElUxqz8KAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "coredns",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "coredns",
+      "uid": "3f01035a-06e8-4124-a790-e2c220cdb106",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "k8s-app": "kube-dns",
+      "pod-template-hash": "8db54c48d"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "coredns",
+        "image": "rancher/mirrored-coredns-coredns:1.14.3"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "local-path-provisioner-5d9d9885bc",
+    "namespace": "kube-system",
+    "uid": "6de59572-8c6f-4b71-a4aa-dbf07d04022e",
+    "resourceVersion": "3143",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "app": "local-path-provisioner",
+     "pod-template-hash": "5d9d9885bc"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1",
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/5RUUU/zRhD8K9U+207SQBRZ6kMEVK0KIQLRFxRVm/M6OXK+O91tXKzI/73a2IGgEvi+J/t8u+OZ2bnbA3r9N4WonYUc0Ps4qEeQwFbbAnK4Jm9cU5FlSKAixgIZId8DWusYWTsbZelWL6Q4EmdBu0whs6FMu4EWEEjO7rt/LYV0XW8hh+04nuzUo+SXv7QtfpsVhbPfQlisCHIwTqFJI7uAa/qhpuhRSed2t6I0NpGpgjYBgysyX0rbYNxADqPpuBxfqsllWa7UeDi5mAzH5cW4HF1Oh8VUTab4a4Gr4kJAP5D0yJvUB1drMZ8CdPtn+ERPStgE6ur/0CKyudWVZsiHCUQypNgFKaqQ1eb2TQF6f/6vrYBzQKZ1c/iBM0bb9ZMvkKkDe32yWKM2uDIE+ahNgBsvHB8+1Mp3qrw59p2kxfwEl16ocpZRWwoR8mdZVhVKJJ/P2xcZg+Q0TZWzpV5DAgNiNehW/SN7ic7CMgGy9QG5H8ri/vqf+ezu5nExu7qBBGo0O/o9uErIlJpM8UDl2/sCWYZ/1Ji9T65t22UCupL85RDQqg2Fweec83qYDbPxBPqGxc6YhTNaNZDDn+Xc8SJQ7A7fd9mpndlVdOd2ljvHKnnteZ7a8I7VfUi7TmiXQty6gh5PoiQxDJaY4uHYRKGg7e5Vpu2DdkFzc2UwxnmH2SU2FZhUBc1aoZHRUKi1oplSwmr+lZa0r02xK4YE2BkKx8vmeQ9bEoOuevjDBRHvrWnkwHupFO5w86ojR2iTPVBZkmLIYe4e1YaKnZHLoYM5UA3OUPZRqwQwOJN6g5Y+R14ebT9mVPy8Qy/G/X9efSjb8/63bftfAAAA//8oXu6YkQUAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "local-storage",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "local-path-provisioner",
+      "uid": "c1c9e48b-a8eb-44dc-9065-7fcf302afef7",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "local-path-provisioner",
+      "pod-template-hash": "5d9d9885bc"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "local-path-provisioner",
+        "image": "rancher/local-path-provisioner:v0.0.36"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "metrics-server-786d997795",
+    "namespace": "kube-system",
+    "uid": "b7cf047c-42a5-4452-b72b-5dd233b8bf7f",
+    "resourceVersion": "3135",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "k8s-app": "metrics-server",
+     "pod-template-hash": "786d997795"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1",
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/5xV328aRxD+V6p5vrPvMNjOSTwgTENUx0GBtKoiCy17A2zZ293uzBFTi/+9mjvbwY2J07ygY2f222+++XUPKpjfMZLxDgpQIdDpNocENsaVUMAVBut3FTqGBCpkVSpWUNyDcs6zYuMdyV+/+As1E/JJNP5EK2aLJ8afGgGB5Kjdf3EY09V2AwVszujAss2TX34zruwPytK7VyGcqhAKoRiNppQwbjGm5SH91wEoKC0om3qBKe2IsYJ9AlYt0DZhbi4pVSF889B30NeK1lAA5hl2uj3Mz7B7ri46Pf2mLMuyu3yDi87Zm2Xevbi46C5Lee/FWKA9P0KRAmohGHFrJJdjQ+zj7tpUhqHIEiC0qNlHcaoU6/X160HtBZijYlztGnBvrXGrT6FUjC3Q3SentspYtbAIRb5PgHdB+H185ivnWAX7eO+gkH5A3KOSHASuvWNlHEaC4vM9qLiSD0hTjZHT0sT+KVcBEkhTQl1HTIOP3M+zTi9rTkVQi5yGiEuMEctUlWVEolQiov47xxidsu8myeju6XPsiRtuhxA1Yep8iSmx4pqalxqHln4akbytpXf6eY8aC1tKtQlrjCnVhpH6s+vpfDS8Go/kdzqY//FuNp4PRtN5p3c+fzt8P5+OB2eX3eSr38cf8voPWt65fPTr9M6PoR31OkAbjgfD8aCTzScfrv/Mz7LeS2DfOMFtAqZSK8luVE6vMZ5WJkYvGXie7mKbnVyeyHCyZosOiSbRL5qCWipj64izdURae1tCcZbAmjm8RRZ7UCxNeCoX/4EEmowUjYfoT3qNTX2NZ7PJVMrKOMNG2Su0ajdF7V1JUJxnCQSMxpdPR7m0Vq01Eh08nifApkJf81fH7/S1sGnL9qmKJw3Bpjqf7j2yDdGz195CAbPhBPa3CURUpfkpReTm7ucl+VaRzv8QRBqhjhqpHV1/10jcfOtQQwF5llXN2ql83EEBF9l70w4l6WDDu6F3jHdNPMpa/2USzdZYXOGItLLNdoJiqSxhK9EHZ3cfvedfjcWH2VlwrMVauwHdeCfWZ2efCKMkIsv2CWy9rSt872v3kK9KPicPUrbz5SFZXAWZOrC/lfzINJgeTGCZFNEhIzULiKAAa1x9JzqHaHwTnFVENy1aS7YdKjoaNlpZSRLGrdE40Fp43BwpL/YW4+Oq/nwPGxQxhw8wzXolUUaWWBBP4QijOyPJ2Cf3gMslaimOGz/VayxrK/OuhWkoRW/x5HlMUsnR2zRY5fBl5NtHQVtaWAXeXRnRZ/+SjPv9/t8AAAD//1A/hVGuCAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "metrics-server-deployment",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "metrics-server",
+      "uid": "6d9ae2a9-c438-4613-8bca-bcccb791924c",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "k8s-app": "metrics-server",
+      "pod-template-hash": "786d997795"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "metrics-server",
+        "image": "rancher/mirrored-metrics-server:v0.8.1"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "traefik-9bcdbbd9",
+    "namespace": "kube-system",
+    "uid": "606e904d-8dee-446f-981d-6534330643b1",
+    "resourceVersion": "3073",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:01:34Z",
+    "labels": {
+     "app.kubernetes.io/instance": "traefik-kube-system",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "traefik",
+     "helm.sh/chart": "traefik-39.0.701_up39.0.7",
+     "pod-template-hash": "9bcdbbd9"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1",
+     "meta.helm.sh/release-name": "traefik",
+     "meta.helm.sh/release-namespace": "kube-system"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "traefik",
+      "uid": "a689a766-ffdc-4d95-83c6-14694de398f9",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app.kubernetes.io/instance": "traefik-kube-system",
+      "app.kubernetes.io/name": "traefik",
+      "pod-template-hash": "9bcdbbd9"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "traefik",
+        "image": "rancher/mirrored-library-traefik:3.6.13"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f",
+    "namespace": "monitoring",
+    "uid": "487ea6c4-850c-4a4d-90d9-e5057ce1e9d5",
+    "resourceVersion": "3128",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "kube-state-metrics",
+     "app.kubernetes.io/part-of": "kube-state-metrics",
+     "app.kubernetes.io/version": "2.20.0",
+     "pod-template-hash": "79d5d4bf7f",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1",
+     "meta.helm.sh/release-name": "kube-prometheus-stack",
+     "meta.helm.sh/release-namespace": "monitoring"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kube-prometheus-stack-kube-state-metrics",
+      "uid": "7a1627e2-c7be-4d5b-aaab-0f9622d8333e",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app.kubernetes.io/instance": "kube-prometheus-stack",
+      "app.kubernetes.io/name": "kube-state-metrics",
+      "pod-template-hash": "79d5d4bf7f"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kube-state-metrics",
+        "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-operator-dfd5974b9",
+    "namespace": "monitoring",
+    "uid": "9cbdeafb-a5ec-47b5-aa28-e34435a8de9d",
+    "resourceVersion": "3106",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app": "kube-prometheus-stack-operator",
+     "app.kubernetes.io/component": "prometheus-operator",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "kube-prometheus-stack-prometheus-operator",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "heritage": "Helm",
+     "pod-template-hash": "dfd5974b9",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/desired-replicas": "1",
+     "deployment.kubernetes.io/max-replicas": "2",
+     "deployment.kubernetes.io/revision": "1",
+     "meta.helm.sh/release-name": "kube-prometheus-stack",
+     "meta.helm.sh/release-namespace": "monitoring"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "kube-prometheus-stack-operator",
+      "uid": "8fa21cbf-9f49-4002-8253-ff812a54b0bb",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "kube-prometheus-stack-operator",
+      "pod-template-hash": "dfd5974b9",
+      "release": "kube-prometheus-stack"
+     }
+    },
+    "template": {
+     "spec": {
+      "containers": [
+       {
+        "name": "kube-prometheus-stack",
+        "image": "quay.io/prometheus-operator/prometheus-operator:v0.95.2"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "fullyLabeledReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "terminatingReplicas": 0,
+    "observedGeneration": 1
+   },
+   "kind": "ReplicaSet"
+  }
+ ]
+}

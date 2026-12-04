@@ -1,0 +1,1150 @@
+{
+ "kind": "StatefulSetList",
+ "apiVersion": "apps/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "db",
+    "namespace": "demo-data",
+    "uid": "4a78a487-8f16-4443-bac6-cc75c4c890a2",
+    "resourceVersion": "3058",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "annotations": {}
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "db"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "db"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "redis",
+        "image": "redis:7-alpine",
+        "ports": [
+         {
+          "containerPort": 6379,
+          "protocol": "TCP"
+         }
+        ],
+        "resources": {
+         "limits": {
+          "memory": "128Mi"
+         },
+         "requests": {
+          "cpu": "20m",
+          "memory": "32Mi"
+         }
+        },
+        "volumeMounts": [
+         {
+          "name": "data",
+          "mountPath": "/data"
+         }
+        ],
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent"
+       }
+      ],
+      "restartPolicy": "Always",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "securityContext": {},
+      "schedulerName": "default-scheduler"
+     }
+    },
+    "volumeClaimTemplates": [
+     {
+      "kind": "PersistentVolumeClaim",
+      "apiVersion": "v1",
+      "metadata": {
+       "name": "data"
+      },
+      "spec": {
+       "accessModes": [
+        "ReadWriteOnce"
+       ],
+       "resources": {
+        "requests": {
+         "storage": "1Gi"
+        }
+       },
+       "storageClassName": "local-path",
+       "volumeMode": "Filesystem"
+      },
+      "status": {
+       "phase": "Pending"
+      }
+     }
+    ],
+    "serviceName": "db",
+    "podManagementPolicy": "OrderedReady",
+    "updateStrategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "partition": 0
+     }
+    },
+    "revisionHistoryLimit": 10,
+    "persistentVolumeClaimRetentionPolicy": {
+     "whenDeleted": "Retain",
+     "whenScaled": "Retain"
+    }
+   },
+   "status": {
+    "observedGeneration": 1,
+    "replicas": 1,
+    "readyReplicas": 1,
+    "currentReplicas": 1,
+    "updatedReplicas": 1,
+    "currentRevision": "db-7bc4cb58c5",
+    "updateRevision": "db-7bc4cb58c5",
+    "collisionCount": 0,
+    "availableReplicas": 1
+   },
+   "kind": "StatefulSet"
+  },
+  {
+   "metadata": {
+    "name": "ingest",
+    "namespace": "demo-load",
+    "uid": "c8b62c65-6227-4a3d-9470-0a8689504cdb",
+    "resourceVersion": "3424",
+    "generation": 1,
+    "creationTimestamp": "2026-12-03T12:30:22Z",
+    "annotations": {}
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "ingest"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "ingest"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "ingest",
+        "image": "busybox:1.36",
+        "command": [
+         "sh",
+         "-c",
+         "i=0\nwhile true; do\n  head -c 2097152 /dev/urandom > /data/chunk-$i.bin\n  i=$((i + 1))\n  # keep about 1.5 GiB, then start over\n  [ $i -ge 750 ] && { rm -f /data/chunk-*.bin; i=0; }\n  sleep 15\ndone\n"
+        ],
+        "resources": {
+         "limits": {
+          "cpu": "200m",
+          "memory": "32Mi"
+         },
+         "requests": {
+          "cpu": "20m",
+          "memory": "16Mi"
+         }
+        },
+        "volumeMounts": [
+         {
+          "name": "data",
+          "mountPath": "/data"
+         }
+        ],
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "imagePullPolicy": "IfNotPresent"
+       }
+      ],
+      "restartPolicy": "Always",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "ClusterFirst",
+      "securityContext": {},
+      "schedulerName": "default-scheduler"
+     }
+    },
+    "volumeClaimTemplates": [
+     {
+      "kind": "PersistentVolumeClaim",
+      "apiVersion": "v1",
+      "metadata": {
+       "name": "data"
+      },
+      "spec": {
+       "accessModes": [
+        "ReadWriteOnce"
+       ],
+       "resources": {
+        "requests": {
+         "storage": "2Gi"
+        }
+       },
+       "volumeMode": "Filesystem"
+      },
+      "status": {
+       "phase": "Pending"
+      }
+     }
+    ],
+    "serviceName": "ingest",
+    "podManagementPolicy": "OrderedReady",
+    "updateStrategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "partition": 0
+     }
+    },
+    "revisionHistoryLimit": 10,
+    "persistentVolumeClaimRetentionPolicy": {
+     "whenDeleted": "Retain",
+     "whenScaled": "Retain"
+    }
+   },
+   "status": {
+    "observedGeneration": 1,
+    "replicas": 1,
+    "readyReplicas": 1,
+    "currentReplicas": 1,
+    "updatedReplicas": 1,
+    "currentRevision": "ingest-7dcfb44b49",
+    "updateRevision": "ingest-7dcfb44b49",
+    "collisionCount": 0,
+    "availableReplicas": 1
+   },
+   "kind": "StatefulSet"
+  },
+  {
+   "metadata": {
+    "name": "alertmanager-kube-prometheus-stack-alertmanager",
+    "namespace": "monitoring",
+    "uid": "24a34944-9382-452f-a543-b568bec5b0b4",
+    "resourceVersion": "3165",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:11:24Z",
+    "labels": {
+     "alertmanager": "kube-prometheus-stack-alertmanager",
+     "app": "kube-prometheus-stack-alertmanager",
+     "app.kubernetes.io/instance": "kube-prometheus-stack-alertmanager",
+     "app.kubernetes.io/managed-by": "prometheus-operator",
+     "app.kubernetes.io/name": "alertmanager",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "app.kubernetes.io/version": "94.4.0",
+     "chart": "kube-prometheus-stack-94.4.0",
+     "heritage": "Helm",
+     "managed-by": "prometheus-operator",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "meta.helm.sh/release-name": "kube-prometheus-stack",
+     "meta.helm.sh/release-namespace": "monitoring",
+     "prometheus-operator-input-hash": "7329105859435308437"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "monitoring.coreos.com/v1",
+      "kind": "Alertmanager",
+      "name": "kube-prometheus-stack-alertmanager",
+      "uid": "d2ffb63d-54a6-4cb1-95d9-31226904a99d",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "alertmanager": "kube-prometheus-stack-alertmanager",
+      "app.kubernetes.io/instance": "kube-prometheus-stack-alertmanager",
+      "app.kubernetes.io/managed-by": "prometheus-operator",
+      "app.kubernetes.io/name": "alertmanager"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "alertmanager": "kube-prometheus-stack-alertmanager",
+       "app.kubernetes.io/instance": "kube-prometheus-stack-alertmanager",
+       "app.kubernetes.io/managed-by": "prometheus-operator",
+       "app.kubernetes.io/name": "alertmanager",
+       "app.kubernetes.io/version": "0.35.1"
+      },
+      "annotations": {
+       "kubectl.kubernetes.io/default-container": "alertmanager",
+       "operator.prometheus.io/cluster-tls-revision-hash": "ef46db3751d8e999"
+      }
+     },
+     "spec": {
+      "volumes": [
+       {
+        "name": "config-volume",
+        "secret": {
+         "secretName": "alertmanager-kube-prometheus-stack-alertmanager-generated",
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "tls-assets",
+        "projected": {
+         "sources": [
+          {
+           "secret": {
+            "name": "alertmanager-kube-prometheus-stack-alertmanager-tls-assets-0"
+           }
+          }
+         ],
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "config-out",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "web-config",
+        "secret": {
+         "secretName": "alertmanager-kube-prometheus-stack-alertmanager-web-config",
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "cluster-tls-config",
+        "secret": {
+         "secretName": "alertmanager-kube-prometheus-stack-alertmanager-cluster-tls-config",
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "alertmanager-kube-prometheus-stack-alertmanager-db",
+        "emptyDir": {}
+       }
+      ],
+      "initContainers": [
+       {
+        "name": "init-config-reloader",
+        "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+        "command": [
+         "/bin/prometheus-config-reloader"
+        ],
+        "args": [
+         "--watch-interval=0",
+         "--listen-address=:8081",
+         "--config-file=/etc/alertmanager/config/alertmanager.yaml.gz",
+         "--config-envsubst-file=/etc/alertmanager/config_out/alertmanager.env.yaml",
+         "--watched-dir=/etc/alertmanager/config"
+        ],
+        "ports": [
+         {
+          "name": "reloader-init",
+          "containerPort": 8081,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "POD_NAME",
+          "valueFrom": {
+           "fieldRef": {
+            "apiVersion": "v1",
+            "fieldPath": "metadata.name"
+           }
+          }
+         },
+         {
+          "name": "SHARD",
+          "valueHidden": true
+         }
+        ],
+        "resources": {},
+        "volumeMounts": [
+         {
+          "name": "config-volume",
+          "readOnly": true,
+          "mountPath": "/etc/alertmanager/config"
+         },
+         {
+          "name": "config-out",
+          "mountPath": "/etc/alertmanager/config_out"
+         },
+         {
+          "name": "web-config",
+          "readOnly": true,
+          "mountPath": "/etc/alertmanager/web_config/web-config.yaml",
+          "subPath": "web-config.yaml"
+         }
+        ],
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "FallbackToLogsOnError",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false
+        }
+       }
+      ],
+      "containers": [
+       {
+        "name": "alertmanager",
+        "image": "quay.io/prometheus/alertmanager:v0.35.1",
+        "args": [
+         "--config.file=/etc/alertmanager/config_out/alertmanager.env.yaml",
+         "--storage.path=/alertmanager",
+         "--data.retention=120h",
+         "--cluster.listen-address=",
+         "--web.listen-address=:9093",
+         "--web.external-url=http://kube-prometheus-stack-alertmanager.monitoring:9093",
+         "--web.route-prefix=/",
+         "--cluster.peer-name=$(POD_NAME)",
+         "--cluster.label=monitoring/kube-prometheus-stack-alertmanager",
+         "--cluster.peer=alertmanager-kube-prometheus-stack-alertmanager-0.alertmanager-operated:9094",
+         "--cluster.reconnect-timeout=5m",
+         "--web.config.file=/etc/alertmanager/web_config/web-config.yaml"
+        ],
+        "ports": [
+         {
+          "name": "http-web",
+          "containerPort": 9093,
+          "protocol": "TCP"
+         },
+         {
+          "name": "mesh-tcp",
+          "containerPort": 9094,
+          "protocol": "TCP"
+         },
+         {
+          "name": "mesh-udp",
+          "containerPort": 9094,
+          "protocol": "UDP"
+         }
+        ],
+        "env": [
+         {
+          "name": "POD_IP",
+          "valueFrom": {
+           "fieldRef": {
+            "apiVersion": "v1",
+            "fieldPath": "status.podIP"
+           }
+          }
+         },
+         {
+          "name": "POD_NAME",
+          "valueFrom": {
+           "fieldRef": {
+            "apiVersion": "v1",
+            "fieldPath": "metadata.name"
+           }
+          }
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "32Mi"
+         }
+        },
+        "volumeMounts": [
+         {
+          "name": "config-volume",
+          "mountPath": "/etc/alertmanager/config"
+         },
+         {
+          "name": "config-out",
+          "readOnly": true,
+          "mountPath": "/etc/alertmanager/config_out"
+         },
+         {
+          "name": "tls-assets",
+          "readOnly": true,
+          "mountPath": "/etc/alertmanager/certs"
+         },
+         {
+          "name": "alertmanager-kube-prometheus-stack-alertmanager-db",
+          "mountPath": "/alertmanager"
+         },
+         {
+          "name": "web-config",
+          "readOnly": true,
+          "mountPath": "/etc/alertmanager/web_config/web-config.yaml",
+          "subPath": "web-config.yaml"
+         },
+         {
+          "name": "cluster-tls-config",
+          "readOnly": true,
+          "mountPath": "/etc/alertmanager/cluster_tls_config/cluster-tls-config.yaml",
+          "subPath": "cluster-tls-config.yaml"
+         }
+        ],
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/-/healthy",
+          "port": "http-web",
+          "scheme": "HTTP"
+         },
+         "timeoutSeconds": 3,
+         "periodSeconds": 10,
+         "successThreshold": 1,
+         "failureThreshold": 10
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/-/ready",
+          "port": "http-web",
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 3,
+         "timeoutSeconds": 3,
+         "periodSeconds": 5,
+         "successThreshold": 1,
+         "failureThreshold": 10
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "FallbackToLogsOnError",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false
+        }
+       },
+       {
+        "name": "config-reloader",
+        "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+        "command": [
+         "/bin/prometheus-config-reloader"
+        ],
+        "args": [
+         "--listen-address=:8080",
+         "--web-config-file=/etc/alertmanager/web_config/web-config.yaml",
+         "--reload-url=http://127.0.0.1:9093/-/reload",
+         "--config-file=/etc/alertmanager/config/alertmanager.yaml.gz",
+         "--config-envsubst-file=/etc/alertmanager/config_out/alertmanager.env.yaml",
+         "--watched-dir=/etc/alertmanager/config"
+        ],
+        "ports": [
+         {
+          "name": "reloader-web",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "POD_NAME",
+          "valueFrom": {
+           "fieldRef": {
+            "apiVersion": "v1",
+            "fieldPath": "metadata.name"
+           }
+          }
+         },
+         {
+          "name": "SHARD",
+          "valueHidden": true
+         }
+        ],
+        "resources": {},
+        "volumeMounts": [
+         {
+          "name": "config-volume",
+          "readOnly": true,
+          "mountPath": "/etc/alertmanager/config"
+         },
+         {
+          "name": "config-out",
+          "mountPath": "/etc/alertmanager/config_out"
+         },
+         {
+          "name": "web-config",
+          "readOnly": true,
+          "mountPath": "/etc/alertmanager/web_config/web-config.yaml",
+          "subPath": "web-config.yaml"
+         }
+        ],
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "FallbackToLogsOnError",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false
+        }
+       }
+      ],
+      "restartPolicy": "Always",
+      "terminationGracePeriodSeconds": 120,
+      "dnsPolicy": "ClusterFirst",
+      "nodeSelector": {
+       "kubernetes.io/os": "linux"
+      },
+      "serviceAccountName": "kube-prometheus-stack-alertmanager",
+      "serviceAccount": "kube-prometheus-stack-alertmanager",
+      "automountServiceAccountToken": false,
+      "securityContext": {
+       "runAsUser": 1000,
+       "runAsGroup": 2000,
+       "runAsNonRoot": true,
+       "fsGroup": 2000,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "affinity": {
+       "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+         {
+          "weight": 100,
+          "podAffinityTerm": {
+           "labelSelector": {
+            "matchExpressions": [
+             {
+              "key": "app.kubernetes.io/name",
+              "operator": "In",
+              "values": [
+               "alertmanager"
+              ]
+             },
+             {
+              "key": "alertmanager",
+              "operator": "In",
+              "values": [
+               "kube-prometheus-stack-alertmanager"
+              ]
+             }
+            ]
+           },
+           "topologyKey": "kubernetes.io/hostname"
+          }
+         }
+        ]
+       }
+      },
+      "schedulerName": "default-scheduler"
+     }
+    },
+    "serviceName": "alertmanager-operated",
+    "podManagementPolicy": "Parallel",
+    "updateStrategy": {
+     "type": "RollingUpdate"
+    },
+    "revisionHistoryLimit": 10,
+    "persistentVolumeClaimRetentionPolicy": {
+     "whenDeleted": "Retain",
+     "whenScaled": "Retain"
+    }
+   },
+   "status": {
+    "observedGeneration": 1,
+    "replicas": 1,
+    "readyReplicas": 1,
+    "currentReplicas": 1,
+    "updatedReplicas": 1,
+    "currentRevision": "alertmanager-kube-prometheus-stack-alertmanager-5d6c6d6f68",
+    "updateRevision": "alertmanager-kube-prometheus-stack-alertmanager-5d6c6d6f68",
+    "collisionCount": 0,
+    "availableReplicas": 1
+   },
+   "kind": "StatefulSet"
+  },
+  {
+   "metadata": {
+    "name": "prometheus-kube-prometheus-stack-prometheus",
+    "namespace": "monitoring",
+    "uid": "7f000160-5441-4c48-b2fb-2fd9fae36a78",
+    "resourceVersion": "3174",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:11:25Z",
+    "labels": {
+     "app": "kube-prometheus-stack-prometheus",
+     "app.kubernetes.io/instance": "kube-prometheus-stack-prometheus",
+     "app.kubernetes.io/managed-by": "prometheus-operator",
+     "app.kubernetes.io/name": "prometheus",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "app.kubernetes.io/version": "94.4.0",
+     "chart": "kube-prometheus-stack-94.4.0",
+     "heritage": "Helm",
+     "managed-by": "prometheus-operator",
+     "operator.prometheus.io/mode": "server",
+     "operator.prometheus.io/name": "kube-prometheus-stack-prometheus",
+     "operator.prometheus.io/shard": "0",
+     "prometheus": "kube-prometheus-stack-prometheus",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "meta.helm.sh/release-name": "kube-prometheus-stack",
+     "meta.helm.sh/release-namespace": "monitoring",
+     "prometheus-operator-input-hash": "5169470638186974252"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "monitoring.coreos.com/v1",
+      "kind": "Prometheus",
+      "name": "kube-prometheus-stack-prometheus",
+      "uid": "4cb375b5-18dd-4838-a7d6-b70dbc555251",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app.kubernetes.io/instance": "kube-prometheus-stack-prometheus",
+      "app.kubernetes.io/managed-by": "prometheus-operator",
+      "app.kubernetes.io/name": "prometheus",
+      "operator.prometheus.io/name": "kube-prometheus-stack-prometheus",
+      "operator.prometheus.io/shard": "0",
+      "prometheus": "kube-prometheus-stack-prometheus"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app.kubernetes.io/instance": "kube-prometheus-stack-prometheus",
+       "app.kubernetes.io/managed-by": "prometheus-operator",
+       "app.kubernetes.io/name": "prometheus",
+       "app.kubernetes.io/version": "3.16.0-distroless",
+       "operator.prometheus.io/name": "kube-prometheus-stack-prometheus",
+       "operator.prometheus.io/shard": "0",
+       "prometheus": "kube-prometheus-stack-prometheus"
+      },
+      "annotations": {
+       "kubectl.kubernetes.io/default-container": "prometheus"
+      }
+     },
+     "spec": {
+      "volumes": [
+       {
+        "name": "config",
+        "secret": {
+         "secretName": "prometheus-kube-prometheus-stack-prometheus",
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "tls-assets",
+        "projected": {
+         "sources": [
+          {
+           "secret": {
+            "name": "prometheus-kube-prometheus-stack-prometheus-tls-assets-0"
+           }
+          }
+         ],
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "config-out",
+        "emptyDir": {
+         "medium": "Memory"
+        }
+       },
+       {
+        "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-0",
+        "configMap": {
+         "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-0",
+         "defaultMode": 420,
+         "optional": true
+        }
+       },
+       {
+        "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-1",
+        "configMap": {
+         "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-1",
+         "defaultMode": 420,
+         "optional": true
+        }
+       },
+       {
+        "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-2",
+        "configMap": {
+         "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-2",
+         "defaultMode": 420,
+         "optional": true
+        }
+       },
+       {
+        "name": "web-config",
+        "secret": {
+         "secretName": "prometheus-kube-prometheus-stack-prometheus-web-config",
+         "defaultMode": 420
+        }
+       },
+       {
+        "name": "prometheus-kube-prometheus-stack-prometheus-db",
+        "emptyDir": {}
+       }
+      ],
+      "initContainers": [
+       {
+        "name": "init-config-reloader",
+        "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+        "command": [
+         "/bin/prometheus-config-reloader"
+        ],
+        "args": [
+         "--watch-interval=0",
+         "--listen-address=:8081",
+         "--config-file=/etc/prometheus/config/prometheus.yaml.gz",
+         "--config-envsubst-file=/etc/prometheus/config_out/prometheus.env.yaml",
+         "--watched-dir=/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-0",
+         "--watched-dir=/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-1",
+         "--watched-dir=/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-2",
+         "--watched-dir=/etc/prometheus/config"
+        ],
+        "ports": [
+         {
+          "name": "reloader-init",
+          "containerPort": 8081,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "POD_NAME",
+          "valueFrom": {
+           "fieldRef": {
+            "apiVersion": "v1",
+            "fieldPath": "metadata.name"
+           }
+          }
+         },
+         {
+          "name": "SHARD",
+          "valueHidden": true
+         }
+        ],
+        "resources": {},
+        "volumeMounts": [
+         {
+          "name": "config",
+          "mountPath": "/etc/prometheus/config"
+         },
+         {
+          "name": "config-out",
+          "mountPath": "/etc/prometheus/config_out"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-0",
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-0"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-1",
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-1"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-2",
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-2"
+         }
+        ],
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "FallbackToLogsOnError",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false
+        }
+       }
+      ],
+      "containers": [
+       {
+        "name": "prometheus",
+        "image": "quay.io/prometheus/prometheus:v3.16.0-distroless",
+        "args": [
+         "--config.file=/etc/prometheus/config_out/prometheus.env.yaml",
+         "--web.enable-lifecycle",
+         "--web.external-url=http://kube-prometheus-stack-prometheus.monitoring:9090",
+         "--web.route-prefix=/",
+         "--storage.tsdb.path=/prometheus",
+         "--storage.tsdb.wal-compression",
+         "--web.config.file=/etc/prometheus/web_config/web-config.yaml"
+        ],
+        "ports": [
+         {
+          "name": "http-web",
+          "containerPort": 9090,
+          "protocol": "TCP"
+         }
+        ],
+        "resources": {
+         "limits": {
+          "memory": "1Gi"
+         },
+         "requests": {
+          "cpu": "100m",
+          "memory": "400Mi"
+         }
+        },
+        "volumeMounts": [
+         {
+          "name": "config-out",
+          "readOnly": true,
+          "mountPath": "/etc/prometheus/config_out"
+         },
+         {
+          "name": "tls-assets",
+          "readOnly": true,
+          "mountPath": "/etc/prometheus/certs"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-db",
+          "mountPath": "/prometheus"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-0",
+          "readOnly": true,
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-0"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-1",
+          "readOnly": true,
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-1"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-2",
+          "readOnly": true,
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-2"
+         },
+         {
+          "name": "web-config",
+          "readOnly": true,
+          "mountPath": "/etc/prometheus/web_config/web-config.yaml",
+          "subPath": "web-config.yaml"
+         }
+        ],
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/-/healthy",
+          "port": "http-web",
+          "scheme": "HTTP"
+         },
+         "timeoutSeconds": 3,
+         "periodSeconds": 5,
+         "successThreshold": 1,
+         "failureThreshold": 6
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/-/ready",
+          "port": "http-web",
+          "scheme": "HTTP"
+         },
+         "timeoutSeconds": 3,
+         "periodSeconds": 5,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "startupProbe": {
+         "httpGet": {
+          "path": "/-/ready",
+          "port": "http-web",
+          "scheme": "HTTP"
+         },
+         "timeoutSeconds": 3,
+         "periodSeconds": 15,
+         "successThreshold": 1,
+         "failureThreshold": 60
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "FallbackToLogsOnError",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false
+        }
+       },
+       {
+        "name": "config-reloader",
+        "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+        "command": [
+         "/bin/prometheus-config-reloader"
+        ],
+        "args": [
+         "--listen-address=:8080",
+         "--reload-url=http://127.0.0.1:9090/-/reload",
+         "--config-file=/etc/prometheus/config/prometheus.yaml.gz",
+         "--config-envsubst-file=/etc/prometheus/config_out/prometheus.env.yaml",
+         "--watched-dir=/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-0",
+         "--watched-dir=/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-1",
+         "--watched-dir=/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-2",
+         "--watched-dir=/etc/prometheus/config"
+        ],
+        "ports": [
+         {
+          "name": "reloader-web",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "POD_NAME",
+          "valueFrom": {
+           "fieldRef": {
+            "apiVersion": "v1",
+            "fieldPath": "metadata.name"
+           }
+          }
+         },
+         {
+          "name": "SHARD",
+          "valueHidden": true
+         }
+        ],
+        "resources": {},
+        "volumeMounts": [
+         {
+          "name": "config",
+          "mountPath": "/etc/prometheus/config"
+         },
+         {
+          "name": "config-out",
+          "mountPath": "/etc/prometheus/config_out"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-0",
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-0"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-1",
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-1"
+         },
+         {
+          "name": "prometheus-kube-prometheus-stack-prometheus-rulefiles-2",
+          "mountPath": "/etc/prometheus/rules/prometheus-kube-prometheus-stack-prometheus-rulefiles-2"
+         }
+        ],
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "FallbackToLogsOnError",
+        "imagePullPolicy": "IfNotPresent",
+        "securityContext": {
+         "capabilities": {
+          "drop": [
+           "ALL"
+          ]
+         },
+         "readOnlyRootFilesystem": true,
+         "allowPrivilegeEscalation": false
+        }
+       }
+      ],
+      "restartPolicy": "Always",
+      "terminationGracePeriodSeconds": 600,
+      "dnsPolicy": "ClusterFirst",
+      "nodeSelector": {
+       "kubernetes.io/os": "linux"
+      },
+      "serviceAccountName": "kube-prometheus-stack-prometheus",
+      "serviceAccount": "kube-prometheus-stack-prometheus",
+      "automountServiceAccountToken": true,
+      "shareProcessNamespace": false,
+      "securityContext": {
+       "runAsUser": 1000,
+       "runAsGroup": 2000,
+       "runAsNonRoot": true,
+       "fsGroup": 2000,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "affinity": {
+       "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+         {
+          "weight": 100,
+          "podAffinityTerm": {
+           "labelSelector": {
+            "matchExpressions": [
+             {
+              "key": "app.kubernetes.io/name",
+              "operator": "In",
+              "values": [
+               "prometheus"
+              ]
+             },
+             {
+              "key": "app.kubernetes.io/instance",
+              "operator": "In",
+              "values": [
+               "kube-prometheus-stack-prometheus"
+              ]
+             }
+            ]
+           },
+           "topologyKey": "kubernetes.io/hostname"
+          }
+         }
+        ]
+       }
+      },
+      "schedulerName": "default-scheduler"
+     }
+    },
+    "serviceName": "prometheus-operated",
+    "podManagementPolicy": "Parallel",
+    "updateStrategy": {
+     "type": "RollingUpdate"
+    },
+    "revisionHistoryLimit": 10,
+    "persistentVolumeClaimRetentionPolicy": {
+     "whenDeleted": "Retain",
+     "whenScaled": "Retain"
+    }
+   },
+   "status": {
+    "observedGeneration": 1,
+    "replicas": 1,
+    "readyReplicas": 1,
+    "currentReplicas": 1,
+    "updatedReplicas": 1,
+    "currentRevision": "prometheus-kube-prometheus-stack-prometheus-6f5d57bcfd",
+    "updateRevision": "prometheus-kube-prometheus-stack-prometheus-6f5d57bcfd",
+    "collisionCount": 0,
+    "availableReplicas": 1
+   },
+   "kind": "StatefulSet"
+  }
+ ]
+}

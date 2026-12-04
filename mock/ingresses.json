@@ -1,0 +1,162 @@
+{
+ "kind": "IngressList",
+ "apiVersion": "networking.k8s.io/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "nobody",
+    "namespace": "demo-broken",
+    "uid": "bc061dfa-9612-41d2-abb7-91eda249e53c",
+    "resourceVersion": "958",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "annotations": {}
+   },
+   "spec": {
+    "ingressClassName": "traefik",
+    "rules": [
+     {
+      "host": "broken.localhost",
+      "http": {
+       "paths": [
+        {
+         "path": "/",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "nobody",
+           "port": {
+            "number": 80
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "loadBalancer": {
+     "ingress": [
+      {
+       "ip": "10.99.0.6"
+      },
+      {
+       "ip": "10.99.0.1"
+      },
+      {
+       "ip": "10.99.0.4"
+      }
+     ]
+    }
+   },
+   "kind": "Ingress"
+  },
+  {
+   "metadata": {
+    "name": "web",
+    "namespace": "demo-web",
+    "uid": "f4d6a054-2c7f-429a-8aae-436da165dd78",
+    "resourceVersion": "884",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "annotations": {}
+   },
+   "spec": {
+    "ingressClassName": "traefik",
+    "rules": [
+     {
+      "host": "web.localhost",
+      "http": {
+       "paths": [
+        {
+         "path": "/",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "web",
+           "port": {
+            "name": "http"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "loadBalancer": {
+     "ingress": [
+      {
+       "ip": "10.99.0.6"
+      },
+      {
+       "ip": "10.99.0.1"
+      },
+      {
+       "ip": "10.99.0.4"
+      }
+     ]
+    }
+   },
+   "kind": "Ingress"
+  },
+  {
+   "metadata": {
+    "name": "kudash",
+    "namespace": "kudash",
+    "uid": "227d1787-0489-4287-a097-61da41c74c9a",
+    "resourceVersion": "868",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:01Z",
+    "annotations": {}
+   },
+   "spec": {
+    "ingressClassName": "traefik",
+    "rules": [
+     {
+      "host": "dash.localhost",
+      "http": {
+       "paths": [
+        {
+         "path": "/",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "kudash",
+           "port": {
+            "name": "http"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "loadBalancer": {
+     "ingress": [
+      {
+       "ip": "10.99.0.6"
+      },
+      {
+       "ip": "10.99.0.1"
+      },
+      {
+       "ip": "10.99.0.4"
+      }
+     ]
+    }
+   },
+   "kind": "Ingress"
+  }
+ ]
+}

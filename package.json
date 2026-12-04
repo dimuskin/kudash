@@ -1,0 +1,22 @@
+{
+  "name": "kudash",
+  "version": "0.1.8",
+  "description": "Read-only Kubernetes dashboard with network, storage and RBAC maps. Zero dependencies, never reads Secrets.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "mock": "node --env-file=.env.mock src/server.js",
+    "capture": "node scripts/capture.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dimuskin/kudash.git"
+  },
+  "homepage": "https://github.com/dimuskin/kudash"
+}

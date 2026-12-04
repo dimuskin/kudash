@@ -1,0 +1,83 @@
+{
+ "kind": "PodDisruptionBudgetList",
+ "apiVersion": "policy/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "single",
+    "namespace": "demo-broken",
+    "uid": "b785ab71-49b6-4231-8eac-06774276d6d0",
+    "resourceVersion": "3021",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "annotations": {}
+   },
+   "spec": {
+    "minAvailable": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "single"
+     }
+    }
+   },
+   "status": {
+    "observedGeneration": 1,
+    "disruptionsAllowed": 0,
+    "currentHealthy": 1,
+    "desiredHealthy": 1,
+    "expectedPods": 1,
+    "conditions": [
+     {
+      "type": "DisruptionAllowed",
+      "status": "False",
+      "observedGeneration": 1,
+      "lastTransitionTime": "2026-12-02T12:02:02Z",
+      "reason": "InsufficientPods",
+      "message": ""
+     }
+    ]
+   },
+   "kind": "PodDisruptionBudget"
+  },
+  {
+   "metadata": {
+    "name": "web",
+    "namespace": "demo-web",
+    "uid": "180385bc-3aae-4a36-8225-ef09800d3a31",
+    "resourceVersion": "54038",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "annotations": {}
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "web"
+     }
+    },
+    "maxUnavailable": 1
+   },
+   "status": {
+    "observedGeneration": 1,
+    "disruptionsAllowed": 1,
+    "currentHealthy": 2,
+    "desiredHealthy": 1,
+    "expectedPods": 2,
+    "conditions": [
+     {
+      "type": "DisruptionAllowed",
+      "status": "True",
+      "observedGeneration": 1,
+      "lastTransitionTime": "2026-12-04T08:36:01Z",
+      "reason": "SufficientPods",
+      "message": ""
+     }
+    ]
+   },
+   "kind": "PodDisruptionBudget"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "kind": "CSINodeList",
+ "apiVersion": "storage.k8s.io/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-agent-0",
+    "uid": "798b696c-8dda-4433-88bc-7cb40bf1c749",
+    "resourceVersion": "330",
+    "creationTimestamp": "2026-12-02T12:01:04Z",
+    "annotations": {
+     "storage.alpha.kubernetes.io/migrated-plugins": "kubernetes.io/aws-ebs,kubernetes.io/azure-disk,kubernetes.io/azure-file,kubernetes.io/cinder,kubernetes.io/gce-pd,kubernetes.io/portworx-volume,kubernetes.io/vsphere-volume"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "k3d-k8sdash-agent-0",
+      "uid": "53854841-5dfd-4f5e-afb6-238c44ef02b7"
+     }
+    ]
+   },
+   "spec": {
+    "drivers": null
+   },
+   "kind": "CSINode"
+  },
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-agent-1",
+    "uid": "0f88a741-7e18-4818-a32f-3bbd8f5e4850",
+    "resourceVersion": "329",
+    "creationTimestamp": "2026-12-02T12:01:04Z",
+    "annotations": {
+     "storage.alpha.kubernetes.io/migrated-plugins": "kubernetes.io/aws-ebs,kubernetes.io/azure-disk,kubernetes.io/azure-file,kubernetes.io/cinder,kubernetes.io/gce-pd,kubernetes.io/portworx-volume,kubernetes.io/vsphere-volume"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "k3d-k8sdash-agent-1",
+      "uid": "1c8fd79f-6337-4bc8-ad2d-91cd82c78904"
+     }
+    ]
+   },
+   "spec": {
+    "drivers": null
+   },
+   "kind": "CSINode"
+  },
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-server-0",
+    "uid": "9e7a777b-2252-4443-b125-7843c87ea42d",
+    "resourceVersion": "247",
+    "creationTimestamp": "2026-12-02T12:01:01Z",
+    "annotations": {
+     "storage.alpha.kubernetes.io/migrated-plugins": "kubernetes.io/aws-ebs,kubernetes.io/azure-disk,kubernetes.io/azure-file,kubernetes.io/cinder,kubernetes.io/gce-pd,kubernetes.io/portworx-volume,kubernetes.io/vsphere-volume"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "k3d-k8sdash-server-0",
+      "uid": "1ac87dbc-ba58-4e1e-99a3-03acab812ccc"
+     }
+    ]
+   },
+   "spec": {
+    "drivers": null
+   },
+   "kind": "CSINode"
+  }
+ ]
+}

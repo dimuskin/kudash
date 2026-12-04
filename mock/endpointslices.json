@@ -1,0 +1,1172 @@
+{
+ "kind": "EndpointSliceList",
+ "apiVersion": "discovery.k8s.io/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "kubernetes",
+    "namespace": "default",
+    "uid": "947bfb49-6976-4a42-b5a4-750ffdf6350e",
+    "resourceVersion": "58",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:00:58Z",
+    "labels": {
+     "kubernetes.io/service-name": "kubernetes"
+    }
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.6"
+     ],
+     "conditions": {
+      "ready": true
+     }
+    }
+   ],
+   "ports": [
+    {
+     "name": "https",
+     "protocol": "TCP",
+     "port": 6443
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "nobody-tx6pp",
+    "generateName": "nobody-",
+    "namespace": "demo-broken",
+    "uid": "ef9f37e8-dd2c-4349-9ae5-9ff96f61abd0",
+    "resourceVersion": "952",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "kubernetes.io/service-name": "nobody"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-02T12:02:02Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "nobody",
+      "uid": "21ac672e-8b55-4d41-861a-12112ee1ad93",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": null,
+   "ports": null,
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "db-bcjsz",
+    "generateName": "db-",
+    "namespace": "demo-data",
+    "uid": "5714784b-2ad2-4f84-82da-40d56588cdcb",
+    "resourceVersion": "3056",
+    "generation": 4,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "kubernetes.io/service-name": "db",
+     "service.kubernetes.io/headless": ""
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:16Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "db",
+      "uid": "19fe5c90-12f0-4a6e-8f61-01303e8c8a05",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.15"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "hostname": "db-0",
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "demo-data",
+      "name": "db-0",
+      "uid": "5ce226c0-22cd-45fa-b34f-6d2224417af9"
+     },
+     "nodeName": "k3d-k8sdash-agent-1"
+    }
+   ],
+   "ports": [
+    {
+     "name": "",
+     "protocol": "TCP",
+     "port": 6379
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "ingest-qqbgs",
+    "generateName": "ingest-",
+    "namespace": "demo-load",
+    "uid": "b05a4e0d-4945-4771-ae96-6d9aef9438aa",
+    "resourceVersion": "3423",
+    "generation": 2,
+    "creationTimestamp": "2026-12-03T12:30:22Z",
+    "labels": {
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "kubernetes.io/service-name": "ingest",
+     "service.kubernetes.io/headless": ""
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:30:30Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "ingest",
+      "uid": "4b4b94a3-1937-489f-8a34-0a8d9bde2679",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.21"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "hostname": "ingest-0",
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "demo-load",
+      "name": "ingest-0",
+      "uid": "d791acdf-0bf0-4b4e-9d8d-44ab596b1912"
+     },
+     "nodeName": "k3d-k8sdash-server-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "tcp",
+     "protocol": "TCP",
+     "port": 9
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "web-bzmgt",
+    "generateName": "web-",
+    "namespace": "demo-web",
+    "uid": "2bc62373-1ce3-406f-94a6-af9c7679ba24",
+    "resourceVersion": "54047",
+    "generation": 15,
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "labels": {
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "kubernetes.io/service-name": "web"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-04T08:40:56Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "web",
+      "uid": "70e884e4-9bd5-4988-b98f-2f202167adf0",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.30"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "demo-web",
+      "name": "web-977998b58-4gp7n",
+      "uid": "67e202c9-6ffc-4913-ab6e-3fa6fad0785e"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    },
+    {
+     "addresses": [
+      "10.99.0.31"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "demo-web",
+      "name": "web-977998b58-98b4k",
+      "uid": "2894a642-43bd-43f7-877b-a317d0a8c50e"
+     },
+     "nodeName": "k3d-k8sdash-agent-1"
+    }
+   ],
+   "ports": [
+    {
+     "name": "http",
+     "protocol": "TCP",
+     "port": 80
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kudash-p4s9v",
+    "generateName": "kudash-",
+    "namespace": "kudash",
+    "uid": "0308d78a-21cc-4dfa-868f-c0ec2082b9b3",
+    "resourceVersion": "7901",
+    "generation": 39,
+    "creationTimestamp": "2026-12-02T12:02:01Z",
+    "labels": {
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "kubernetes.io/service-name": "kudash"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T13:53:10Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "kudash",
+      "uid": "d795ea45-8ec2-400a-94ac-1ea81d52e89e",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.32"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "kudash",
+      "name": "kudash-6b5df9ccc5-n5dc5",
+      "uid": "2eaad860-0429-4ae1-bfcd-830297fb59e1"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "http",
+     "protocol": "TCP",
+     "port": 8080
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kube-dns-zswst",
+    "generateName": "kube-dns-",
+    "namespace": "kube-system",
+    "uid": "448c91cf-896c-43a9-9c4b-e13ee36fca2a",
+    "resourceVersion": "3030",
+    "generation": 6,
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "k8s-app": "kube-dns",
+     "kubernetes.io/cluster-service": "true",
+     "kubernetes.io/name": "CoreDNS",
+     "kubernetes.io/service-name": "kube-dns",
+     "objectset.rio.cattle.io/hash": "bce283298811743a0386ab510f2f67ef74240c57"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:16Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "kube-dns",
+      "uid": "adcd7ac5-a67f-4e1a-8e09-53320372bb1b",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.33"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "kube-system",
+      "name": "coredns-8db54c48d-hdz54",
+      "uid": "24b92738-a184-4fcc-ad1f-1801fc99bff2"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "dns",
+     "protocol": "UDP",
+     "port": 53
+    },
+    {
+     "name": "dns-tcp",
+     "protocol": "TCP",
+     "port": 53
+    },
+    {
+     "name": "metrics",
+     "protocol": "TCP",
+     "port": 9153
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-coredns-q227f",
+    "generateName": "kube-prometheus-stack-coredns-",
+    "namespace": "kube-system",
+    "uid": "328262c4-0bcb-455d-b6eb-4b23e54351bd",
+    "resourceVersion": "3032",
+    "generation": 4,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app": "kube-prometheus-stack-coredns",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "app.kubernetes.io/version": "94.4.0",
+     "chart": "kube-prometheus-stack-94.4.0",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "heritage": "Helm",
+     "jobLabel": "coredns",
+     "kubernetes.io/service-name": "kube-prometheus-stack-coredns",
+     "release": "kube-prometheus-stack",
+     "service.kubernetes.io/headless": ""
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:16Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "kube-prometheus-stack-coredns",
+      "uid": "62a75399-593e-4b20-a07c-a5fdbc7cd7d4",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.33"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "kube-system",
+      "name": "coredns-8db54c48d-hdz54",
+      "uid": "24b92738-a184-4fcc-ad1f-1801fc99bff2"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "http-metrics",
+     "protocol": "TCP",
+     "port": 9153
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-kubelet-drr5p",
+    "generateName": "kube-prometheus-stack-kubelet-",
+    "namespace": "kube-system",
+    "uid": "0bad5023-2f5c-4a61-a5cf-38c537fc1f1c",
+    "resourceVersion": "1889",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:11:24Z",
+    "labels": {
+     "app.kubernetes.io/managed-by": "prometheus-operator",
+     "app.kubernetes.io/name": "kubelet",
+     "endpointslice.kubernetes.io/managed-by": "endpointslicemirroring-controller.k8s.io",
+     "k8s-app": "kubelet",
+     "kubernetes.io/service-name": "kube-prometheus-stack-kubelet"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Endpoints",
+      "name": "kube-prometheus-stack-kubelet",
+      "uid": "de844fe6-fc62-4395-bb9b-c33d561428c0",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.6"
+     ],
+     "conditions": {
+      "ready": true
+     },
+     "targetRef": {
+      "kind": "Node",
+      "name": "k3d-k8sdash-server-0",
+      "uid": "1ac87dbc-ba58-4e1e-99a3-03acab812ccc"
+     },
+     "nodeName": "k3d-k8sdash-server-0"
+    },
+    {
+     "addresses": [
+      "10.99.0.4"
+     ],
+     "conditions": {
+      "ready": true
+     },
+     "targetRef": {
+      "kind": "Node",
+      "name": "k3d-k8sdash-agent-1",
+      "uid": "1c8fd79f-6337-4bc8-ad2d-91cd82c78904"
+     },
+     "nodeName": "k3d-k8sdash-agent-1"
+    },
+    {
+     "addresses": [
+      "10.99.0.1"
+     ],
+     "conditions": {
+      "ready": true
+     },
+     "targetRef": {
+      "kind": "Node",
+      "name": "k3d-k8sdash-agent-0",
+      "uid": "53854841-5dfd-4f5e-afb6-238c44ef02b7"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "https-metrics",
+     "protocol": "TCP",
+     "port": 10250
+    },
+    {
+     "name": "http-metrics",
+     "protocol": "TCP",
+     "port": 10255
+    },
+    {
+     "name": "cadvisor",
+     "protocol": "TCP",
+     "port": 4194
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "metrics-server-zhnsz",
+    "generateName": "metrics-server-",
+    "namespace": "kube-system",
+    "uid": "b513c13f-afbd-4b06-af42-df2e36b6d564",
+    "resourceVersion": "3136",
+    "generation": 7,
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "kubernetes.io/cluster-service": "true",
+     "kubernetes.io/name": "Metrics-server",
+     "kubernetes.io/service-name": "metrics-server",
+     "objectset.rio.cattle.io/hash": "a5d3bc601c871e123fa32b27f549b6ea770bcf4a"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:24Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "metrics-server",
+      "uid": "d06eced6-8b4a-4f1d-868f-fab5d19a5acc",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.35"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "kube-system",
+      "name": "metrics-server-786d997795-wzdnv",
+      "uid": "8f0858c6-022c-43b0-94cf-1d48cd273aff"
+     },
+     "nodeName": "k3d-k8sdash-agent-1"
+    }
+   ],
+   "ports": [
+    {
+     "name": "https",
+     "protocol": "TCP",
+     "port": 10250
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "traefik-sxfvp",
+    "generateName": "traefik-",
+    "namespace": "kube-system",
+    "uid": "c040e2d4-a8fa-4721-897f-f5af58c53e61",
+    "resourceVersion": "3072",
+    "generation": 6,
+    "creationTimestamp": "2026-12-02T12:01:34Z",
+    "labels": {
+     "app.kubernetes.io/instance": "traefik-kube-system",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "traefik",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "helm.sh/chart": "traefik-39.0.701_up39.0.7",
+     "kubernetes.io/service-name": "traefik"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:17Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "traefik",
+      "uid": "fcbae521-1056-4ccb-88e4-42e5fa7082a2",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.39"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "kube-system",
+      "name": "traefik-9bcdbbd9-r82kg",
+      "uid": "9508fbf0-b756-4536-bb56-fec83b694a89"
+     },
+     "nodeName": "k3d-k8sdash-agent-1"
+    }
+   ],
+   "ports": [
+    {
+     "name": "websecure",
+     "protocol": "TCP",
+     "port": 8443
+    },
+    {
+     "name": "web",
+     "protocol": "TCP",
+     "port": 8000
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "alertmanager-operated-vbxsp",
+    "generateName": "alertmanager-operated-",
+    "namespace": "monitoring",
+    "uid": "e1192123-f178-49c0-aeb5-00a8c94c1ad2",
+    "resourceVersion": "3162",
+    "generation": 7,
+    "creationTimestamp": "2026-12-02T12:11:24Z",
+    "labels": {
+     "app.kubernetes.io/managed-by": "prometheus-operator",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "kubernetes.io/service-name": "alertmanager-operated",
+     "managed-by": "prometheus-operator",
+     "operated-alertmanager": "true",
+     "service.kubernetes.io/headless": ""
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:28Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "alertmanager-operated",
+      "uid": "79d96169-a3df-447c-84d8-363affd779c7",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.40"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "hostname": "alertmanager-kube-prometheus-stack-alertmanager-0",
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "alertmanager-kube-prometheus-stack-alertmanager-0",
+      "uid": "a5b4ee35-cd64-41b2-9584-d9cd50427078"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "tcp-mesh",
+     "protocol": "TCP",
+     "port": 9094
+    },
+    {
+     "name": "udp-mesh",
+     "protocol": "UDP",
+     "port": 9094
+    },
+    {
+     "name": "http-web",
+     "protocol": "TCP",
+     "port": 9093
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-alertmanager-qp6t2",
+    "generateName": "kube-prometheus-stack-alertmanager-",
+    "namespace": "monitoring",
+    "uid": "ee30992e-5edb-407d-8758-ee030fd7a99f",
+    "resourceVersion": "3163",
+    "generation": 7,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app": "kube-prometheus-stack-alertmanager",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "app.kubernetes.io/version": "94.4.0",
+     "chart": "kube-prometheus-stack-94.4.0",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "heritage": "Helm",
+     "kubernetes.io/service-name": "kube-prometheus-stack-alertmanager",
+     "release": "kube-prometheus-stack",
+     "self-monitor": "true"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:28Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "kube-prometheus-stack-alertmanager",
+      "uid": "2c4722ac-d9a9-4ebe-b28a-44b9dae3b55e",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.40"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "alertmanager-kube-prometheus-stack-alertmanager-0",
+      "uid": "a5b4ee35-cd64-41b2-9584-d9cd50427078"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "reloader-web",
+     "protocol": "TCP",
+     "port": 8080,
+     "appProtocol": "http"
+    },
+    {
+     "name": "http-web",
+     "protocol": "TCP",
+     "port": 9093
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-kube-state-metrics-htwzr",
+    "generateName": "kube-prometheus-stack-kube-state-metrics-",
+    "namespace": "monitoring",
+    "uid": "f7ec11f1-d699-4fd7-8bb7-d090c4cd03ff",
+    "resourceVersion": "3127",
+    "generation": 6,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "kube-state-metrics",
+     "app.kubernetes.io/part-of": "kube-state-metrics",
+     "app.kubernetes.io/version": "2.20.0",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "helm.sh/chart": "kube-state-metrics-9.1.0",
+     "kubernetes.io/service-name": "kube-prometheus-stack-kube-state-metrics",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:22Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "kube-prometheus-stack-kube-state-metrics",
+      "uid": "3ab882d1-380e-4e6b-a5c6-b4997ba6cd3a",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.41"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f-9wgd4",
+      "uid": "b8889421-41e7-434e-8525-579d3020a964"
+     },
+     "nodeName": "k3d-k8sdash-agent-1"
+    }
+   ],
+   "ports": [
+    {
+     "name": "http",
+     "protocol": "TCP",
+     "port": 8080
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-operator-s22gg",
+    "generateName": "kube-prometheus-stack-operator-",
+    "namespace": "monitoring",
+    "uid": "1bce979a-2b97-4184-a517-81ac17417cf8",
+    "resourceVersion": "3104",
+    "generation": 6,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app": "kube-prometheus-stack-operator",
+     "app.kubernetes.io/component": "prometheus-operator",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "kube-prometheus-stack-prometheus-operator",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "app.kubernetes.io/version": "94.4.0",
+     "chart": "kube-prometheus-stack-94.4.0",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "heritage": "Helm",
+     "kubernetes.io/service-name": "kube-prometheus-stack-operator",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:21Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "kube-prometheus-stack-operator",
+      "uid": "d42cefd2-1bf3-4054-9c0e-17810aa422c0",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.42"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "kube-prometheus-stack-operator-dfd5974b9-l6qrp",
+      "uid": "77c9ace2-9bf2-4611-beab-4dae1f47b71e"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "https",
+     "protocol": "TCP",
+     "port": 10250
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-prometheus-node-exporter-phdp5",
+    "generateName": "kube-prometheus-stack-prometheus-node-exporter-",
+    "namespace": "monitoring",
+    "uid": "dca622b2-d348-4b50-b694-d399a0c1ef1b",
+    "resourceVersion": "3079",
+    "generation": 12,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "prometheus-node-exporter",
+     "app.kubernetes.io/part-of": "prometheus-node-exporter",
+     "app.kubernetes.io/version": "1.13.1",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "helm.sh/chart": "prometheus-node-exporter-6.0.0",
+     "jobLabel": "node-exporter",
+     "kubernetes.io/service-name": "kube-prometheus-stack-prometheus-node-exporter",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:18Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "kube-prometheus-stack-prometheus-node-exporter",
+      "uid": "622517fc-d332-4ce9-9f80-d91e118f3bab",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.1"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "kube-prometheus-stack-prometheus-node-exporter-2hrqp",
+      "uid": "661715fb-7845-4fcd-8920-276cd54710f5"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    },
+    {
+     "addresses": [
+      "10.99.0.6"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "kube-prometheus-stack-prometheus-node-exporter-xrngz",
+      "uid": "c4c05030-dbdf-4315-b4da-99945f17786f"
+     },
+     "nodeName": "k3d-k8sdash-server-0"
+    },
+    {
+     "addresses": [
+      "10.99.0.4"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "kube-prometheus-stack-prometheus-node-exporter-s9g4d",
+      "uid": "2b621fe3-3fb1-46b7-a85f-df0a624ddb6e"
+     },
+     "nodeName": "k3d-k8sdash-agent-1"
+    }
+   ],
+   "ports": [
+    {
+     "name": "http-metrics",
+     "protocol": "TCP",
+     "port": 9100
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-prometheus-t6bqp",
+    "generateName": "kube-prometheus-stack-prometheus-",
+    "namespace": "monitoring",
+    "uid": "4159bade-e9e0-4ca7-bfc9-49e02a501d96",
+    "resourceVersion": "3171",
+    "generation": 6,
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app": "kube-prometheus-stack-prometheus",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "app.kubernetes.io/version": "94.4.0",
+     "chart": "kube-prometheus-stack-94.4.0",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "heritage": "Helm",
+     "kubernetes.io/service-name": "kube-prometheus-stack-prometheus",
+     "release": "kube-prometheus-stack",
+     "self-monitor": "true"
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:29Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "kube-prometheus-stack-prometheus",
+      "uid": "176a96ae-cb2e-48f9-ac4a-fba43bcc625a",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.43"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "prometheus-kube-prometheus-stack-prometheus-0",
+      "uid": "3a0bca39-1603-4a32-9c6a-5676d9aa337a"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "http-web",
+     "protocol": "TCP",
+     "port": 9090
+    },
+    {
+     "name": "reloader-web",
+     "protocol": "TCP",
+     "port": 8080,
+     "appProtocol": "http"
+    }
+   ],
+   "kind": "EndpointSlice"
+  },
+  {
+   "metadata": {
+    "name": "prometheus-operated-j5qt9",
+    "generateName": "prometheus-operated-",
+    "namespace": "monitoring",
+    "uid": "1d74cf2b-3549-4245-9291-7d8331d1c86e",
+    "resourceVersion": "3172",
+    "generation": 6,
+    "creationTimestamp": "2026-12-02T12:11:25Z",
+    "labels": {
+     "app.kubernetes.io/managed-by": "prometheus-operator",
+     "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+     "kubernetes.io/service-name": "prometheus-operated",
+     "managed-by": "prometheus-operator",
+     "operated-prometheus": "true",
+     "service.kubernetes.io/headless": ""
+    },
+    "annotations": {
+     "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-03T12:29:29Z"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "prometheus-operated",
+      "uid": "188ebd67-6e4b-4d7b-bb76-bf75494888a1",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "addressType": "IPv4",
+   "endpoints": [
+    {
+     "addresses": [
+      "10.99.0.43"
+     ],
+     "conditions": {
+      "ready": true,
+      "serving": true,
+      "terminating": false
+     },
+     "hostname": "prometheus-kube-prometheus-stack-prometheus-0",
+     "targetRef": {
+      "kind": "Pod",
+      "namespace": "monitoring",
+      "name": "prometheus-kube-prometheus-stack-prometheus-0",
+      "uid": "3a0bca39-1603-4a32-9c6a-5676d9aa337a"
+     },
+     "nodeName": "k3d-k8sdash-agent-0"
+    }
+   ],
+   "ports": [
+    {
+     "name": "http-web",
+     "protocol": "TCP",
+     "port": 9090
+    }
+   ],
+   "kind": "EndpointSlice"
+  }
+ ]
+}

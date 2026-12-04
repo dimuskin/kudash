@@ -1,0 +1,868 @@
+{
+ "kind": "PodMetricsList",
+ "apiVersion": "metrics.k8s.io/v1beta1",
+ "metadata": {},
+ "items": [
+  {
+   "metadata": {
+    "name": "single-949959c8-gbqgl",
+    "namespace": "demo-broken",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "single",
+     "pod-template-hash": "949959c8"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:04Z",
+   "window": "16.438s",
+   "containers": [
+    {
+     "name": "app",
+     "usage": {
+      "cpu": "0",
+      "memory": "420Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "db-0",
+    "namespace": "demo-data",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "db",
+     "apps.kubernetes.io/pod-index": "0",
+     "controller-revision-hash": "db-7bc4cb58c5",
+     "statefulset.kubernetes.io/pod-name": "db-0"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:54Z",
+   "window": "18.214s",
+   "containers": [
+    {
+     "name": "redis",
+     "usage": {
+      "cpu": "2745690n",
+      "memory": "5212Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "analytics-78fc5cdf9c-dsjb6",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "analytics",
+     "pod-template-hash": "78fc5cdf9c"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:00Z",
+   "window": "14.348s",
+   "containers": [
+    {
+     "name": "analytics",
+     "usage": {
+      "cpu": "0",
+      "memory": "311480Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "analytics-78fc5cdf9c-fdrh2",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "analytics",
+     "pod-template-hash": "78fc5cdf9c"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:59Z",
+   "window": "18.845s",
+   "containers": [
+    {
+     "name": "analytics",
+     "usage": {
+      "cpu": "0",
+      "memory": "311476Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "analytics-78fc5cdf9c-kdrzp",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "analytics",
+     "pod-template-hash": "78fc5cdf9c"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:56Z",
+   "window": "18.402s",
+   "containers": [
+    {
+     "name": "analytics",
+     "usage": {
+      "cpu": "0",
+      "memory": "311472Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "analytics-78fc5cdf9c-xdl57",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "analytics",
+     "pod-template-hash": "78fc5cdf9c"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:01Z",
+   "window": "14.497s",
+   "containers": [
+    {
+     "name": "analytics",
+     "usage": {
+      "cpu": "0",
+      "memory": "311476Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "cache-69c8f6dbf7-wf4cv",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "cache",
+     "pod-template-hash": "69c8f6dbf7"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:06Z",
+   "window": "14.698s",
+   "containers": [
+    {
+     "name": "cache",
+     "usage": {
+      "cpu": "95931n",
+      "memory": "24476Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "ingest-0",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "ingest",
+     "apps.kubernetes.io/pod-index": "0",
+     "controller-revision-hash": "ingest-7dcfb44b49",
+     "statefulset.kubernetes.io/pod-name": "ingest-0"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:04Z",
+   "window": "22.94s",
+   "containers": [
+    {
+     "name": "ingest",
+     "usage": {
+      "cpu": "783129n",
+      "memory": "2744Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "traffic-74b865bbcb-6z958",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "traffic",
+     "pod-template-hash": "74b865bbcb"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:50Z",
+   "window": "13.451s",
+   "containers": [
+    {
+     "name": "curl",
+     "usage": {
+      "cpu": "85601368n",
+      "memory": "2812Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "traffic-74b865bbcb-gt58g",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "traffic",
+     "pod-template-hash": "74b865bbcb"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:51Z",
+   "window": "13.97s",
+   "containers": [
+    {
+     "name": "curl",
+     "usage": {
+      "cpu": "79244738n",
+      "memory": "11368Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "worker-7bc4d8799-6bsqg",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "worker",
+     "pod-template-hash": "7bc4d8799"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:54Z",
+   "window": "12.958s",
+   "containers": [
+    {
+     "name": "worker",
+     "usage": {
+      "cpu": "724073622n",
+      "memory": "10220Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "worker-7bc4d8799-j7bxf",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "worker",
+     "pod-template-hash": "7bc4d8799"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:54Z",
+   "window": "16.543s",
+   "containers": [
+    {
+     "name": "worker",
+     "usage": {
+      "cpu": "174822220n",
+      "memory": "4800Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "worker-7bc4d8799-nqvxf",
+    "namespace": "demo-load",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "worker",
+     "pod-template-hash": "7bc4d8799"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:00Z",
+   "window": "10.665s",
+   "containers": [
+    {
+     "name": "worker",
+     "usage": {
+      "cpu": "205952930n",
+      "memory": "4388Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "api-c88d8bd7c-22hc2",
+    "namespace": "demo-web",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "api",
+     "pod-template-hash": "c88d8bd7c"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:56Z",
+   "window": "21.987s",
+   "containers": [
+    {
+     "name": "api",
+     "usage": {
+      "cpu": "0",
+      "memory": "157576Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "api-c88d8bd7c-8xvrn",
+    "namespace": "demo-web",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "api",
+     "pod-template-hash": "c88d8bd7c"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:54Z",
+   "window": "10.732s",
+   "containers": [
+    {
+     "name": "api",
+     "usage": {
+      "cpu": "0",
+      "memory": "157576Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "api-c88d8bd7c-99tsz",
+    "namespace": "demo-web",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "api",
+     "pod-template-hash": "c88d8bd7c"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:03Z",
+   "window": "22.258s",
+   "containers": [
+    {
+     "name": "api",
+     "usage": {
+      "cpu": "0",
+      "memory": "157556Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58-4gp7n",
+    "namespace": "demo-web",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "web",
+     "pod-template-hash": "977998b58"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:06Z",
+   "window": "17.744s",
+   "containers": [
+    {
+     "name": "nginx",
+     "usage": {
+      "cpu": "2517188n",
+      "memory": "18956Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "web-977998b58-98b4k",
+    "namespace": "demo-web",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "web",
+     "pod-template-hash": "977998b58"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:52Z",
+   "window": "14.702s",
+   "containers": [
+    {
+     "name": "nginx",
+     "usage": {
+      "cpu": "1721602n",
+      "memory": "18604Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "kudash-6b5df9ccc5-n5dc5",
+    "namespace": "kudash",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "kudash",
+     "pod-template-hash": "6b5df9ccc5"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:55Z",
+   "window": "15.472s",
+   "containers": [
+    {
+     "name": "kudash",
+     "usage": {
+      "cpu": "648332n",
+      "memory": "40024Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "coredns-8db54c48d-hdz54",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "k8s-app": "kube-dns",
+     "pod-template-hash": "8db54c48d"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:02Z",
+   "window": "18.349s",
+   "containers": [
+    {
+     "name": "coredns",
+     "usage": {
+      "cpu": "20842062n",
+      "memory": "22600Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "local-path-provisioner-5d9d9885bc-8d57w",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "local-path-provisioner",
+     "pod-template-hash": "5d9d9885bc"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:56Z",
+   "window": "10.927s",
+   "containers": [
+    {
+     "name": "local-path-provisioner",
+     "usage": {
+      "cpu": "19676n",
+      "memory": "9252Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "metrics-server-786d997795-wzdnv",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "k8s-app": "metrics-server",
+     "pod-template-hash": "786d997795"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:57Z",
+   "window": "17.529s",
+   "containers": [
+    {
+     "name": "metrics-server",
+     "usage": {
+      "cpu": "3135261n",
+      "memory": "28072Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "svclb-traefik-fcbae521-d6vbn",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "svclb-traefik-fcbae521",
+     "controller-revision-hash": "5b8764496c",
+     "pod-template-generation": "1",
+     "svccontroller.k3s.cattle.io/svcname": "traefik",
+     "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:59Z",
+   "window": "22.889s",
+   "containers": [
+    {
+     "name": "lb-tcp-443",
+     "usage": {
+      "cpu": "0",
+      "memory": "336Ki"
+     }
+    },
+    {
+     "name": "lb-tcp-80",
+     "usage": {
+      "cpu": "0",
+      "memory": "312Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "svclb-traefik-fcbae521-nxcgv",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "svclb-traefik-fcbae521",
+     "controller-revision-hash": "5b8764496c",
+     "pod-template-generation": "1",
+     "svccontroller.k3s.cattle.io/svcname": "traefik",
+     "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:48Z",
+   "window": "17.983s",
+   "containers": [
+    {
+     "name": "lb-tcp-80",
+     "usage": {
+      "cpu": "0",
+      "memory": "2520Ki"
+     }
+    },
+    {
+     "name": "lb-tcp-443",
+     "usage": {
+      "cpu": "0",
+      "memory": "328Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "svclb-traefik-fcbae521-sdpbm",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "svclb-traefik-fcbae521",
+     "controller-revision-hash": "5b8764496c",
+     "pod-template-generation": "1",
+     "svccontroller.k3s.cattle.io/svcname": "traefik",
+     "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:59Z",
+   "window": "12.75s",
+   "containers": [
+    {
+     "name": "lb-tcp-80",
+     "usage": {
+      "cpu": "0",
+      "memory": "320Ki"
+     }
+    },
+    {
+     "name": "lb-tcp-443",
+     "usage": {
+      "cpu": "0",
+      "memory": "328Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "traefik-9bcdbbd9-r82kg",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app.kubernetes.io/instance": "traefik-kube-system",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "traefik",
+     "helm.sh/chart": "traefik-39.0.701_up39.0.7",
+     "pod-template-hash": "9bcdbbd9"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:00Z",
+   "window": "14.181s",
+   "containers": [
+    {
+     "name": "traefik",
+     "usage": {
+      "cpu": "18955221n",
+      "memory": "42144Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "alertmanager-kube-prometheus-stack-alertmanager-0",
+    "namespace": "monitoring",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "alertmanager": "kube-prometheus-stack-alertmanager",
+     "app.kubernetes.io/instance": "kube-prometheus-stack-alertmanager",
+     "app.kubernetes.io/managed-by": "prometheus-operator",
+     "app.kubernetes.io/name": "alertmanager",
+     "app.kubernetes.io/version": "0.35.1",
+     "apps.kubernetes.io/pod-index": "0",
+     "controller-revision-hash": "alertmanager-kube-prometheus-stack-alertmanager-5d6c6d6f68",
+     "statefulset.kubernetes.io/pod-name": "alertmanager-kube-prometheus-stack-alertmanager-0"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:52Z",
+   "window": "18.595s",
+   "containers": [
+    {
+     "name": "config-reloader",
+     "usage": {
+      "cpu": "0",
+      "memory": "14016Ki"
+     }
+    },
+    {
+     "name": "alertmanager",
+     "usage": {
+      "cpu": "623124n",
+      "memory": "24796Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-kube-state-metrics-79d5d4bf7f-9wgd4",
+    "namespace": "monitoring",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "kube-state-metrics",
+     "app.kubernetes.io/part-of": "kube-state-metrics",
+     "app.kubernetes.io/version": "2.20.0",
+     "pod-template-hash": "79d5d4bf7f",
+     "release": "kube-prometheus-stack"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:52Z",
+   "window": "18.21s",
+   "containers": [
+    {
+     "name": "kube-state-metrics",
+     "usage": {
+      "cpu": "688852n",
+      "memory": "23356Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-operator-dfd5974b9-l6qrp",
+    "namespace": "monitoring",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app": "kube-prometheus-stack-operator",
+     "app.kubernetes.io/component": "prometheus-operator",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "kube-prometheus-stack-prometheus-operator",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "heritage": "Helm",
+     "pod-template-hash": "dfd5974b9",
+     "release": "kube-prometheus-stack"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:56Z",
+   "window": "14.454s",
+   "containers": [
+    {
+     "name": "kube-prometheus-stack",
+     "usage": {
+      "cpu": "2205825n",
+      "memory": "26532Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-prometheus-node-exporter-2hrqp",
+    "namespace": "monitoring",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "prometheus-node-exporter",
+     "app.kubernetes.io/part-of": "prometheus-node-exporter",
+     "app.kubernetes.io/version": "1.13.1",
+     "controller-revision-hash": "898895947",
+     "jobLabel": "node-exporter",
+     "pod-template-generation": "1",
+     "release": "kube-prometheus-stack"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:53Z",
+   "window": "15.835s",
+   "containers": [
+    {
+     "name": "node-exporter",
+     "usage": {
+      "cpu": "28670n",
+      "memory": "11412Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-prometheus-node-exporter-s9g4d",
+    "namespace": "monitoring",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "prometheus-node-exporter",
+     "app.kubernetes.io/part-of": "prometheus-node-exporter",
+     "app.kubernetes.io/version": "1.13.1",
+     "controller-revision-hash": "898895947",
+     "jobLabel": "node-exporter",
+     "pod-template-generation": "1",
+     "release": "kube-prometheus-stack"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:55Z",
+   "window": "18.181s",
+   "containers": [
+    {
+     "name": "node-exporter",
+     "usage": {
+      "cpu": "724932n",
+      "memory": "12292Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-prometheus-node-exporter-xrngz",
+    "namespace": "monitoring",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "prometheus-node-exporter",
+     "app.kubernetes.io/part-of": "prometheus-node-exporter",
+     "app.kubernetes.io/version": "1.13.1",
+     "controller-revision-hash": "898895947",
+     "jobLabel": "node-exporter",
+     "pod-template-generation": "1",
+     "release": "kube-prometheus-stack"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:03Z",
+   "window": "12.894s",
+   "containers": [
+    {
+     "name": "node-exporter",
+     "usage": {
+      "cpu": "960446n",
+      "memory": "12224Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  },
+  {
+   "metadata": {
+    "name": "prometheus-kube-prometheus-stack-prometheus-0",
+    "namespace": "monitoring",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "app.kubernetes.io/instance": "kube-prometheus-stack-prometheus",
+     "app.kubernetes.io/managed-by": "prometheus-operator",
+     "app.kubernetes.io/name": "prometheus",
+     "app.kubernetes.io/version": "3.16.0-distroless",
+     "apps.kubernetes.io/pod-index": "0",
+     "controller-revision-hash": "prometheus-kube-prometheus-stack-prometheus-6f5d57bcfd",
+     "operator.prometheus.io/name": "kube-prometheus-stack-prometheus",
+     "operator.prometheus.io/shard": "0",
+     "prometheus": "kube-prometheus-stack-prometheus",
+     "statefulset.kubernetes.io/pod-name": "prometheus-kube-prometheus-stack-prometheus-0"
+    }
+   },
+   "timestamp": "2026-12-04T09:11:47Z",
+   "window": "14.056s",
+   "containers": [
+    {
+     "name": "config-reloader",
+     "usage": {
+      "cpu": "0",
+      "memory": "18284Ki"
+     }
+    },
+    {
+     "name": "prometheus",
+     "usage": {
+      "cpu": "9932366n",
+      "memory": "674292Ki"
+     }
+    }
+   ],
+   "kind": "PodMetrics"
+  }
+ ]
+}

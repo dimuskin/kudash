@@ -1,0 +1,296 @@
+# Demo workloads for the local k3d cluster, so every tab has something to
+# show, including problems the dashboard should flag. Nothing here is secret.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo-web
+  labels:
+    team: demo
+---
+# Healthy web app: 2 replicas, Service, Ingress, HPA, PDB that allows one disruption.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: demo-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports: [{ name: http, containerPort: 80 }]
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 64Mi }
+          readinessProbe:
+            httpGet: { path: /, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: demo-web
+spec:
+  selector: { app: web }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: demo-web
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: web.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: web, port: { name: http } } }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: web
+  namespace: demo-web
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: web }
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web
+  namespace: demo-web
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: { app: web }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-ingress-only
+  namespace: demo-web
+spec:
+  podSelector:
+    matchLabels: { app: web }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } } }]
+      ports: [{ port: 80 }]
+---
+# Problems on purpose, in their own namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo-broken
+---
+# CrashLoopBackOff: exits 1 after a few seconds.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crasher
+  namespace: demo-broken
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: crasher }
+  template:
+    metadata:
+      labels: { app: crasher }
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36
+          command: ["sh", "-c", "echo starting; sleep 5; echo boom; exit 1"]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { memory: 32Mi }
+---
+# ImagePullBackOff: the tag does not exist.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-image
+  namespace: demo-broken
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: bad-image }
+  template:
+    metadata:
+      labels: { app: bad-image }
+    spec:
+      containers:
+        - name: app
+          image: nginx:0.0.0-does-not-exist
+---
+# OOMKilled: allocates more than its 32Mi limit.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: memory-hog
+  namespace: demo-broken
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: memory-hog }
+  template:
+    metadata:
+      labels: { app: memory-hog }
+    spec:
+      containers:
+        - name: app
+          image: python:3.13-alpine
+          command: ["python", "-c", "import time; b=bytearray(80*1024*1024); time.sleep(3600)"]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { memory: 32Mi }
+---
+# Pending: asks for more memory than any node has.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: too-big
+  namespace: demo-broken
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: too-big }
+  template:
+    metadata:
+      labels: { app: too-big }
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36
+          command: ["sleep", "3600"]
+          resources:
+            requests: { memory: 500Gi }
+---
+# Ingress to a Service that selects nothing, and a PDB that blocks every drain.
+apiVersion: v1
+kind: Service
+metadata:
+  name: nobody
+  namespace: demo-broken
+spec:
+  selector: { app: nothing-has-this-label }
+  ports: [{ port: 80 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nobody
+  namespace: demo-broken
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: broken.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: nobody, port: { number: 80 } } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: single
+  namespace: demo-broken
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: single }
+  template:
+    metadata:
+      labels: { app: single }
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36
+          command: ["sleep", "infinity"]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: single
+  namespace: demo-broken
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: single }
+---
+# Data: a StatefulSet on a local-path volume (pinned to its node), and a CronJob.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: demo-data
+spec:
+  clusterIP: None
+  selector: { app: db }
+  ports: [{ port: 6379 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db
+  namespace: demo-data
+spec:
+  serviceName: db
+  replicas: 1
+  selector:
+    matchLabels: { app: db }
+  template:
+    metadata:
+      labels: { app: db }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports: [{ containerPort: 6379 }]
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          volumeMounts: [{ name: data, mountPath: /data }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: local-path
+        resources: { requests: { storage: 1Gi } }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup
+  namespace: demo-data
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: busybox:1.36
+              command: ["sh", "-c", "echo backing up; sleep 3"]

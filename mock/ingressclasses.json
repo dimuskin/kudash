@@ -1,0 +1,33 @@
+{
+ "kind": "IngressClassList",
+ "apiVersion": "networking.k8s.io/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "traefik",
+    "uid": "f760175a-ecb6-4566-beb4-1ac0234d99d3",
+    "resourceVersion": "728",
+    "generation": 1,
+    "creationTimestamp": "2026-12-02T12:01:34Z",
+    "labels": {
+     "app.kubernetes.io/instance": "traefik-kube-system",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "traefik",
+     "helm.sh/chart": "traefik-39.0.701_up39.0.7"
+    },
+    "annotations": {
+     "ingressclass.kubernetes.io/is-default-class": "true",
+     "meta.helm.sh/release-name": "traefik",
+     "meta.helm.sh/release-namespace": "kube-system"
+    }
+   },
+   "spec": {
+    "controller": "traefik.io/ingress-controller"
+   },
+   "kind": "IngressClass"
+  }
+ ]
+}

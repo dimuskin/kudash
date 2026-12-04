@@ -1,0 +1,81 @@
+{
+ "kind": "HorizontalPodAutoscalerList",
+ "apiVersion": "autoscaling/v2",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "web",
+    "namespace": "demo-web",
+    "uid": "87a48dad-1236-4b86-97c5-35b73307ea40",
+    "resourceVersion": "55323",
+    "creationTimestamp": "2026-12-02T12:02:02Z",
+    "annotations": {}
+   },
+   "spec": {
+    "scaleTargetRef": {
+     "kind": "Deployment",
+     "name": "web",
+     "apiVersion": "apps/v1"
+    },
+    "minReplicas": 2,
+    "maxReplicas": 4,
+    "metrics": [
+     {
+      "type": "Resource",
+      "resource": {
+       "name": "cpu",
+       "target": {
+        "type": "Utilization",
+        "averageUtilization": 70
+       }
+      }
+     }
+    ]
+   },
+   "status": {
+    "lastScaleTime": "2026-12-04T08:40:56Z",
+    "currentReplicas": 2,
+    "desiredReplicas": 2,
+    "currentMetrics": [
+     {
+      "type": "Resource",
+      "resource": {
+       "name": "cpu",
+       "current": {
+        "averageValue": "2m",
+        "averageUtilization": 12
+       }
+      }
+     }
+    ],
+    "conditions": [
+     {
+      "type": "AbleToScale",
+      "status": "True",
+      "lastTransitionTime": "2026-12-02T12:02:17Z",
+      "reason": "ReadyForNewScale",
+      "message": "recommended size matches current size"
+     },
+     {
+      "type": "ScalingActive",
+      "status": "True",
+      "lastTransitionTime": "2026-12-03T12:29:48Z",
+      "reason": "ValidMetricFound",
+      "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)"
+     },
+     {
+      "type": "ScalingLimited",
+      "status": "True",
+      "lastTransitionTime": "2026-12-04T08:41:11Z",
+      "reason": "TooFewReplicas",
+      "message": "the desired replica count is less than the minimum replica count"
+     }
+    ]
+   },
+   "kind": "HorizontalPodAutoscaler"
+  }
+ ]
+}

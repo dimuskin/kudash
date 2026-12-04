@@ -1,0 +1,219 @@
+# Synthetic load for the local k3d demo cluster, so the charts have shape
+# (screenshots, trying the chart code). Everything rises and falls on
+# a 20-minute wave, phase-shifted per workload. Needs demo.yaml and the
+# kube-prometheus-stack from README.md here.
+#
+#   kubectl --context k3d-k8sdash apply -f deploy/k3d/load.yaml
+#   kubectl --context k3d-k8sdash delete -f deploy/k3d/load.yaml   # stop it
+#
+# Give it 30–60 minutes before taking screenshots of the 1h range.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo-load
+---
+# Traefik's own metrics (k3s enables them on :9100), for the Ingress traffic charts.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels: { app.kubernetes.io/name: traefik }
+  podMetricsEndpoints:
+    - port: metrics
+      interval: 30s
+---
+# HTTP traffic through Traefik to demo-web: 2–27 req/s per replica on a wave, a few 404s.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traffic
+  namespace: demo-load
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: traffic } }
+  template:
+    metadata: { labels: { app: traffic } }
+    spec:
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command:
+            - sh
+            - -c
+            - |
+              U=http://traefik.kube-system.svc/
+              while true; do
+                # position on a 20-minute wave, 0..100
+                m=$(( ($(date +%s) / 6) % 200 )); [ $m -gt 100 ] && m=$((200 - m))
+                n=$(( 2 + m / 4 ))
+                i=0
+                while [ $i -lt $n ]; do
+                  curl -s -o /dev/null -H 'Host: web.localhost' "$U" &
+                  [ $((i % 9)) -eq 0 ] && curl -s -o /dev/null -H 'Host: web.localhost' "${U}missing-$i" &
+                  i=$((i + 1))
+                done
+                wait
+                sleep 1
+              done
+          resources:
+            requests: { cpu: 20m, memory: 16Mi }
+            limits: { cpu: 200m, memory: 64Mi }
+---
+# A CPU-bound worker: busy for a share of each second that follows the wave.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: demo-load
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: worker } }
+  template:
+    metadata: { labels: { app: worker } }
+    spec:
+      containers:
+        - name: worker
+          image: python:3.13-alpine
+          command:
+            - python
+            - -u
+            - -c
+            - |
+              import math, os, random, time
+              ph = random.random() * 6.28
+              while True:
+                  t = time.time()
+                  duty = 0.15 + 0.6 * (0.5 + 0.5 * math.sin(2 * math.pi * t / 1200 + ph))
+                  end = t + duty
+                  while time.time() < end:
+                      sum(i * i for i in range(2000))
+                  time.sleep(max(0, 1 - duty))
+          resources:
+            requests: { cpu: 300m, memory: 48Mi }
+            limits: { cpu: "1", memory: 128Mi }
+---
+# A cache that fills up and is flushed: memory saw-tooth, about 40–200 MiB.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cache
+  namespace: demo-load
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: cache } }
+  template:
+    metadata: { labels: { app: cache } }
+    spec:
+      containers:
+        - name: cache
+          image: python:3.13-alpine
+          command:
+            - python
+            - -u
+            - -c
+            - |
+              import time
+              blocks = []
+              while True:
+                  blocks.append(bytearray(4 * 1024 * 1024))
+                  for b in blocks[-1:]:
+                      b[::4096] = b'\x01' * len(b[::4096])
+                  if len(blocks) >= 40:
+                      print('flush', flush=True)
+                      blocks = []
+                  time.sleep(20)
+          resources:
+            requests: { cpu: 10m, memory: 128Mi }
+            limits: { memory: 256Mi }
+---
+# Ingest: writes to its volume steadily, so Storage shows growth and a
+# "full in N days" forecast.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ingest
+  namespace: demo-load
+spec:
+  clusterIP: None
+  selector: { app: ingest }
+  ports: [{ name: tcp, port: 9 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ingest
+  namespace: demo-load
+spec:
+  serviceName: ingest
+  replicas: 1
+  selector: { matchLabels: { app: ingest } }
+  template:
+    metadata: { labels: { app: ingest } }
+    spec:
+      containers:
+        - name: ingest
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              i=0
+              while true; do
+                head -c 2097152 /dev/urandom > /data/chunk-$i.bin
+                i=$((i + 1))
+                # keep about 1.5 GiB, then start over
+                [ $i -ge 750 ] && { rm -f /data/chunk-*.bin; i=0; }
+                sleep 15
+              done
+          volumeMounts: [{ name: data, mountPath: /data }]
+          resources:
+            requests: { cpu: 20m, memory: 16Mi }
+            limits: { cpu: 200m, memory: 32Mi }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 2Gi } }
+---
+# Services that reserve far more than they use, so "Requested vs used" has
+# something to show on the large k3d nodes (they are the host's cores).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics
+  namespace: demo-load
+spec:
+  replicas: 4
+  selector: { matchLabels: { app: analytics } }
+  template:
+    metadata: { labels: { app: analytics } }
+    spec:
+      containers:
+        - name: analytics
+          image: python:3.13-alpine
+          command: ["python", "-c", "import time; b = bytearray(300 * 1024 * 1024); b[::4096] = b'\x01' * len(b[::4096]); time.sleep(10**9)"]
+          resources:
+            requests: { cpu: "4", memory: 3Gi }
+            limits: { cpu: "4", memory: 3Gi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: demo-web
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      containers:
+        - name: api
+          image: python:3.13-alpine
+          command: ["python", "-c", "import time; b = bytearray(150 * 1024 * 1024); b[::4096] = b'\x01' * len(b[::4096]); time.sleep(10**9)"]
+          resources:
+            requests: { cpu: "2", memory: 1Gi }
+            limits: { memory: 1Gi }

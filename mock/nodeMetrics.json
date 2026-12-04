@@ -1,0 +1,74 @@
+{
+ "kind": "NodeMetricsList",
+ "apiVersion": "metrics.k8s.io/v1beta1",
+ "metadata": {},
+ "items": [
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-agent-0",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "beta.kubernetes.io/instance-type": "k3s",
+     "beta.kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/hostname": "k3d-k8sdash-agent-0",
+     "kubernetes.io/os": "linux",
+     "node.kubernetes.io/instance-type": "k3s"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:06Z",
+   "window": "20.028s",
+   "usage": {
+    "cpu": "781773866n",
+    "memory": "1596208Ki"
+   },
+   "kind": "NodeMetrics"
+  },
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-agent-1",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "beta.kubernetes.io/instance-type": "k3s",
+     "beta.kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/hostname": "k3d-k8sdash-agent-1",
+     "kubernetes.io/os": "linux",
+     "node.kubernetes.io/instance-type": "k3s"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:00Z",
+   "window": "10.018s",
+   "usage": {
+    "cpu": "360611998n",
+    "memory": "991136Ki"
+   },
+   "kind": "NodeMetrics"
+  },
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-server-0",
+    "creationTimestamp": "2026-12-04T09:12:21Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "beta.kubernetes.io/instance-type": "k3s",
+     "beta.kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/hostname": "k3d-k8sdash-server-0",
+     "kubernetes.io/os": "linux",
+     "node-role.kubernetes.io/control-plane": "true",
+     "node.kubernetes.io/instance-type": "k3s"
+    }
+   },
+   "timestamp": "2026-12-04T09:12:01Z",
+   "window": "10.011s",
+   "usage": {
+    "cpu": "351858555n",
+    "memory": "2223780Ki"
+   },
+   "kind": "NodeMetrics"
+  }
+ ]
+}

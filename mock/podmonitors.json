@@ -1,0 +1,36 @@
+{
+ "apiVersion": "monitoring.coreos.com/v1",
+ "items": [
+  {
+   "apiVersion": "monitoring.coreos.com/v1",
+   "kind": "PodMonitor",
+   "metadata": {
+    "annotations": {},
+    "creationTimestamp": "2026-12-03T12:30:22Z",
+    "generation": 1,
+    "name": "traefik",
+    "namespace": "kube-system",
+    "resourceVersion": "3281",
+    "uid": "eeb011bc-7d92-4a46-a793-f67a326b444d"
+   },
+   "spec": {
+    "podMetricsEndpoints": [
+     {
+      "interval": "30s",
+      "port": "metrics"
+     }
+    ],
+    "selector": {
+     "matchLabels": {
+      "app.kubernetes.io/name": "traefik"
+     }
+    }
+   }
+  }
+ ],
+ "kind": "PodMonitorList",
+ "metadata": {
+  "continue": "",
+  "resourceVersion": "55351"
+ }
+}

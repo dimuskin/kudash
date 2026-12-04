@@ -1,0 +1,1835 @@
+{
+ "kind": "ClusterRoleBindingList",
+ "apiVersion": "rbac.authorization.k8s.io/v1",
+ "metadata": {
+  "resourceVersion": "55351"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "cluster-admin",
+    "uid": "bcd3a7ad-3597-4469-8f46-3ad21937d644",
+    "resourceVersion": "143",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:masters"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "cluster-admin"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "clustercidrs-node",
+    "uid": "faf0a3b1-c5b7-416e-b725-6414136674a5",
+    "resourceVersion": "432",
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "6907b6d8deee71490cc29394fcd77ae2feeee248"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/5SRP0/DMBDFvwq6OQ39p6axxAAMDGwdWBDDxb62R1xf5HOKoOp3R24QYoACo3V+v3vv3QGw4weKyhLAQGzQltinrUR+w8QSynapJcvlfgIFtBwcGLj1vSaKK/F0w8Fx2EABO0roMCGYA2AIkk5yzU9pnskmpVRGltJiSp4ykzMMih/n8hIojjb7Fgy0M/0y2U+Ki3sO7uraOQm/IgLuKKcTT81gWP+k0Q5tFrZ9QyN91UQ7OBbgsSF/NtkWdQsGFvW4ahZu6YiomszrsbXTelbP19ZVFdJ0TUQ0nS8z9MOjHbq17KKOgjjKs2x8RetTtR3fRem7c8f69lJwfoX2QxQwj/9dMnz9xA89mQxWOD4d3wMAAP//z2CvyWMCAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "rolebindings",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:nodes"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "clustercidrs-node"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "helm-kube-system-traefik",
+    "uid": "16581291-d5fb-4391-b051-d884ca363759",
+    "resourceVersion": "513",
+    "creationTimestamp": "2026-12-02T12:01:07Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "c0f97ea7a25e3dec71957c7a3241a38f3e5fae5f"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yRz0+7QBDF/5Vv5gx8pUhoSTxoD5p4q4kX42FYhjKy7JLdAaNN/3cDbbUmtnrcH+8zb97bAHb8SM6zNZCDK1BF2EttHb+jsDVRM/cR2/9DDAE0bErIYal7L+RWVtMNm5LNGgJoSbBEQcg3gMZYmeR+PNrihZR4ksixjRSKaBqZPMJq0m2orBFntSYXqhqdhI7W7MVNDAhOEuyrIReuh2YPOnoa4uDfPZvy6o50uxyhv3IMtgQ5iEOquPnTd9+hGjVNX1Do37xQC9sANBakz+5eo68hB3VRLTLCDGcpJSWpLF6kmcowmV3GmMyrhNIKKa1G6N7eFNjRvPDgdxuAs5pWVE0ddHzrbN+da/XHSuFzktpdhli2bEa873fbQP60OSgfyA2s6Fop2xuB7za/ojwZ1vP2IwAA//+ths3rhAIAAA",
+     "objectset.rio.cattle.io/id": "helm-controller-chart-registration",
+     "objectset.rio.cattle.io/owner-gvk": "helm.cattle.io/v1, Kind=HelmChart",
+     "objectset.rio.cattle.io/owner-name": "traefik",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "helm-traefik",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "cluster-admin"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "helm-kube-system-traefik-crd",
+    "uid": "6042ddb8-a126-4c95-93c6-4c386920bc66",
+    "resourceVersion": "512",
+    "creationTimestamp": "2026-12-02T12:01:07Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "48ff3d5c3117b372fcdca509795f9f2702af0592"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yRT2/UMBDFvwqacxz2D1GaSBygB5C4FYkL4jCxx5shjh2NJ0Gw2u+Okha0lWjp0R6937x57ww48ReSzClCC9KhLXHWPgn/QuUUy+Eml5xeL3soYODooIXbMGcluUuB3nN0HE9QwEiKDhWhPQPGmHST5/WZuu9kNZOWwqm0qBpoZfIK6ymMxqaokkIgMbZHUSN04qyyMaB4kpB+RBJzWoYH0NVo2RevPnF0bz9SGG9X6H85EUeCFlSQPA/GinuRJE9oV90wd2Tyz6w0wqWAgB2FZ+/vMffQwpsb74+ussf9vu6O9cFbZ7HaNXVT+cYf6t0B/a5qDiv0weIW2tU+c+35UoCkQHfkty4m/iBpnp5r95/Vwt9t9v7ToBs5rvg8318E7dfzH+VnkoUtvbM2zVHhsdXHkT4Z2rfL7wAAAP//ZnD+8ZACAAA",
+     "objectset.rio.cattle.io/id": "helm-controller-chart-registration",
+     "objectset.rio.cattle.io/owner-gvk": "helm.cattle.io/v1, Kind=HelmChart",
+     "objectset.rio.cattle.io/owner-name": "traefik-crd",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "helm-traefik-crd",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "cluster-admin"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "k3s-cloud-controller-manager",
+    "uid": "2f5d57e3-0877-4548-b0f5-b6e0976a7f92",
+    "resourceVersion": "272",
+    "creationTimestamp": "2026-12-02T12:01:03Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "5089468545c5482413c7f05e837e9b88f02ad052"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yRwU7jMBCGX2U15ySbNsnWtbSHXQ4cuFWCC+IwsaetieOJPE4RVH13lBYkDqX0aM3nz57/3wMO7oGiOA6gIbZoChzTlqN7w+Q4FJ2SwvHv3Qwy6FywoOHGj5IortjTfxesCxvIoKeEFhOC3gOGwOl4XaYjt89kklAqouPCYEqeJqebZJB9O+eXQDHf7DrQ0FXyZbKbZb/uXLB//1nL4UdFwJ5AgzH9VagMaCa+G1vK5VUS9XDIwGNL/uJCW5QtaGhKtaz/qKZuTFOreT2rzGJdNqSqBS1bpdblHG3ZzCfpx9e6SnLjebS54ZAie08x7zHghuKERfa0ovUx3MHdRh6HS3Wd7Qqufk3G04KgH/efonuheKXhRJ1N8enwHgAA//8jSlYUcgIAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "ccm",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "k3s-cloud-controller-manager",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "k3s-cloud-controller-manager"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "k3s-cloud-controller-manager-auth-delegator",
+    "uid": "e2571053-1b27-4fe1-88e8-9f502dbf8a2c",
+    "resourceVersion": "273",
+    "creationTimestamp": "2026-12-02T12:01:03Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "5089468545c5482413c7f05e837e9b88f02ad052"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yRQU/DMAyF/wryuS3d2rIuEgfgwIHbJLggDm7idaFpXCXpEEz77yjbQEiMsaPl589+fhvAQT+R85otCHANygzHsGKnPzBotllX+0zz5XoCCXTaKhBwZ0YfyC3Y0K22StsWEugpoMKAIDaA1nLYjftYcvNKMngKmdOcSQzBUGTqCIPkzz6/WXJpu+5AQFf4H531JLl40FZd3yjF9l+ExZ5AgJT9WVI/oIz6bmwo9e8+UA/bBAw2ZE4aWqFfgYAqr+flVV2VlazKelpOCjlb5hXVxYzmTV0v8ymqvJpG6OG0rvCpNDyqVLINjo0hl/ZosSWXxkBSRYZaDOzilGNDC1rufj3oe8fjcCq9o9HB9/K9RfF7jR/3RkE8b74Ij54cnHX3QXX0my/bzwAAAP//uYQ87HoCAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "ccm",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "k3s-cloud-controller-manager",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:auth-delegator"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "kudash-readonly",
+    "uid": "707e4f4c-0090-44af-95f7-988f367ea6c3",
+    "resourceVersion": "850",
+    "creationTimestamp": "2026-12-02T12:02:01Z",
+    "annotations": {}
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "kudash",
+     "namespace": "kudash"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "kudash-readonly"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "kube-apiserver-kubelet-admin",
+    "uid": "4de4bc9c-2cea-4c37-8e75-8dac2483f897",
+    "resourceVersion": "436",
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "6907b6d8deee71490cc29394fcd77ae2feeee248"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/5SRz07DMAyHXwX53Jb907pG4gAcOHCbBBfEwU28zTRNqjgtgmnvjrKhwYENOFqOf5+/eAvY8SMFYe9AQahRF9jHjQ/8jpG9K5qFFOwvhzFk0LAzoODW9hIpLL2lG3aG3RoyaCmiwYigtoDO+bgfl1T6+oV0FIpFYF9ojNFSyuQUBtnJvn91FPL10ICCZirfOsM4u7hnZ66ujfHu1wiHLSU7b6k+LCx/mpEOdRps+ppyeZNILewysFiTPWu2QdmAgnk1Kuu5WRgiKsezaqT1pJpWs5U2ZYk0WRERTWaLFPq54x6FHQuFgUKeSksxR9OyS8+Sw5JW+1/u+C74vjt3tx+PBkfawUkdKR1/kaQ/yIF6+i/rQSjACSXYPe8+AgAA///RBUXNdgIAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "rolebindings",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "kube-apiserver"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:kubelet-api-admin"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-kube-state-metrics",
+    "uid": "eee00365-fe8c-42f1-8c57-67fffba1484b",
+    "resourceVersion": "1738",
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app.kubernetes.io/component": "metrics",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "kube-state-metrics",
+     "app.kubernetes.io/part-of": "kube-state-metrics",
+     "app.kubernetes.io/version": "2.20.0",
+     "helm.sh/chart": "kube-state-metrics-9.1.0",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "meta.helm.sh/release-name": "kube-prometheus-stack",
+     "meta.helm.sh/release-namespace": "monitoring"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "kube-prometheus-stack-kube-state-metrics",
+     "namespace": "monitoring"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "kube-prometheus-stack-kube-state-metrics"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-operator",
+    "uid": "8809f3d4-84f1-4760-8534-a9942b7aa176",
+    "resourceVersion": "1740",
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app": "kube-prometheus-stack-operator",
+     "app.kubernetes.io/component": "prometheus-operator",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "kube-prometheus-stack-prometheus-operator",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "app.kubernetes.io/version": "94.4.0",
+     "chart": "kube-prometheus-stack-94.4.0",
+     "heritage": "Helm",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "meta.helm.sh/release-name": "kube-prometheus-stack",
+     "meta.helm.sh/release-namespace": "monitoring"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "kube-prometheus-stack-operator",
+     "namespace": "monitoring"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "kube-prometheus-stack-operator"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "kube-prometheus-stack-prometheus",
+    "uid": "24350941-605e-4552-94dd-f077b8c493ab",
+    "resourceVersion": "1739",
+    "creationTimestamp": "2026-12-02T12:11:19Z",
+    "labels": {
+     "app": "kube-prometheus-stack-prometheus",
+     "app.kubernetes.io/instance": "kube-prometheus-stack",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/part-of": "kube-prometheus-stack",
+     "app.kubernetes.io/version": "94.4.0",
+     "chart": "kube-prometheus-stack-94.4.0",
+     "heritage": "Helm",
+     "release": "kube-prometheus-stack"
+    },
+    "annotations": {
+     "meta.helm.sh/release-name": "kube-prometheus-stack",
+     "meta.helm.sh/release-namespace": "monitoring"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "kube-prometheus-stack-prometheus",
+     "namespace": "monitoring"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "kube-prometheus-stack-prometheus"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "local-path-provisioner-bind",
+    "uid": "a72641b7-4a28-4698-8676-b3a27e0e1ad3",
+    "resourceVersion": "340",
+    "creationTimestamp": "2026-12-02T12:01:04Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "183f35c65ffbc3064603f43f1580d8c68a2dabd4"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yRQWvjMBCF/8oyZ9sbrxNjDHvI7qGH3lLopfQwksaxakVjpLFLG/LfixIKDaRJj2LmfU/z3h5wtI8UomUPLQSFusBJeg72HcWyL4YmFpZ/zyVkMFhvoIX/bopCYcOO/llvrN9CBjsSNCgI7R7Qe5ajPKYnqxfSEkmKYLnQKOIoMW2CQfbtnF89hXw7D9DCUMUvk7nMft1bb/6ujWF/E+FxR9CCY40uj8IBt/QjURxRJ+UwKcrjWxTawSEDh4rc1dN6jD20UDZVV610veo6patFvawXVbesunLVLEyj6wb/GFRmmaBnnxxR+nwMPNvUDIVcpegPGQR2tKHumPJo7wJP47XeLpYGt8ySSTKL0+k8aJ/2n5wHCrPVtNaaJy83UfG0nuPZ/sVcnw8fAQAA//9f/s3AjgIAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "local-storage",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "local-path-provisioner-service-account",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "local-path-provisioner-role"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "metrics-server:system:auth-delegator",
+    "uid": "6df93526-7486-4da0-a7bf-958e4367624f",
+    "resourceVersion": "366",
+    "creationTimestamp": "2026-12-02T12:01:05Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "286ddf320ffd2cc8937e70614a93ab4e63315634"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yRQW/iMBCF/8pqzkmWEDaApT2we+ihNyr1UvUwsSfgxvFE9iRVi/jvVYBWVQW0R3v0vvfezA6ws/cUomUPCkKFOsNethzsK4plnzWLmFn+PeSQQGO9AQX/XR+Fwpod/bPeWL+BBFoSNCgIagfoPctBHscnV0+kJZJkwXKmUcTRyLQjDJKLc372FNLN0ICCpoifJkOe/Lq13vxdGcP+W4THlkDBWCw15GiDwuFHqtihHqVNX1EaX6JQC/sEHFbkrnbbYtyCgumiNKYuppO6NlOtF8tiTvNJmc9wWWA1o7Io8j9lMRuhp5QtSbA6ppHCQEEdTdWX7PsEAjtaU33Yd2dvAvfdtQuePR98uF60if2xIaiH3TvhjsJgNa205t4LXIh++j+7wsf9WwAAAP//tiOP7XoCAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "auth-delegator",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "metrics-server",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:auth-delegator"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:basic-user",
+    "uid": "1e404eda-17d4-4f43-bc94-784e7957b4a1",
+    "resourceVersion": "146",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:authenticated"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:basic-user"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:attachdetach-controller",
+    "uid": "d170bffd-e062-49e1-8942-47fbf56cb740",
+    "resourceVersion": "155",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "attachdetach-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:attachdetach-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:certificate-controller",
+    "uid": "e46543ec-fc29-4c15-8d16-868bfc45b6c7",
+    "resourceVersion": "183",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "certificate-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:certificate-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:clusterrole-aggregation-controller",
+    "uid": "33160c2c-7c06-4d51-8b17-71bdf19ebf51",
+    "resourceVersion": "156",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "clusterrole-aggregation-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:clusterrole-aggregation-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:cronjob-controller",
+    "uid": "13a24318-28ce-4f43-b0dc-2a5289eb5e6b",
+    "resourceVersion": "157",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "cronjob-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:cronjob-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:daemon-set-controller",
+    "uid": "dbdf8a42-692a-4ec0-ad43-133ba7c394c5",
+    "resourceVersion": "158",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "daemon-set-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:daemon-set-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:deployment-controller",
+    "uid": "f84fc0e8-3c2e-43bf-9f88-15900a57cf58",
+    "resourceVersion": "159",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "deployment-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:deployment-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:disruption-controller",
+    "uid": "f20652e2-dec3-4e50-b6db-3f485754f0d0",
+    "resourceVersion": "160",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "disruption-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:disruption-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:endpoint-controller",
+    "uid": "92c29360-a3ea-4926-9d47-42b0c5dcaab3",
+    "resourceVersion": "161",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "endpoint-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:endpoint-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:endpointslice-controller",
+    "uid": "b70ea286-2830-4f7f-a3b6-69d3a4752018",
+    "resourceVersion": "162",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "endpointslice-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:endpointslice-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:endpointslicemirroring-controller",
+    "uid": "47306eeb-2b10-428d-8bb6-fabfd7042c79",
+    "resourceVersion": "163",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "endpointslicemirroring-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:endpointslicemirroring-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:ephemeral-volume-controller",
+    "uid": "224df04f-09d4-4d55-8ff5-42e7112150e5",
+    "resourceVersion": "165",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "ephemeral-volume-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:ephemeral-volume-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:expand-controller",
+    "uid": "24ad0c9a-0f8f-42c6-932c-2eb9a694d3ff",
+    "resourceVersion": "164",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "expand-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:expand-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:generic-garbage-collector",
+    "uid": "ddb7069c-ce08-4876-8670-a25f1076fa88",
+    "resourceVersion": "167",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "generic-garbage-collector",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:generic-garbage-collector"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:horizontal-pod-autoscaler",
+    "uid": "dd4d6763-97d6-4835-bb7b-2f1221bc9f01",
+    "resourceVersion": "168",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "horizontal-pod-autoscaler",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:horizontal-pod-autoscaler"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:job-controller",
+    "uid": "cea07d92-86ff-478d-8eb1-079c3d2ee780",
+    "resourceVersion": "169",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "job-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:job-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:legacy-service-account-token-cleaner",
+    "uid": "47cb8b8d-1eda-45a2-be0c-81e2e040cc89",
+    "resourceVersion": "190",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "legacy-service-account-token-cleaner",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:legacy-service-account-token-cleaner"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:namespace-controller",
+    "uid": "d32e2bb5-ea0c-4f85-b7e6-384b51bc8896",
+    "resourceVersion": "170",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "namespace-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:namespace-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:node-controller",
+    "uid": "1836cf11-d0ca-46c2-9439-660a8402df8e",
+    "resourceVersion": "171",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "node-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:node-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:persistent-volume-binder",
+    "uid": "0847478f-7173-452e-9298-4297157c61df",
+    "resourceVersion": "172",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "persistent-volume-binder",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:persistent-volume-binder"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:pod-garbage-collector",
+    "uid": "4c9a6e7e-7a13-43b2-8ff7-d7395b05d7a3",
+    "resourceVersion": "173",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "pod-garbage-collector",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:pod-garbage-collector"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:pv-protection-controller",
+    "uid": "2055be32-3f82-4f5f-b648-e474f9ea564c",
+    "resourceVersion": "185",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "pv-protection-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:pv-protection-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:pvc-protection-controller",
+    "uid": "dab2e4a6-680d-4971-9527-651030ecfa7b",
+    "resourceVersion": "184",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "pvc-protection-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:pvc-protection-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:replicaset-controller",
+    "uid": "d3b247fd-f7c7-455d-94bb-4d46f22a5d07",
+    "resourceVersion": "174",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "replicaset-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:replicaset-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:replication-controller",
+    "uid": "614e0ca6-027d-4cc8-93be-916daa5ce15d",
+    "resourceVersion": "175",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "replication-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:replication-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:resource-claim-controller",
+    "uid": "4f27ccb0-e1dd-4e47-aa1d-7ead70461266",
+    "resourceVersion": "166",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "resource-claim-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:resource-claim-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:resourcequota-controller",
+    "uid": "143dc1b9-dab6-4bb5-9b7a-da51146cfa41",
+    "resourceVersion": "176",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "resourcequota-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:resourcequota-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:root-ca-cert-publisher",
+    "uid": "ea7e4ab3-e599-4de5-84f4-d181c16b0e85",
+    "resourceVersion": "188",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "root-ca-cert-publisher",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:root-ca-cert-publisher"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:route-controller",
+    "uid": "99c18b2c-470a-464d-8e99-843ee524ae49",
+    "resourceVersion": "177",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "route-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:route-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:selinux-warning-controller",
+    "uid": "098da261-9b7f-420d-915f-c683b3a503c2",
+    "resourceVersion": "191",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "selinux-warning-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:selinux-warning-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:service-account-controller",
+    "uid": "da710d8d-c45a-4464-91c8-8d2f1340eb03",
+    "resourceVersion": "178",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "service-account-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:service-account-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:service-cidrs-controller",
+    "uid": "6eed8207-3b1f-4711-9a4f-1756b688f37a",
+    "resourceVersion": "180",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "service-cidrs-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:service-cidrs-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:service-controller",
+    "uid": "a6cff6b9-bbc3-4e7f-ac3c-92c216be39a6",
+    "resourceVersion": "179",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "service-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:service-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:statefulset-controller",
+    "uid": "9c3b85a1-7294-483f-92d8-8ba48fe405e9",
+    "resourceVersion": "181",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "statefulset-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:statefulset-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:ttl-after-finished-controller",
+    "uid": "0d20e6f1-5766-4c23-95de-1423cd11e00b",
+    "resourceVersion": "187",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "ttl-after-finished-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:ttl-after-finished-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:ttl-controller",
+    "uid": "75e99dbd-18ee-4648-816e-93467e1d1537",
+    "resourceVersion": "182",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "ttl-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:ttl-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:validatingadmissionpolicy-status-controller",
+    "uid": "e067094a-3705-4cbb-b9d1-19de8dd6706e",
+    "resourceVersion": "189",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "validatingadmissionpolicy-status-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:validatingadmissionpolicy-status-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:volumeattributesclass-protection-controller",
+    "uid": "8307aec6-9e02-4a13-bfe4-404d27f137e0",
+    "resourceVersion": "186",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "volumeattributesclass-protection-controller",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:controller:volumeattributesclass-protection-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:coredns",
+    "uid": "cba76701-62c4-49b6-80ad-df9ea70f8c9b",
+    "resourceVersion": "286",
+    "creationTimestamp": "2026-12-02T12:01:04Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults",
+     "objectset.rio.cattle.io/hash": "bce283298811743a0386ab510f2f67ef74240c57"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4ySQe/TMAzFvwryuStru/9aInEYHDhwGxIXxMFJ3C20i6vEKYKp3x21YxpI2+Bo2e/J/j2fAQf3mUJ07EFB0GhyTHLk4H6iOPZ518Tc8euxgAw65y0oeN+nKBT23NM7563zB8jgRIIWBUGdAb1nWeRxLll/IyORJA+Oc4MiPc2ebjaD7GGfv3sKq8PYgYKuin90xiJ79dF5+3ZnLft/Wng8ESgwHMj6+F/jcUAza7qkaRV/RKETZHf5JE3Bk9CCCZNwGizKrJWQCKYMetTULyT+HtbMEiXgMMwIL/RXllpMvTzb8ojxCAq0obKpyjdNUxT1psJ11WxRvxTrtmy3NbX1ptyszUs9r/CbwOUQdQUxZRC4pz21S2qD+xA4Dc/+4O4TwBP/mC5HgPpyvko/URidoZ0xnLzc1Ld8HiUwfZ1+BQAA//+fo6ANsgIAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "coredns",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system",
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "coredns",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:coredns"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:discovery",
+    "uid": "dff1210d-7be7-4495-b92f-89ac4fa5eba2",
+    "resourceVersion": "145",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:authenticated"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:discovery"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:k3s-controller",
+    "uid": "446f0f63-92fd-4a3b-a153-6e732ff710f6",
+    "resourceVersion": "438",
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "6907b6d8deee71490cc29394fcd77ae2feeee248"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/5SRv04zMRDEX+XT1pf78k+5nCUKoKCgiwQNotizN4k5x3vy7gVBlHdHTigoIAelNZr5zXgPgJ1/pCSeIxhIDdoSe91y8u+onmPZLqX0/H8/gQJaHx0YuA29KKUVB7rx0fm4gQJ2pOhQEcwBMEbWk13yk5sXsiqkZfJcWlQNlDN9DoPiR51fI6XRZt+CgXYmX5T9pPh376O7unaO42BExB3ldRyoOReWX3mkQ5uNbd/QSN5EaQfHAgI2FC4u26JswcCiHlfNwi0dEVWTeT22dlrP6vnauqpCmq6JiKbzZQ797HimmHYmI8tRE4dAKeu5/IrWp+/t/F3ivrt0sG+vBcMY6c+TwDz9FfQglAYJz8ePAAAA//+VzkbycwIAAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "rolebindings",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:k3s-controller"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:k3s-controller"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:kube-controller-manager",
+    "uid": "2541a58a-675a-4989-b417-c0eb8e7a2df4",
+    "resourceVersion": "149",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:kube-controller-manager"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:kube-controller-manager"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:kube-dns",
+    "uid": "16573111-d8f9-4b2e-a612-04310ffac4d8",
+    "resourceVersion": "150",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "kube-dns",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:kube-dns"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:kube-scheduler",
+    "uid": "50ebc25d-4f6e-43f7-877d-850ec1e671ef",
+    "resourceVersion": "151",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:kube-scheduler"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:kube-scheduler"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:metrics-server",
+    "uid": "cebd1f6f-1432-4f3b-af6d-e63f1dee7aef",
+    "resourceVersion": "423",
+    "creationTimestamp": "2026-12-02T12:01:06Z",
+    "labels": {
+     "objectset.rio.cattle.io/hash": "9a6f488150c249811b9df07e116280789628963e"
+    },
+    "annotations": {
+     "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yRQU/jQAyF/8rK5yTbtN00ibSHwoEDtyJxQRycGbcdkowjexIEVf87SgsCodJynHl6n/38doCduydRxx5KkApNgn3YsrhXDI59UueaOP47pBBB7byFEq6bXgPJihu6ct46v4EIWgpoMSCUO0DvORzsOj65eiITlEIijhODITQ0Mt0Ig+hHnZ89SbwZaiihnukXZUijP7fO2/9La9lfRHhsaUxHyr0YioXQkvzKph2a0Vv3FcX6ooFa2EfQYEXN2XBb1C2UUGC2nud5+m9ipvMiT9OqsOvJgtI0m+aTRV5k07zIZjRC39c8TilbCuKMxkoykIy6cEMrWh8u3Lkb4b4719nJwuDyGO2PkaB82H0Q7kgGZ2hpDPc+fEK+uY//J2/2uH8LAAD//33DSMlsAgAA",
+     "objectset.rio.cattle.io/id": "",
+     "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+     "objectset.rio.cattle.io/owner-name": "resource-reader",
+     "objectset.rio.cattle.io/owner-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "metrics-server",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:metrics-server"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:monitoring",
+    "uid": "e99becc4-b9cd-4340-a912-f1f74d42a635",
+    "resourceVersion": "144",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:monitoring"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:monitoring"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:node",
+    "uid": "0b5f8d0c-26bd-4439-9388-db42a8f2431e",
+    "resourceVersion": "153",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:node"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:node-proxier",
+    "uid": "b8957f28-c21f-4e13-b0ae-3fac90afdbca",
+    "resourceVersion": "148",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:kube-proxy"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:node-proxier"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:public-info-viewer",
+    "uid": "ff6df8e3-6490-472e-a521-d02263c636e6",
+    "resourceVersion": "147",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:authenticated"
+    },
+    {
+     "kind": "Group",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:unauthenticated"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:public-info-viewer"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:service-account-issuer-discovery",
+    "uid": "0195a76f-66eb-4667-b692-648214bdf5b7",
+    "resourceVersion": "154",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:serviceaccounts"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:service-account-issuer-discovery"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "system:volume-scheduler",
+    "uid": "3589f217-1d84-4935-aada-b108e64a5c7a",
+    "resourceVersion": "152",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "apiGroup": "rbac.authorization.k8s.io",
+     "name": "system:kube-scheduler"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "system:volume-scheduler"
+   },
+   "kind": "ClusterRoleBinding"
+  },
+  {
+   "metadata": {
+    "name": "traefik-kube-system",
+    "uid": "57d8d192-7642-4f97-9a53-54488bf53a5e",
+    "resourceVersion": "717",
+    "creationTimestamp": "2026-12-02T12:01:34Z",
+    "labels": {
+     "app.kubernetes.io/instance": "traefik-kube-system",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "traefik",
+     "helm.sh/chart": "traefik-39.0.701_up39.0.7"
+    },
+    "annotations": {
+     "meta.helm.sh/release-name": "traefik",
+     "meta.helm.sh/release-namespace": "kube-system"
+    }
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "traefik",
+     "namespace": "kube-system"
+    }
+   ],
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "traefik-kube-system"
+   },
+   "kind": "ClusterRoleBinding"
+  }
+ ]
+}

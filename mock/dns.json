@@ -1,0 +1,17 @@
+{
+ "dash.localhost": {
+  "ips": [],
+  "error": "NXDOMAIN (name does not exist)",
+  "at": 1796375541472
+ },
+ "broken.localhost": {
+  "ips": [],
+  "error": "NXDOMAIN (name does not exist)",
+  "at": 1796375541473
+ },
+ "web.localhost": {
+  "ips": [],
+  "error": "NXDOMAIN (name does not exist)",
+  "at": 1796375541474
+ }
+}

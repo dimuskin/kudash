@@ -1,0 +1,23 @@
+[
+ {
+  "labels": {
+   "namespace": "demo-data",
+   "persistentvolumeclaim": "data-db-0"
+  },
+  "value": 49423204352
+ },
+ {
+  "labels": {
+   "namespace": "default",
+   "persistentvolumeclaim": "data-ingest-0"
+  },
+  "value": 49433088000
+ },
+ {
+  "labels": {
+   "namespace": "demo-load",
+   "persistentvolumeclaim": "data-ingest-0"
+  },
+  "value": 49433088000
+ }
+]

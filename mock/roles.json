@@ -1,0 +1,307 @@
+{
+ "kind": "RoleList",
+ "apiVersion": "rbac.authorization.k8s.io/v1",
+ "metadata": {
+  "resourceVersion": "55352"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "system:controller:bootstrap-signer",
+    "namespace": "kube-public",
+    "uid": "4c5d508e-0230-4c35-9754-2a6f8461bf40",
+    "resourceVersion": "198",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "rules": [
+    {
+     "verbs": [
+      "get",
+      "list",
+      "watch"
+     ],
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "configmaps"
+     ]
+    },
+    {
+     "verbs": [
+      "update"
+     ],
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "configmaps"
+     ],
+     "resourceNames": [
+      "cluster-info"
+     ]
+    },
+    {
+     "verbs": [
+      "create",
+      "patch",
+      "update"
+     ],
+     "apiGroups": [
+      "",
+      "events.k8s.io"
+     ],
+     "resources": [
+      "events"
+     ]
+    }
+   ],
+   "kind": "Role"
+  },
+  {
+   "metadata": {
+    "name": "extension-apiserver-authentication-reader",
+    "namespace": "kube-system",
+    "uid": "6654bc7c-bd20-4776-bb31-68566332adcf",
+    "resourceVersion": "192",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "rules": [
+    {
+     "verbs": [
+      "get",
+      "list",
+      "watch"
+     ],
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "configmaps"
+     ],
+     "resourceNames": [
+      "extension-apiserver-authentication"
+     ]
+    }
+   ],
+   "kind": "Role"
+  },
+  {
+   "metadata": {
+    "name": "system::leader-locking-kube-controller-manager",
+    "namespace": "kube-system",
+    "uid": "615cb9ad-3764-403d-bbf8-a754b5db7cbe",
+    "resourceVersion": "196",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "rules": [
+    {
+     "verbs": [
+      "create",
+      "get",
+      "list",
+      "update",
+      "watch"
+     ],
+     "apiGroups": [
+      "coordination.k8s.io"
+     ],
+     "resources": [
+      "leases"
+     ]
+    },
+    {
+     "verbs": [
+      "create",
+      "get",
+      "list",
+      "update",
+      "watch"
+     ],
+     "apiGroups": [
+      "coordination.k8s.io"
+     ],
+     "resources": [
+      "leasecandidates"
+     ]
+    }
+   ],
+   "kind": "Role"
+  },
+  {
+   "metadata": {
+    "name": "system::leader-locking-kube-scheduler",
+    "namespace": "kube-system",
+    "uid": "5b0a4ea5-3812-4844-96f6-cec3cef82586",
+    "resourceVersion": "197",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "rules": [
+    {
+     "verbs": [
+      "create",
+      "get",
+      "list",
+      "update",
+      "watch"
+     ],
+     "apiGroups": [
+      "coordination.k8s.io"
+     ],
+     "resources": [
+      "leases"
+     ]
+    },
+    {
+     "verbs": [
+      "create",
+      "get",
+      "list",
+      "update",
+      "watch"
+     ],
+     "apiGroups": [
+      "coordination.k8s.io"
+     ],
+     "resources": [
+      "leasecandidates"
+     ]
+    }
+   ],
+   "kind": "Role"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:bootstrap-signer",
+    "namespace": "kube-system",
+    "uid": "b550ff8c-e3a6-4d66-ba5c-88c07171ed2e",
+    "resourceVersion": "193",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "rules": [
+    {
+     "verbs": [
+      "get",
+      "list",
+      "watch"
+     ],
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "secrets"
+     ]
+    }
+   ],
+   "kind": "Role"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:cloud-provider",
+    "namespace": "kube-system",
+    "uid": "a052d468-a502-469b-bb98-775ceb6a7b27",
+    "resourceVersion": "194",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "rules": [
+    {
+     "verbs": [
+      "create",
+      "get",
+      "list",
+      "watch"
+     ],
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "configmaps"
+     ]
+    }
+   ],
+   "kind": "Role"
+  },
+  {
+   "metadata": {
+    "name": "system:controller:token-cleaner",
+    "namespace": "kube-system",
+    "uid": "3dabd46c-1a8c-4a71-936c-7fc038f5c55b",
+    "resourceVersion": "195",
+    "creationTimestamp": "2026-12-02T12:00:59Z",
+    "labels": {
+     "kubernetes.io/bootstrapping": "rbac-defaults"
+    },
+    "annotations": {
+     "rbac.authorization.kubernetes.io/autoupdate": "true"
+    }
+   },
+   "rules": [
+    {
+     "verbs": [
+      "delete",
+      "get",
+      "list",
+      "watch"
+     ],
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "secrets"
+     ]
+    },
+    {
+     "verbs": [
+      "create",
+      "patch",
+      "update"
+     ],
+     "apiGroups": [
+      "",
+      "events.k8s.io"
+     ],
+     "resources": [
+      "events"
+     ]
+    }
+   ],
+   "kind": "Role"
+  }
+ ]
+}

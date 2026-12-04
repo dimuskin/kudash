@@ -1,0 +1,3 @@
+node_modules/
+# fixtures captured from a real cluster (scripts/capture.js): never commit them
+mock-real/

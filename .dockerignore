@@ -1,0 +1,6 @@
+*
+!package.json
+!src/
+!public/
+# only the demo target copies it
+!mock/

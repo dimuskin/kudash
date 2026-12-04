@@ -1,0 +1,18 @@
+[
+ {
+  "labels": {
+   "container": "curl",
+   "namespace": "demo-load",
+   "pod": "traffic-74b865bbcb-gt58g"
+  },
+  "value": 0.7578231292517007
+ },
+ {
+  "labels": {
+   "container": "curl",
+   "namespace": "demo-load",
+   "pod": "traffic-74b865bbcb-6z958"
+  },
+  "value": 0.7501715854495538
+ }
+]

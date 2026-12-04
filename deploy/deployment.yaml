@@ -1,0 +1,80 @@
+# The dashboard itself: apply after deploy/rbac.yaml (namespace, ServiceAccount, read-only ClusterRole).
+#
+#   kubectl apply -f deploy/rbac.yaml -f deploy/deployment.yaml
+#   kubectl -n kudash port-forward svc/kudash 8080:80
+#
+# One replica: the short metrics history and the event store live in the process.
+# No Ingress here on purpose: the dashboard has no login, so expose it only
+# behind an IP allow-list or an auth proxy.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kudash
+  namespace: kudash
+  labels:
+    app: kudash
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kudash
+  template:
+    metadata:
+      labels:
+        app: kudash
+    spec:
+      serviceAccountName: kudash
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kudash
+          image: ghcr.io/dimuskin/kudash:0.1.8
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: CLUSTER_NAME
+              value: my-cluster
+            # Optional, for history charts, restarts over time, throttling, disks and alerts:
+            # the cluster's own Prometheus (e.g. kube-prometheus-stack).
+            # - name: PROM_URL
+            #   value: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kudash
+  namespace: kudash
+spec:
+  selector:
+    app: kudash
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

@@ -1,0 +1,78 @@
+{
+ "kind": "LeaseList",
+ "apiVersion": "coordination.k8s.io/v1",
+ "metadata": {
+  "resourceVersion": "55353"
+ },
+ "items": [
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-agent-0",
+    "namespace": "kube-node-lease",
+    "uid": "2c0d3ad2-0146-4d1f-abea-40857b62dc15",
+    "resourceVersion": "55352",
+    "creationTimestamp": "2026-12-02T12:01:14Z",
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "k3d-k8sdash-agent-0",
+      "uid": "53854841-5dfd-4f5e-afb6-238c44ef02b7"
+     }
+    ]
+   },
+   "spec": {
+    "holderIdentity": "k3d-k8sdash-agent-0",
+    "leaseDurationSeconds": 40,
+    "renewTime": "2026-12-04T09:12:19.430497Z"
+   },
+   "kind": "Lease"
+  },
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-agent-1",
+    "namespace": "kube-node-lease",
+    "uid": "fa34a1ab-d541-4b64-86ba-e0dc6530b76d",
+    "resourceVersion": "55351",
+    "creationTimestamp": "2026-12-02T12:01:14Z",
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "k3d-k8sdash-agent-1",
+      "uid": "1c8fd79f-6337-4bc8-ad2d-91cd82c78904"
+     }
+    ]
+   },
+   "spec": {
+    "holderIdentity": "k3d-k8sdash-agent-1",
+    "leaseDurationSeconds": 40,
+    "renewTime": "2026-12-04T09:12:12.850459Z"
+   },
+   "kind": "Lease"
+  },
+  {
+   "metadata": {
+    "name": "k3d-k8sdash-server-0",
+    "namespace": "kube-node-lease",
+    "uid": "2c936392-605e-4bcf-bcdb-695b55474d0a",
+    "resourceVersion": "55353",
+    "creationTimestamp": "2026-12-02T12:01:11Z",
+    "ownerReferences": [
+     {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "name": "k3d-k8sdash-server-0",
+      "uid": "1ac87dbc-ba58-4e1e-99a3-03acab812ccc"
+     }
+    ]
+   },
+   "spec": {
+    "holderIdentity": "k3d-k8sdash-server-0",
+    "leaseDurationSeconds": 40,
+    "renewTime": "2026-12-04T09:12:20.972624Z"
+   },
+   "kind": "Lease"
+  }
+ ]
+}
